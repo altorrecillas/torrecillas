@@ -10,9 +10,10 @@
 // nueva es este worker quien lo anuncia (la página enseña el banner "Actualizar"), así
 // que la app no tiene por qué esperar a la red para pintar. Debe coincidir con
 // APP_VERSION de index.html (un test lo verifica).
-const APP_VERSION = '0.73.0';
+const APP_VERSION = '0.74.0';
 const CACHE = 'tos-' + APP_VERSION;
 const DOC = './index.html';          // el documento, con su alias './'
+const RAIZ = new URL('./', self.location).pathname; // '/' en torrecillas.cat
 const ASSETS = [
   './og.png', './apple-touch-icon.png',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
@@ -94,7 +95,12 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   if (url.origin !== location.origin) return; // los proyectos enlazados van directos a la red
 
-  if (e.request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
+  // Solo el documento de la app (la raíz del scope y su alias index.html). Antes entraba
+  // aquí CUALQUIER navegación: abrir /robots.txt o /og.png en el navegador devolvía el
+  // escritorio y, peor, el refresco de detrás guardaba ese archivo como index.html, así
+  // que la siguiente vez la app arrancaba enseñando robots.txt. El resto va por el
+  // camino general de más abajo, cada uno con su propia entrada en la caché.
+  if (url.pathname === RAIZ || url.pathname === RAIZ + 'index.html') {
     e.respondWith((async () => {
       // El documento pesa ~1,7 MB: esperar a la red para pintarlo dejaba la pantalla
       // en blanco en cada arranque de la app instalada, teniendo una copia buena

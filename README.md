@@ -7,7 +7,7 @@
 Windows XP renacido en HTML: 21 juegos clásicos, ~75 aplicaciones, terminal,
 Paint y mi portfolio. Sin instalar nada, sin cuentas, sin servidor.
 
-[![Versión](https://img.shields.io/badge/versión-0.73.0-7c8cff)](#historial)
+[![Versión](https://img.shields.io/badge/versión-0.74.0-7c8cff)](#historial)
 [![PWA](https://img.shields.io/badge/PWA-instalable%20y%20sin%20conexión-2ea44f)](#instalarlo-como-app)
 [![Dependencias](https://img.shields.io/badge/dependencias-0-blue)](#cómo-está-hecho)
 [![Build](https://img.shields.io/badge/build-ninguno-lightgrey)](#cómo-está-hecho)
@@ -93,6 +93,11 @@ Una vez instalada:
   enlace desde cualquier sitio del móvil y se abre aquí.
 - **Abre archivos.** Los `.epub` y `.pdf` del sistema se pueden abrir con
   Torrecillas OS.
+- **Juegos AAA a pantalla completa.** Desde la app instalada, un enlace a otra
+  web no llega al navegador (Android lo abre en una pestaña dentro de la app, y
+  el iPhone en una hoja de Safari). Por eso los juegos AAA se abren dentro de la
+  propia app, tapándolo todo y a pantalla completa. Para volver al escritorio,
+  sal de la pantalla completa (atrás o Esc) o pulsa la ✕ si no la hay.
 
 ### Actualizaciones
 
@@ -180,6 +185,8 @@ nombre):
    ```
 
    Pon como `label` el título que muestra la propia web del juego o proyecto.
+   Si es un juego AAA y su manifest pide `"orientation": "landscape"`, añade
+   `apaisado:true`: con la app instalada se gira la pantalla al empezar.
    Un proyecto o una app de Garmin llevan además los datos de su ficha de
    Propiedades (`type`, `tech`, `desc`…): copia los de una ficha que ya exista.
 
@@ -225,7 +232,7 @@ versión local.
 
 ## Historial
 
-La versión vive en `APP_VERSION`. La actual es la **0.73.0**.
+La versión vive en `APP_VERSION`. La actual es la **0.74.0**.
 
 ---
 

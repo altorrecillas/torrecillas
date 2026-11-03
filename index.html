@@ -2157,6 +2157,13 @@ body.era-vista #start-search:focus{box-shadow:0 0 0 3px rgba(120,180,255,.45),0 
 /* Pantalla azul (easter egg) y salvapantallas */
 #bsod{position:fixed;inset:0;z-index:100000;background:#0000aa;color:#fff;font-family:'Lucida Console','Consolas',monospace;font-size:clamp(11px,1.6vw,15px);line-height:1.55;padding:9vh 8vw;white-space:pre-wrap;cursor:none}
 #screensaver{position:fixed;inset:0;z-index:99990;background:#000;cursor:none}
+/* Juego AAA dentro de la app instalada (abrirJuegoAAA). En pantalla completa el botón sobra:
+   se sale con atrás o Esc, y así no tapa nada del juego */
+#aaa-juego{position:fixed;inset:0;z-index:99996;background:#000}
+#aaa-juego iframe{display:block;width:100%;height:100%;border:0}
+#aaa-juego .aaa-cerrar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 8px);width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:bold 18px/34px Tahoma,sans-serif;cursor:pointer;opacity:.55}
+#aaa-juego .aaa-cerrar:hover,#aaa-juego .aaa-cerrar:focus-visible{opacity:1}
+#aaa-juego:fullscreen .aaa-cerrar{display:none}
 
 /* ═══════════════════  § ALT+TAB  ═══════════════════ */
 #alt-tab{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9800;background:#ece9d8;border:2px solid #0054e3;border-radius:6px;box-shadow:4px 4px 16px rgba(0,0,0,.45);padding:12px 14px 10px;min-width:200px;max-width:80vw;font-family:Tahoma,sans-serif}
@@ -5524,7 +5531,7 @@ body.mobile-layout .window.win-open,body.mobile-layout .window.win-min{animation
 // ========== SYSTEM ==========
 // Versión única de la app. Súbela en cada despliegue Y en sw.js (mismo número):
 // el cambio de bytes del sw dispara la actualización, y un test verifica que coinciden.
-const APP_VERSION = '0.73.0';
+const APP_VERSION = '0.74.0';
 
 // ========== FALLOS QUE SE IGNORAN A PROPÓSITO ==========
 // El sistema está lleno de try/catch mudos, y es deliberado: una API que este navegador no
@@ -6576,6 +6583,10 @@ const I18N={
   'off.al.crustaceans':{es:'crustáceos', en:'crustaceans', ca:'crustacis', ru:'ракообразные'},
   'off.al.sesame-seeds':{es:'sésamo', en:'sesame', ca:'sèsam', ru:'кунжут'},
   'off.al.sulphur-dioxide-and-sulphites':{es:'sulfitos', en:'sulphites', ca:'sulfits', ru:'сульфиты'},
+  'off.al.celery':{es:'apio', en:'celery', ca:'api', ru:'сельдерей'},
+  'off.al.mustard':{es:'mostaza', en:'mustard', ca:'mostassa', ru:'горчица'},
+  'off.al.lupin':{es:'altramuces', en:'lupin', ca:'tramussos', ru:'люпин'},
+  'off.al.molluscs':{es:'moluscos', en:'molluscs', ca:'mol·luscs', ru:'моллюски'},
   'rd.title':{es:'Aviso de lluvia', en:'Rain alert', ca:'Avís de pluja', ru:'Дождь рядом'},
   'rd.desc':{es:'Radar: dónde está la lluvia y cuándo llega', en:'Radar: where the rain is and when it arrives', ca:'Radar: on és la pluja i quan arriba', ru:'Радар: где дождь и когда придёт'},
   'rd.place':{es:'Sitio que se vigila', en:'Place being watched', ca:'Lloc que es vigila', ru:'Наблюдаемое место'},
@@ -9092,6 +9103,9 @@ function resetIdleTimer(){
 }
 async function autoLock(){
   if(!_acctKey||_guestMode)return;
+  // Con un juego AAA abierto se juega dentro del iframe, donde no se ve la actividad: el
+  // bloqueo recargaría la página con la partida a medias. Se aplaza a la siguiente vuelta.
+  if(document.getElementById('aaa-juego')){ resetIdleTimer(); return; }
   try{ await persistVault(); }catch(e){_ignora(e);}
   try{ sessionStorage.setItem('tos-relock','1'); }catch(e){_ignora(e);}
   lockAccount();
@@ -10032,7 +10046,8 @@ function screensaverMinutes(){ const m=Store.getInt('tos-scrsv-min',3); return m
 function _ssActivity(){ _ssLast=Date.now(); }
 ['pointerdown','pointermove','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,_ssActivity,{passive:true}));
 setInterval(()=>{
-  if(_ssActive||!screensaverEnabled()||document.hidden)return;
+  // Jugando a un juego AAA la actividad va al iframe y aquí no se ve: no es estar inactivo
+  if(_ssActive||!screensaverEnabled()||document.hidden||document.getElementById('aaa-juego'))return;
   try{ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return; }catch(e){_ignora(e);}
   const desk=document.getElementById('desktop');
   if(!desk||desk.style.display!=='block')return;
@@ -14684,7 +14699,7 @@ function _updateDesktopPips(){
 
 // ========== VISTA DE TAREAS ==========
 function openTaskView(){
-  const ex=document.getElementById('taskview-ov'); if(ex){ ex.remove(); return; }
+  const ex=document.getElementById('taskview-ov'); if(ex){ if(ex._cerrar)ex._cerrar(); else ex.remove(); return; }
   const ov=document.createElement('div'); ov.id='taskview-ov'; ov.className='tv-ov';
   ov.innerHTML=`<div class="tv-inner"><div class="tv-desktops" id="tv-desktops"></div><div class="tv-grid" id="tv-grid"></div><div class="tv-hint">${escHtml(t('tv.hint'))}</div></div>`;
   document.body.appendChild(ov);
@@ -14702,12 +14717,16 @@ function openTaskView(){
       const moves=Array.from({length:_desktopCount},(_,k)=>k===_curDesktop?'':'<button type="button" class="tv-mv" data-id="'+id+'" data-to="'+k+'">&#8594; '+(k+1)+'</button>').join('');
       return '<div class="tv-card" data-id="'+id+'"><div class="tv-card-h"><span class="tv-ic">'+info.icon+'</span><span class="tv-t">'+escHtml(info.title)+'</span><button type="button" class="tv-close" data-id="'+id+'" aria-label="'+escHtml(t('btn.close'))+'">&#10005;</button></div><div class="tv-thumb">'+info.icon+'</div><div class="tv-move">'+moves+'</div></div>';
     }).join('');
-    grid.querySelectorAll('.tv-card').forEach(c=>c.onclick=(e)=>{ if(e.target.closest('.tv-close')||e.target.closest('.tv-mv'))return; const id=c.dataset.id; ov.remove(); if(openWindows[id].minimized)restoreWindow(id); else focusWindow(id); });
+    grid.querySelectorAll('.tv-card').forEach(c=>c.onclick=(e)=>{ if(e.target.closest('.tv-close')||e.target.closest('.tv-mv'))return; const id=c.dataset.id; cerrar(); if(openWindows[id].minimized)restoreWindow(id); else focusWindow(id); });
     grid.querySelectorAll('.tv-close').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); closeWindow(b.dataset.id); renderBar(); renderGrid(); });
     grid.querySelectorAll('.tv-mv').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); moveWindowToDesktop(b.dataset.id,+b.dataset.to); renderBar(); renderGrid(); });
   };
-  ov.addEventListener('mousedown',(e)=>{ if(e.target===ov)ov.remove(); });
-  const esc=(e)=>{ if(e.key==='Escape'){ const o=document.getElementById('taskview-ov'); if(o)o.remove(); document.removeEventListener('keydown',esc,true); } };
+  ov.addEventListener('mousedown',(e)=>{ if(e.target===ov)cerrar(); });
+  // Un solo camino de cierre: si no, al salir con clic (fondo o tarjeta) el listener de Esc
+  // se quedaba enganchado y se acumulaba uno por cada vez que se abría la vista
+  const esc=(e)=>{ if(e.key==='Escape')cerrar(); };
+  function cerrar(){ ov.remove(); document.removeEventListener('keydown',esc,true); }
+  ov._cerrar=cerrar;
   document.addEventListener('keydown',esc,true);
   renderBar(); renderGrid();
 }
@@ -15196,7 +15215,7 @@ const CONV_CATS={
 // abrir el conversor se piden las del día y se guardan en `tos-conv-tasas`. Con la
 // caché fresca (menos de 12 h) ni se pregunta, y sin conexión se sigue convirtiendo
 // con lo último que se vio, diciendo de cuándo es.
-const CONV_TASAS_TTL=12*3600*1000, CONV_API='https://api.frankfurter.app/latest?from=EUR';
+const CONV_TASAS_TTL=12*3600*1000, CONV_API='https://api.frankfurter.dev/v1/latest?base=EUR';
 function convTasasCache(){
   try{ const o=JSON.parse(Store.get('tos-conv-tasas')||'null'); return (o&&o.rates&&typeof o.rates==='object')?o:null; }catch(e){ return null; }
 }
@@ -17708,7 +17727,7 @@ function openScanner(preload){
       }
       if(!imgs.length){ setStatus(t('sc.fail')); return; }
       const blob=pdfDesdeImagenes(imgs,{titulo:t('sc.title')});
-      const nombre='documento-'+new Date().toISOString().slice(0,10)+'.pdf';
+      const nombre='documento-'+tkHoyISO()+'.pdf';
       const kb=Math.round(blob.size/1024);
       setStatus(t('sc.made',{n:imgs.length,s:kb}));
       const ov=xpDialog(t('sc.title'),'<div class="dlg-icon"><svg class="ico" aria-hidden="true"><use href="#i-notas"></use></svg></div><div>'+escHtml(t('sc.made',{n:imgs.length,s:kb}))+'</div>',
@@ -18752,7 +18771,7 @@ function offParse(j,cod){
     nombre:(p.product_name_es||p.product_name||'').trim(),
     marca:(p.brands||'').split(',')[0].trim(),
     cantidad:(p.quantity||'').trim(),
-    nutri:(p.nutriscore_grade||'').toLowerCase(),
+    nutri:offNs(p.nutriscore_grade),
     nova:+p.nova_group||0,
     alergenos:(p.allergens_tags||[]).map(a=>String(a).replace(/^[a-z]{2}:/,'')),
     ingredientes:(p.ingredients_text_es||p.ingredients_text||'').trim(),
@@ -18775,7 +18794,14 @@ function offBusca(cod,forzar){
     })
     .catch(()=>guardado?Object.assign({},guardado,{deCache:true}):null);
 }
-function offNutriTexto(g){ return g&&'abcde'.indexOf(g)>=0?t('off.ns.'+g):t('off.sindato'); }
+// Nutri-Score: solo a–e. La API también devuelve "unknown" y "not-applicable" (agua, café,
+// sal…), que en la insignia salían tal cual ("UNKNOWN"); y un dato de fuera no se pinta
+// sin validar. Se aplica también al pintar, por lo que ya estaba guardado en el historial.
+function offNs(g){ g=String(g||'').toLowerCase(); return /^[a-e]$/.test(g)?g:''; }
+function offNutriTexto(g){ g=offNs(g); return g?t('off.ns.'+g):t('off.sindato'); }
+// Alérgeno traducido, o la etiqueta tal cual si no está en la lista: t() devuelve la clave
+// cuando no la encuentra, así que un t(...)||a nunca llegaba a usar el plan B
+function offAlergeno(a){ const k='off.al.'+a, s=t(k); return s===k?String(a).replace(/-/g,' '):s; }
 function offNovaTexto(n){ return n>=1&&n<=4?t('off.nova.'+n):t('off.sindato'); }
 let _offHook=null;
 function openProductos(codigo){
@@ -18807,7 +18833,7 @@ function openProductos(codigo){
         +'<div class="off-tit"><b>'+escHtml(p.nombre||t('off.noname'))+'</b>'
           +(p.marca?'<span>'+escHtml(p.marca)+(p.cantidad?' · '+escHtml(p.cantidad):'')+'</span>':'')+'</div>'
         +'<div class="off-badges">'
-          +'<div class="off-ns ns-'+(p.nutri||'x')+'" title="'+escHtml(offNutriTexto(p.nutri))+'">'+(p.nutri?p.nutri.toUpperCase():'?')+'</div>'
+          +'<div class="off-ns ns-'+(offNs(p.nutri)||'x')+'" title="'+escHtml(offNutriTexto(p.nutri))+'">'+(offNs(p.nutri).toUpperCase()||'?')+'</div>'
           +'<div class="off-nsl"><b>Nutri-Score</b><i>'+escHtml(offNutriTexto(p.nutri))+'</i></div>'
           +'<div class="off-nova nova-'+(p.nova||0)+'"><b>NOVA '+(p.nova||'?')+'</b><i>'+escHtml(offNovaTexto(p.nova))+'</i></div>'
         +'</div>'
@@ -18819,7 +18845,7 @@ function openProductos(codigo){
           +fila('sal',t('off.salt'),p.por100.sal,'g')
         +'</div><div class="off-por100">'+escHtml(t('off.per100'))+'</div>'
         +(p.alergenos&&p.alergenos.length?'<div class="off-aler"><b>&#9888;&#65039; '+escHtml(t('off.allergens'))+'</b> '
-          +p.alergenos.map(a=>'<span class="off-chip">'+escHtml(t('off.al.'+a)||a)+'</span>').join('')+'</div>':'')
+          +p.alergenos.map(a=>'<span class="off-chip">'+escHtml(offAlergeno(a))+'</span>').join('')+'</div>':'')
         +(p.ingredientes?'<details class="off-ing"><summary>'+escHtml(t('off.ingredients'))+'</summary><div>'+escHtml(p.ingredientes)+'</div></details>':'')
         +'<div class="off-acts">'
           +'<button type="button" class="off-btn" id="off-compra">&#128722; '+escHtml(t('qrl.a.shop'))+'</button>'
@@ -18836,7 +18862,7 @@ function openProductos(codigo){
       const h=offHistorial().slice(0,12);
       $('#off-hist').innerHTML=h.length?'<div class="off-histt">'+escHtml(t('off.recent'))+'</div>'
         +h.map(p=>'<button type="button" class="off-hitem" data-c="'+escHtml(p.cod)+'">'
-          +'<span class="off-hns ns-'+(p.nutri||'x')+'">'+(p.nutri?p.nutri.toUpperCase():'?')+'</span>'
+          +'<span class="off-hns ns-'+(offNs(p.nutri)||'x')+'">'+(offNs(p.nutri).toUpperCase()||'?')+'</span>'
           +'<span class="off-hn">'+escHtml(p.nombre||p.cod)+'</span></button>').join(''):'';
       $('#off-hist').querySelectorAll('.off-hitem').forEach(b=>b.onclick=()=>busca(b.dataset.c));
     };
@@ -25047,7 +25073,7 @@ function osBackupJSON(cats){
   if(sel)obj.grupos=cats.slice();
   return JSON.stringify(obj);
 }
-function _bkNombre(cifrada){ return 'torrecillas-os-copia-'+new Date().toISOString().slice(0,10)+(cifrada?'-cifrada':'')+'.json'; }
+function _bkNombre(cifrada){ return 'torrecillas-os-copia-'+tkHoyISO()+(cifrada?'-cifrada':'')+'.json'; }
 // osDescargaTexto vive arriba, con osDescarga (§ DESCARGAR UN ARCHIVO).
 // Entrega la copia por donde toque. Compartir es el camino bueno en el móvil: la
 // carpeta de Descargas es lo primero que se borra al hacer sitio, mientras que el menú
@@ -25904,16 +25930,18 @@ const proyectosApps=[
    desc:'Buscador de archivos instantáneo para Windows y Linux: lee la tabla maestra de NTFS para indexar millones de archivos en segundos y responde mientras escribes.'}
 ];
 
+// Juegos AAA. `apaisado` = su manifest pide orientación horizontal: con la app instalada,
+// abrirJuegoAAA gira la pantalla al entrar en pantalla completa.
 const juegazosApps=[
   {id:'karts',label:'Karts Racing',icon:LINK_ICONS.karts,link:'https://karts.torrecillas.cat'},
   {id:'cursa',label:'Cursa Mossos 5k',icon:LINK_ICONS.cursa,link:'https://cursa.torrecillas.cat'},
   {id:'copa',label:'Copa del mundo',icon:LINK_ICONS.copa,link:'https://copadelmundo.torrecillas.cat/'},
-  {id:'superoffroad',label:'SuperOffRoad',icon:LINK_ICONS.superoffroad,link:'https://superoffroad.torrecillas.cat'},
+  {id:'superoffroad',label:'SuperOffRoad',icon:LINK_ICONS.superoffroad,link:'https://superoffroad.torrecillas.cat',apaisado:true},
   {id:'armymoves',label:'Army Moves',icon:LINK_ICONS.armymoves,link:'https://army.torrecillas.cat'},
   {id:'ivanvacaciones',label:'Ivan de vacaciones',icon:LINK_ICONS.ivanvacaciones,link:'https://ivandevacaciones.torrecillas.cat'},
   {id:'linda',label:'Linda en busca de su carnet',icon:LINK_ICONS.linda,link:'https://linda.torrecillas.cat'},
-  {id:'tekken',label:'Puños de Barrio',icon:LINK_ICONS.tekken,link:'https://tekken.torrecillas.cat'},
-  {id:'princeofpersia',label:'Prince of Persia',icon:LINK_ICONS.princeofpersia,link:'https://princeofpersia.torrecillas.cat'}
+  {id:'tekken',label:'Puños de Barrio',icon:LINK_ICONS.tekken,link:'https://tekken.torrecillas.cat',apaisado:true},
+  {id:'princeofpersia',label:'Prince of Persia',icon:LINK_ICONS.princeofpersia,link:'https://princeofpersia.torrecillas.cat',apaisado:true}
 ];
 
 // Mis apps publicadas en la tienda Connect IQ de Garmin (relojes)
@@ -26007,7 +26035,7 @@ function openLinkFolder(cfg){
     });
     win.querySelectorAll('.drive-item[data-app]').forEach(el=>{
       const app=cfg.apps.find(a=>a.id===el.dataset.app);
-      el.onclick=(e)=>{ if(e.target.closest('.drive-info'))return; window.open(app.link,'_blank','noopener,noreferrer'); };
+      el.onclick=(e)=>{ if(e.target.closest('.drive-info'))return; if(cfg.abrir)cfg.abrir(app); else window.open(app.link,'_blank','noopener,noreferrer'); };
       el.addEventListener('mouseenter',()=>detalle(app.label+(app.desc?' — '+app.desc:'')));
       el.addEventListener('mouseleave',()=>detalle(idle));
       if(!cfg.props)return;
@@ -26034,7 +26062,51 @@ function openProyectos(){
     idle:proyectosApps.length+' proyectos · '+PROY_SUBFOLDERS.length+' carpetas'});
 }
 function openJuegazos(){
-  openLinkFolder({id:'juegazos',title:'Juegos AAA',icon:ico('mando'),apps:juegazosApps});
+  openLinkFolder({id:'juegazos',title:'Juegos AAA',icon:ico('mando'),apps:juegazosApps,
+    abrir:app=>{ if(isStandalone())abrirJuegoAAA(app); else window.open(app.link,'_blank','noopener,noreferrer'); }});
+}
+
+// Juegos AAA con la app instalada. En el navegador se abren en una pestaña nueva y el propio
+// juego pide la pantalla completa. Desde la app instalada, en cambio, un enlace a otro dominio
+// no llega al navegador: Android lo abre en una Custom Tab y el iPhone en una hoja de Safari,
+// y ninguna web puede forzar otra cosa (el truco del intent:// no es fiable). Así que el juego
+// se carga aquí, en un iframe que lo tapa todo, y la pantalla completa se pide en el mismo
+// toque: si se esperase al load del iframe, el navegador ya no lo contaría como gesto del
+// usuario. Salir de la pantalla completa (atrás o Esc) cierra el juego. Donde no hay pantalla
+// completa (iPhone) quedan el botón de cerrar y el gesto atrás. Los juegos son subdominios de
+// torrecillas.cat, el mismo sitio: por ir en un iframe no se les particiona lo guardado.
+function abrirJuegoAAA(app){
+  if(document.getElementById('aaa-juego'))return;
+  const capa=document.createElement('div');
+  capa.id='aaa-juego';
+  capa.innerHTML=`<iframe src="${app.link}" title="${app.label}" allow="fullscreen; autoplay; gamepad; screen-wake-lock" allowfullscreen></iframe>
+    <button type="button" class="aaa-cerrar" title="${t('btn.close')}" aria-label="${t('btn.close')}">&#10005;</button>`;
+  document.body.appendChild(capa);
+  const iframe=capa.querySelector('iframe');
+  let enPantallaCompleta=false, enHistorial=false, cerrado=false;
+  const onFs=()=>{
+    if(document.fullscreenElement){
+      if(enPantallaCompleta)return;
+      enPantallaCompleta=true;
+      if(app.apaisado){ try{ screen.orientation.lock('landscape').catch(_ignora); }catch(e){_ignora(e);} }
+    }else if(enPantallaCompleta)cerrar();
+  };
+  const onPop=()=>{ enHistorial=false; cerrar(); };
+  const cerrar=()=>{
+    if(cerrado)return; cerrado=true;
+    document.removeEventListener('fullscreenchange',onFs);
+    window.removeEventListener('popstate',onPop);
+    try{ if(document.fullscreenElement)document.exitFullscreen().catch(_ignora); }catch(e){_ignora(e);}
+    try{ screen.orientation.unlock(); }catch(e){_ignora(e);}
+    capa.remove();
+    if(enHistorial)history.back(); // retira la entrada que puso el juego al abrirse
+  };
+  document.addEventListener('fullscreenchange',onFs);
+  // Una entrada en el historial para que el gesto atrás cierre el juego en vez de la app
+  try{ history.pushState({aaaJuego:app.id},''); enHistorial=true; window.addEventListener('popstate',onPop); }catch(e){_ignora(e);}
+  capa.querySelector('.aaa-cerrar').onclick=cerrar;
+  iframe.addEventListener('load',()=>{ try{ iframe.focus(); }catch(e){_ignora(e);} },{once:true});
+  try{ if(capa.requestFullscreen)capa.requestFullscreen({navigationUI:'hide'}).catch(_ignora); }catch(e){_ignora(e);}
 }
 function openGarmin(){
   openLinkFolder({id:'garmin',title:'Aplicaciones Garmin',icon:ico('reloj'),apps:garminApps,props:true,
