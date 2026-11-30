@@ -26,31 +26,20 @@
 <meta name="twitter:image" content="https://torrecillas.cat/og.png">
 <!-- Datos estructurados para buscadores (schema.org).
      Va escrito a mano y NO se genera al vuelo: los rastreadores que no ejecutan JS
-     tienen que verlo en el HTML. Para que no se desfase (que es lo que pasó al añadir
-     las apps de Garmin), un test comprueba que las tres listas cuadran una a una con
-     proyectosApps, garminApps y juegazosApps. Si tocas esos arrays, toca esto. -->
+     tienen que verlo en el HTML. Las dos listas tienen que cuadrar una a una con
+     proyectosApps y juegazosApps: si tocas esos arrays, toca esto. Las apps de Garmin
+     ya no se listan (la tienda las enseña todas): queda el enlace a mi página de
+     desarrollador en el sameAs de Person. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
   {"@type":"WebSite","@id":"https://torrecillas.cat/#website","url":"https://torrecillas.cat/","name":"Torrecillas OS","description":"Un escritorio estilo Windows XP en el navegador: 21 juegos clásicos, Paint, terminal y portfolio de proyectos.","inLanguage":"es","author":{"@id":"https://torrecillas.cat/#author"}},
   {"@type":"Person","@id":"https://torrecillas.cat/#author","name":"Alejandro Torrecillas","url":"https://torrecillas.cat/","sameAs":["https://apps.garmin.com/es-ES/developer/cbfbf385-0c43-49ab-9644-4861d4b9f47b/apps"]},
   {"@type":"ItemList","@id":"https://torrecillas.cat/#proyectos","name":"Proyectos","itemListElement":[
     {"@type":"ListItem","position":1,"item":{"@type":"WebSite","name":"Woodpecker's","url":"https://woodpeckers.es","description":"Web oficial de la hamburguesería Woodpecker's de Gavà"}},
-    {"@type":"ListItem","position":2,"item":{"@type":"WebSite","name":"Restaurante Tottori","url":"https://tottorigava.es","description":"Web del restaurante japonés Tottori de Gavà"}},
+    {"@type":"ListItem","position":2,"item":{"@type":"WebSite","name":"Restaurante Tottori","url":"https://tottorigava.com","description":"Web del restaurante japonés Tottori de Gavà"}},
     {"@type":"ListItem","position":3,"item":{"@type":"WebSite","name":"Miami Lounge","url":"https://miamilounge.es","description":"Web del Miami Lounge Bar de Miami Platja"}},
     {"@type":"ListItem","position":4,"item":{"@type":"WebApplication","name":"SolutionCar","url":"https://solutioncar.torrecillas.cat","description":"Aplicación de gestión de vehículos","applicationCategory":"BusinessApplication"}},
     {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"VeloxFinder","url":"https://veloxfinder.torrecillas.cat/","description":"Buscador de archivos instantáneo para Windows y Linux: indexa la tabla maestra de NTFS y responde mientras escribes","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://torrecillas.cat/#author"}}}
-  ]},
-  {"@type":"ItemList","@id":"https://torrecillas.cat/#garmin","name":"Aplicaciones Garmin","description":"Apps y esferas publicadas en la tienda Connect IQ de Garmin","itemListElement":[
-    {"@type":"ListItem","position":1,"item":{"@type":"MobileApplication","name":"Buscaminas","url":"https://apps.garmin.com/es-ES/apps/8f3b2efb-da22-4f1c-8d11-d8f1df22bbe4","description":"Buscaminas para reloj Garmin: tableros que siempre se pueden resolver razonando, tres tamaños y reto diario.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":2,"item":{"@type":"MobileApplication","name":"Sunset Drive","url":"https://apps.garmin.com/es-ES/apps/dd3f811c-7495-4fe6-8591-abe7addc33ce","description":"Arcade de conducción para reloj Garmin con el aire de los recreativos de los ochenta.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":3,"item":{"@type":"MobileApplication","name":"Block Drop","url":"https://apps.garmin.com/es-ES/apps/96c3fafb-94b2-428e-9dcf-ba085d5207c8","description":"Juego de encajar piezas para reloj Garmin: tablero 10x20, bolsa de siete y giros con empujón de pared.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":4,"item":{"@type":"MobileApplication","name":"Flappy Wings","url":"https://apps.garmin.com/es-ES/apps/e9a3cbac-132b-40ee-881d-b29c4faeee83","description":"Un pájaro, dos tubos y un hueco, en el reloj. Con reto del día igual para todo el mundo.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":5,"item":{"@type":"MobileApplication","name":"España Campeona!","url":"https://apps.garmin.com/es-ES/apps/e8d50c35-edc3-426f-9adb-20d6eefff19e","description":"Esfera de reloj con la bandera de España y las dos estrellas: colores oficiales, dos medidores y cuatro campos configurables.","applicationCategory":"UtilitiesApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":6,"item":{"@type":"MobileApplication","name":"Corta fruta a lo loco","url":"https://apps.garmin.com/es-ES/apps/db343517-8427-4eff-8845-c645698ad321","description":"Corta la fruta deslizando el dedo por la pantalla del reloj, con modo clásico y bombas.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":7,"item":{"@type":"MobileApplication","name":"Fling Fury","url":"https://apps.garmin.com/es-ES/apps/2986fa99-a434-4b98-870f-0a30d31a4dc3","description":"Fling Fury para reloj Garmin: tirachinas con cuarenta niveles en cuatro mundos, derribando fortalezas de madera, piedra y hielo.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":8,"item":{"@type":"MobileApplication","name":"One More Run","url":"https://apps.garmin.com/es-ES/apps/2ce042a2-f83f-4d5d-93bb-3c4c432337e3","description":"One More Run para reloj Garmin: runner sin fin por cuatro escenarios, con reto diario igual para todo el mundo.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":9,"item":{"@type":"MobileApplication","name":"Memoria de Colores","url":"https://apps.garmin.com/es-ES/apps/c9ebd880-24f3-4079-885b-0a912bf39228","description":"Memoria de Colores para reloj Garmin: repite secuencias de colores cada vez más largas, con tres niveles de dificultad.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":10,"item":{"@type":"MobileApplication","name":"Neon Snake","url":"https://apps.garmin.com/es-ES/apps/c2ac19a8-13e7-4600-a06f-817a0454c37e","description":"Neon Snake para reloj Garmin: la serpiente clásica en un tablero redondo con cuatro modos y premios especiales.","applicationCategory":"GameApplication","operatingSystem":"Garmin Connect IQ","author":{"@id":"https://torrecillas.cat/#author"}}}
   ]},
   {"@type":"ItemList","@id":"https://torrecillas.cat/#juegos-aaa","name":"Juegos AAA","description":"Juegos web publicados aparte del escritorio","itemListElement":[
     {"@type":"ListItem","position":1,"item":{"@type":"VideoGame","name":"Karts Racing","url":"https://karts.torrecillas.cat","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}},
@@ -1031,132 +1020,133 @@ button:focus-visible{outline:2px solid #ffd54f;outline-offset:-2px}
 <!-- DESKTOP con fondo SVG XP Bliss -->
 <div id="desktop" style="display:none">
   
-  <!-- Capa de fondo (wallpaper + SVG). El filtro de brillo/saturacion va aqui. -->
+  <!-- Capa de fondo (wallpaper + Bliss). El filtro de brillo/saturacion va aqui. -->
   <div id="desktop-bg">
-  <!-- SVG Fondo Windows XP "Bliss" - Vectorial, Responsive, Alta Calidad -->
-  <svg id="xp-bg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <!-- Cielo Bliss: azul intenso arriba que palidece hacia el horizonte -->
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1f55c4"/>
-        <stop offset="30%" stop-color="#3672dd"/>
-        <stop offset="55%" stop-color="#5b96ea"/>
-        <stop offset="78%" stop-color="#93c1f2"/>
-        <stop offset="100%" stop-color="#cfe4f7"/>
-      </linearGradient>
-      <!-- Colina principal: verde amarillento al sol arriba, verde profundo abajo -->
-      <linearGradient id="hillMain" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#a8d24a"/>
-        <stop offset="22%" stop-color="#7dbb2e"/>
-        <stop offset="55%" stop-color="#4f9a1d"/>
-        <stop offset="100%" stop-color="#2c6e12"/>
-      </linearGradient>
-      <!-- Loma lejana del valle, mas apagada por la distancia -->
-      <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#8fbf57"/>
-        <stop offset="100%" stop-color="#5d9a35"/>
-      </linearGradient>
-      <!-- Mancha de sol sobre la cresta de la colina -->
-      <radialGradient id="sunPatch" cx="0.32" cy="0.28" r="0.6">
-        <stop offset="0%" stop-color="#ffffc0" stop-opacity="0.35"/>
-        <stop offset="45%" stop-color="#d8f080" stop-opacity="0.18"/>
-        <stop offset="100%" stop-color="#d8f080" stop-opacity="0"/>
-      </radialGradient>
-      <!-- Sombra de nube sobre la ladera derecha -->
-      <radialGradient id="cloudShadow" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0%" stop-color="#0e3a08" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#0e3a08" stop-opacity="0"/>
-      </radialGradient>
-      <!-- Bruma atmosferica pegada al horizonte -->
-      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-        <stop offset="100%" stop-color="#eaf4ff" stop-opacity="0.55"/>
-      </linearGradient>
-      <filter id="cloudBlur" x="-40%" y="-40%" width="180%" height="180%">
-        <feGaussianBlur stdDeviation="7"/>
-      </filter>
-      <filter id="cloudBlurSoft" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="13"/>
-      </filter>
-    </defs>
+  <!-- BLISS VIVO. El fondo de XP, pero con tiempo: las nubes cruzan el cielo, su sombra
+       recorre la colina y la luz sigue la hora de quien mira (amanecer, día, atardecer,
+       noche con estrellas y la luna en su fase real). Va por capas para que moverlas sea
+       trabajo de la GPU y no haya que repintar nada:
+         · cielo y escena (colinas) usan .bl-marco, que imita el "slice" del SVG original:
+           un rectángulo 4:3 que cubre la pantalla y se recorta centrado;
+         · nubes, estrellas y luna se colocan respecto a la pantalla, para que no se
+           salgan del encuadre en monitores panorámicos (antes la nube grande quedaba
+           cortada por arriba).
+       Los colores son variables CSS (--bl-*): sin JavaScript se ve el Bliss de día de
+       siempre; _blissPinta() las cambia según la hora. -->
+  <div id="xp-bg" class="bliss">
+    <div class="bl-marco bl-cielo"></div>
+    <div class="bl-estrellas" id="bl-estrellas" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="bl-luna" id="bl-luna" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="100%" height="100%">
+        <defs><clipPath id="blLunaLuz"><path id="bl-luna-luz" d="M20,2A18,18 0 0 1 20,38A18,18 0 0 1 20,2"/></clipPath></defs>
+        <circle cx="20" cy="20" r="18" fill="#93a6da" opacity=".1"/>
+        <g clip-path="url(#blLunaLuz)">
+          <circle cx="20" cy="20" r="18" fill="#f5f2e3"/>
+          <circle cx="13.5" cy="13" r="4.8" fill="#cfcbb8" opacity=".5"/>
+          <circle cx="22" cy="11.5" r="3" fill="#cfcbb8" opacity=".38"/>
+          <circle cx="25.5" cy="23" r="5.4" fill="#cfcbb8" opacity=".34"/>
+          <circle cx="14" cy="26.5" r="3.2" fill="#cfcbb8" opacity=".42"/>
+        </g>
+      </svg>
+    </div>
+    <div class="bl-nubes" aria-hidden="true">
+      <svg class="bl-nube" viewBox="0 0 200 80" style="--x:31vw;top:5%;width:15vmax;animation-duration:540s;animation-delay:-216s;opacity:.8"><g class="n" filter="url(#blSuave)"><ellipse cx="88" cy="44" rx="48" ry="13" opacity=".7"/><ellipse cx="133" cy="34" rx="26" ry="10" opacity=".6"/></g></svg>
+      <svg class="bl-nube" viewBox="0 0 230 70" style="--x:60vw;top:25%;width:16vmax;animation-duration:620s;animation-delay:-406s;opacity:.8"><g class="n" filter="url(#blSuave)"><ellipse cx="124" cy="34" rx="56" ry="12" opacity=".55"/><ellipse cx="78" cy="39" rx="42" ry="9" opacity=".4"/></g></svg>
+      <svg class="bl-nube" viewBox="0 0 200 80" style="--x:3vw;top:8%;width:12vmax;animation-duration:580s;animation-delay:-78s;opacity:.8"><g transform="matrix(-1 0 0 1 200 0)"><g class="n" filter="url(#blSuave)"><ellipse cx="88" cy="44" rx="48" ry="13" opacity=".7"/><ellipse cx="133" cy="34" rx="26" ry="10" opacity=".6"/></g></g></svg>
+      <svg class="bl-nube" viewBox="0 0 230 70" style="--x:86vw;top:33%;width:14vmax;animation-duration:660s;animation-delay:-579s;opacity:.8"><g transform="matrix(-1 0 0 1 230 0)"><g class="n" filter="url(#blSuave)"><ellipse cx="124" cy="34" rx="56" ry="12" opacity=".55"/><ellipse cx="78" cy="39" rx="42" ry="9" opacity=".4"/></g></g></svg>
+      <svg class="bl-nube" viewBox="0 0 440 200" style="--x:56vw;top:2%;width:33vmax;animation-duration:320s;animation-delay:-214s"><g class="h" filter="url(#blDifuso)" opacity=".55"><ellipse cx="220" cy="112" rx="150" ry="44"/><ellipse cx="140" cy="92" rx="80" ry="36"/><ellipse cx="310" cy="97" rx="85" ry="34"/></g><g class="n" filter="url(#blSuave)" opacity=".94"><ellipse cx="200" cy="110" rx="105" ry="26"/><ellipse cx="152" cy="88" rx="52" ry="24"/><ellipse cx="240" cy="84" rx="58" ry="26"/><ellipse cx="298" cy="102" rx="55" ry="20"/></g><g class="b" filter="url(#blSuave)" opacity=".34"><ellipse cx="212" cy="129" rx="96" ry="9"/></g></svg>
+      <svg class="bl-nube" viewBox="0 0 330 150" style="--x:7vw;top:15%;width:23vmax;animation-duration:380s;animation-delay:-93s"><g class="h" filter="url(#blDifuso)" opacity=".5"><ellipse cx="150" cy="80" rx="110" ry="34"/><ellipse cx="215" cy="65" rx="60" ry="26"/></g><g class="n" filter="url(#blSuave)" opacity=".9"><ellipse cx="145" cy="78" rx="78" ry="20"/><ellipse cx="190" cy="62" rx="42" ry="18"/><ellipse cx="100" cy="68" rx="36" ry="14"/></g><g class="b" filter="url(#blSuave)" opacity=".3"><ellipse cx="150" cy="93" rx="70" ry="7"/></g></svg>
+      <svg class="bl-nube" viewBox="0 0 330 150" style="--x:-34vw;top:22%;width:19vmax;animation-duration:350s;animation-delay:--44s"><g transform="matrix(-1 0 0 1 330 0)"><g class="h" filter="url(#blDifuso)" opacity=".5"><ellipse cx="150" cy="80" rx="110" ry="34"/><ellipse cx="215" cy="65" rx="60" ry="26"/></g><g class="n" filter="url(#blSuave)" opacity=".9"><ellipse cx="145" cy="78" rx="78" ry="20"/><ellipse cx="190" cy="62" rx="42" ry="18"/><ellipse cx="100" cy="68" rx="36" ry="14"/></g><g class="b" filter="url(#blSuave)" opacity=".3"><ellipse cx="150" cy="93" rx="70" ry="7"/></g></g></svg>
+    </div>
+    <div class="bl-marco bl-escena">
+      <svg id="bl-colina" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" preserveAspectRatio="none" width="100%" height="100%">
+        <defs>
+          <!-- Colina principal: verde amarillento al sol arriba, verde profundo abajo -->
+          <linearGradient id="hillMain" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style="stop-color:var(--bl-h0,#a8d24a)"/>
+            <stop offset="22%" style="stop-color:var(--bl-h1,#7dbb2e)"/>
+            <stop offset="55%" style="stop-color:var(--bl-h2,#4f9a1d)"/>
+            <stop offset="100%" style="stop-color:var(--bl-h3,#2c6e12)"/>
+          </linearGradient>
+          <!-- Loma lejana del valle, mas apagada por la distancia -->
+          <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style="stop-color:var(--bl-f0,#8fbf57)"/>
+            <stop offset="100%" style="stop-color:var(--bl-f1,#5d9a35)"/>
+          </linearGradient>
+          <!-- Mancha de sol sobre la cresta de la colina -->
+          <radialGradient id="sunPatch" cx="0.32" cy="0.28" r="0.6">
+            <stop offset="0%" stop-color="#ffffc0" stop-opacity="0.35"/>
+            <stop offset="45%" stop-color="#d8f080" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#d8f080" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Bruma atmosferica pegada al horizonte -->
+          <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-opacity="0" style="stop-color:var(--bl-bruma,#eaf4ff)"/>
+            <stop offset="100%" stop-opacity="1" style="stop-color:var(--bl-bruma,#eaf4ff)"/>
+          </linearGradient>
+          <!-- Resplandor del sol bajo (amanecer y atardecer) y su halo -->
+          <radialGradient id="blGlowG">
+            <stop offset="0%" stop-opacity=".95" style="stop-color:var(--bl-glow,#ffd27a)"/>
+            <stop offset="32%" stop-opacity=".42" style="stop-color:var(--bl-glow,#ffd27a)"/>
+            <stop offset="100%" stop-opacity="0" style="stop-color:var(--bl-glow,#ffd27a)"/>
+          </radialGradient>
+          <radialGradient id="blSolG">
+            <stop offset="0%" stop-color="#fffef2"/>
+            <stop offset="34%" stop-color="#fff7d2"/>
+            <stop offset="40%" stop-color="#ffe9a8" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Desenfoques de las nubes (los usan los SVG de .bl-nube) -->
+          <filter id="blSuave" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+          <filter id="blDifuso" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+        </defs>
 
-    <!-- Cielo -->
-    <rect width="100%" height="100%" fill="url(#sky)"/>
+        <!-- Bruma en el horizonte (queda tapada por la colina salvo en el valle) -->
+        <rect class="bl-bruma" x="0" y="330" width="1024" height="140" fill="url(#haze)"/>
 
-    <!-- Nubes: cumulos con base plana, halo difuso + nucleo brillante -->
-    <!-- Grupo grande derecha (el protagonista del Bliss original) -->
-    <g>
-      <g fill="#ffffff" opacity="0.55" filter="url(#cloudBlurSoft)">
-        <ellipse cx="780" cy="120" rx="150" ry="44"/>
-        <ellipse cx="700" cy="100" rx="80" ry="36"/>
-        <ellipse cx="870" cy="105" rx="85" ry="34"/>
-      </g>
-      <g fill="#ffffff" opacity="0.92" filter="url(#cloudBlur)">
-        <ellipse cx="760" cy="118" rx="105" ry="26"/>
-        <ellipse cx="712" cy="96" rx="52" ry="24"/>
-        <ellipse cx="800" cy="92" rx="58" ry="26"/>
-        <ellipse cx="858" cy="110" rx="55" ry="20"/>
-      </g>
-    </g>
-    <!-- Grupo mediano izquierda -->
-    <g>
-      <g fill="#ffffff" opacity="0.5" filter="url(#cloudBlurSoft)">
-        <ellipse cx="200" cy="200" rx="110" ry="34"/>
-        <ellipse cx="265" cy="185" rx="60" ry="26"/>
-      </g>
-      <g fill="#ffffff" opacity="0.88" filter="url(#cloudBlur)">
-        <ellipse cx="195" cy="198" rx="78" ry="20"/>
-        <ellipse cx="240" cy="182" rx="42" ry="18"/>
-        <ellipse cx="150" cy="188" rx="36" ry="14"/>
-      </g>
-    </g>
-    <!-- Nubecillas sueltas -->
-    <g fill="#ffffff" filter="url(#cloudBlur)">
-      <ellipse cx="500" cy="80" rx="48" ry="13" opacity="0.7"/>
-      <ellipse cx="545" cy="70" rx="26" ry="10" opacity="0.6"/>
-      <ellipse cx="940" cy="225" rx="55" ry="12" opacity="0.55"/>
-      <ellipse cx="80" cy="90" rx="40" ry="10" opacity="0.5"/>
-      <ellipse cx="620" cy="250" rx="45" ry="9" opacity="0.4"/>
-    </g>
+        <!-- Sol bajo: resplandor + disco. _blissPinta() lo mueve; de día no se pinta -->
+        <g id="bl-sol" transform="translate(792 420)" style="display:none">
+          <ellipse class="bl-glow" rx="540" ry="330" fill="url(#blGlowG)"/>
+          <circle class="bl-disco" r="62" fill="url(#blSolG)"/>
+        </g>
 
-    <!-- Bruma en el horizonte (queda tapada por la colina salvo en el valle) -->
-    <rect x="0" y="330" width="1024" height="140" fill="url(#haze)"/>
+        <!-- Loma lejana asomando por el valle, a la derecha -->
+        <path d="M 470 470 Q 640 408 820 432 Q 930 446 1024 438 L 1024 560 L 470 560 Z" fill="url(#hillFar)" opacity="0.85"/>
 
-    <!-- Loma lejana asomando por el valle, a la derecha -->
-    <path d="M 470 470 Q 640 408 820 432 Q 930 446 1024 438 L 1024 560 L 470 560 Z" fill="url(#hillFar)" opacity="0.85"/>
+        <!-- Colina principal: cresta a la izquierda que cae hacia el valle -->
+        <path d="M -10 430
+                 C 70 352, 180 310, 320 316
+                 C 440 314, 530 372, 620 430
+                 C 710 484, 850 512, 1024 500
+                 L 1024 778 L -10 778 Z" fill="url(#hillMain)"/>
 
-    <!-- Colina principal: cresta a la izquierda que cae hacia el valle -->
-    <path d="M -10 430
-             C 70 352, 180 310, 320 316
-             C 440 314, 530 372, 620 430
-             C 710 484, 850 512, 1024 500
-             L 1024 778 L -10 778 Z" fill="url(#hillMain)"/>
+        <!-- Luz del sol banando la cresta -->
+        <path class="bl-luz" d="M -10 430
+                 C 70 352, 180 310, 320 316
+                 C 440 314, 530 372, 620 430
+                 C 710 484, 850 512, 1024 500
+                 L 1024 778 L -10 778 Z" fill="url(#sunPatch)"/>
 
-    <!-- Luz del sol banando la cresta -->
-    <path d="M -10 430
-             C 70 352, 180 310, 320 316
-             C 440 314, 530 372, 620 430
-             C 710 484, 850 512, 1024 500
-             L 1024 778 L -10 778 Z" fill="url(#sunPatch)"/>
+        <!-- Ondulaciones suaves de hierba (texturas muy tenues siguiendo la pendiente) -->
+        <g class="bl-hierba" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round">
+          <path d="M 40 600 C 220 520, 420 510, 660 560"/>
+          <path d="M 120 700 C 340 610, 580 600, 880 650"/>
+        </g>
+        <g fill="none" stroke="#1d5a0e" stroke-opacity="0.08" stroke-width="20" stroke-linecap="round">
+          <path d="M 0 660 C 240 575, 500 565, 780 615"/>
+          <path d="M 260 760 C 480 670, 720 660, 1024 705"/>
+        </g>
 
-    <!-- Ondulaciones suaves de hierba (texturas muy tenues siguiendo la pendiente) -->
-    <g fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="26" stroke-linecap="round">
-      <path d="M 40 600 C 220 520, 420 510, 660 560"/>
-      <path d="M 120 700 C 340 610, 580 600, 880 650"/>
-    </g>
-    <g fill="none" stroke="#1d5a0e" stroke-opacity="0.08" stroke-width="20" stroke-linecap="round">
-      <path d="M 0 660 C 240 575, 500 565, 780 615"/>
-      <path d="M 260 760 C 480 670, 720 660, 1024 705"/>
-    </g>
-
-    <!-- Sombras de nubes sobre la ladera -->
-    <ellipse cx="690" cy="520" rx="190" ry="48" fill="url(#cloudShadow)"/>
-    <ellipse cx="240" cy="640" rx="160" ry="42" fill="url(#cloudShadow)"/>
-
-    <!-- Borde de luz en la cresta -->
-    <path d="M -10 430 C 70 352, 180 310, 320 316 C 440 314, 530 372, 620 430"
-          fill="none" stroke="#e8ffb0" stroke-opacity="0.3" stroke-width="2.5"/>
-  </svg>
+        <!-- Borde de luz en la cresta (de noche lo pone la luna, más frío) -->
+        <path class="bl-borde" d="M -10 430 C 70 352, 180 310, 320 316 C 440 314, 530 372, 620 430"
+              fill="none" stroke-width="2.5"/>
+      </svg>
+      <!-- Sombras de las nubes: recorren la ladera por debajo de la cresta, así que no
+           hace falta recortarlas con la silueta de la colina -->
+      <div class="bl-sombra" style="--f:.49;top:61.5%;width:37%;height:12.5%;animation-duration:320s;animation-delay:-201s"></div>
+      <div class="bl-sombra" style="--f:.08;top:78%;width:31%;height:11%;animation-duration:380s;animation-delay:-113s"></div>
+    </div>
+  </div>
   </div>
 
   <div id="desktop-icons"></div>
@@ -1605,22 +1595,72 @@ button:focus-visible{outline:2px solid #ffd54f;outline-offset:-2px}
 /* Capa de fondo dedicada: aqui (y solo aqui) se aplican brillo/saturacion,
    para no oscurecer ventanas, iconos ni la barra de tareas */
 #desktop-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-/* Fondo SVG Windows XP Bliss - Responsive y Alta Calidad */
-#xp-bg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+/* ═══════════════════  § BLISS VIVO  ═══════════════════
+   El fondo por capas (ver el comentario del HTML). Los valores de :root de aquí abajo son
+   el Bliss de día: lo que se ve si el JavaScript no llega a tocarlos. */
+#xp-bg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;container-type:size;
+  --bl-c0:#1f55c4;--bl-c1:#3672dd;--bl-c2:#5b96ea;--bl-c3:#93c1f2;--bl-c4:#cfe4f7;
+  --bl-nube:#fff;--bl-halo:#fff;--bl-base:#b9cbea;--bl-nube-o:1;
+  --bl-luz:1;--bl-borde:#e8ffb0;--bl-borde-o:.3;--bl-bruma-o:.55;--bl-sombra:1;
+  --bl-estrellas:0;--bl-glow-o:0;--bl-sol-o:0;--bl-luna-o:0;--bl-luna-x:62%;--bl-luna-y:13%}
+/* El marco 4:3 que cubre la pantalla y se recorta centrado: lo mismo que hacía
+   preserveAspectRatio="xMidYMid slice", pero disponible para capas HTML. Primero con
+   vw/vh y, donde se pueda, con unidades de contenedor, que miden el fondo de verdad. */
+.bl-marco{position:absolute;--bl-w:max(100vw,133.334vh);--bl-h:max(100vh,75vw);width:var(--bl-w);height:var(--bl-h);left:calc(50% - var(--bl-w)/2);top:calc(50% - var(--bl-h)/2)}
+@supports (width:1cqw){.bl-marco{--bl-w:max(100cqw,133.334cqh);--bl-h:max(100cqh,75cqw)}}
+.bl-cielo{background:linear-gradient(180deg,var(--bl-c0) 0%,var(--bl-c1) 30%,var(--bl-c2) 55%,var(--bl-c3) 78%,var(--bl-c4) 100%)}
+#bl-colina{position:absolute;inset:0;display:block}
+.bl-bruma{opacity:var(--bl-bruma-o)}
+.bl-luz{opacity:var(--bl-luz)}
+.bl-hierba{stroke-opacity:calc(.012 + .033*var(--bl-luz))} /* las ondas claras de la hierba son reflejo del sol: de noche casi desaparecen */
+.bl-borde{stroke:var(--bl-borde);stroke-opacity:var(--bl-borde-o)}
+.bl-glow{opacity:var(--bl-glow-o)}
+.bl-disco{opacity:var(--bl-sol-o)}
+/* NUBES. Cada una es su propia capa y solo se traslada: la GPU la mueve sin repintar.
+   --x es su sitio "de foto": donde se queda si no hay animación (prefers-reduced-motion,
+   o nubes paradas desde Ajustes). El retardo negativo del HTML la hace arrancar ahí. */
+.bl-nubes{position:absolute;inset:0;opacity:var(--bl-nube-o)}
+.bl-nube{position:absolute;left:0;height:auto;overflow:visible;transform:translate3d(var(--x),0,0);will-change:transform;animation:blDeriva linear infinite}
+.bl-nube .n{fill:var(--bl-nube)}
+.bl-nube .h{fill:var(--bl-halo)}
+.bl-nube .b{fill:var(--bl-base)}
+@keyframes blDeriva{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(100vw,0,0)}}
+.bl-sombra{position:absolute;left:0;border-radius:50%;background:radial-gradient(closest-side,rgba(14,58,8,.3) 0%,rgba(14,58,8,0) 100%);opacity:var(--bl-sombra);transform:translate3d(calc(var(--bl-w)*var(--f)),0,0);will-change:transform;animation:blSombra linear infinite}
+@keyframes blSombra{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(var(--bl-w),0,0)}}
+/* ESTRELLAS. Tres capas de puntos (box-shadow, las reparte _blissEstrellas) que
+   parpadean a destiempo; de día ni se pintan. Se apagan hacia el horizonte. */
+.bl-estrellas{position:absolute;inset:0 0 28% 0;overflow:hidden;opacity:var(--bl-estrellas);-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+.bl-estrellas i{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;animation:blTitila 4.3s ease-in-out infinite alternate}
+.bl-estrellas i:nth-child(2){animation-duration:6.1s;animation-delay:-2s}
+.bl-estrellas i:nth-child(3){animation-duration:7.9s;animation-delay:-5s}
+@keyframes blTitila{from{opacity:1}to{opacity:.42}}
+.bl-luna{position:absolute;left:var(--bl-luna-x);top:var(--bl-luna-y);width:clamp(34px,5.4vmin,66px);aspect-ratio:1;opacity:var(--bl-luna-o);transform:translate(-50%,-50%) rotate(-18deg)}
+.bl-luna::before{content:'';position:absolute;inset:-190%;border-radius:50%;background:radial-gradient(closest-side,rgba(190,208,255,.26) 0%,rgba(150,176,245,.1) 36%,rgba(150,176,245,0) 100%)}
+.bl-luna svg{position:relative;display:block}
+#xp-bg.bl-de-dia .bl-estrellas,#xp-bg.bl-de-dia .bl-luna{display:none}
+/* Parado: nubes quietas desde Ajustes. En pausa: hay una ventana tapando el escritorio
+   y no tiene sentido gastar batería en un cielo que no se ve. */
+#xp-bg.bl-quieto .bl-nube,#xp-bg.bl-quieto .bl-sombra,#xp-bg.bl-quieto .bl-estrellas i{animation:none}
+#xp-bg.bl-pausa .bl-nube,#xp-bg.bl-pausa .bl-sombra,#xp-bg.bl-pausa .bl-estrellas i{animation-play-state:paused}
 
 #desktop-icons{padding:15px;display:flex;flex-direction:column;flex-wrap:wrap;gap:5px;height:calc(100% - var(--tb-h));align-content:flex-start}
 .desktop-icon{width:75px;padding:6px 2px;text-align:center;cursor:pointer;border-radius:3px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .desktop-icon:hover{background:rgba(255,255,255,.15)}
 .desktop-icon.selected{background:rgba(11,97,255,.4);border:1px dotted #fff}
 .desktop-icon .icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:32px;filter:drop-shadow(1px 1px 2px rgba(0,0,0,.5))}
-.desktop-icon .label{color:#fff;font-size:11px;text-shadow:1px 1px 2px rgba(0,0,0,.8);line-height:1.2;word-wrap:break-word;max-width:72px}
+.desktop-icon .label{color:#fff;font-size:11px;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 5px rgba(0,0,0,.5);line-height:1.2;word-wrap:break-word;max-width:72px}
 
 /* ═══════════════════  § BARRA DE TAREAS  ═══════════════════ */
-#taskbar{position:fixed;bottom:0;left:0;width:100%;height:var(--tb-h);padding-bottom:var(--sab);background:linear-gradient(180deg,#3168d5 0%,#2456b8 3%,#1941a5 6%,#1941a5 94%,#1635a0 100%);display:flex;align-items:center;z-index:5000;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 -1px 3px rgba(0,0,0,.3)}
+/* Los degradados de la barra, el botón Inicio, los botones de ventana y la bandeja son los de
+   Luna de verdad: azul #245edb con una franja de luz arriba, no un azul marino plano. */
+#taskbar{position:fixed;bottom:0;left:0;width:100%;height:var(--tb-h);padding-bottom:var(--sab);background:linear-gradient(180deg,#1f2f86 0%,#3165c4 3%,#3682e5 6%,#4490e6 10%,#3883e5 12%,#2b71e0 15%,#2663da 18%,#235bd6 20%,#2258d5 23%,#2157d6 38%,#245ddb 54%,#2562df 86%,#245fdc 89%,#2158d4 92%,#1d4ec0 95%,#1941a5 98%);display:flex;align-items:center;z-index:5000;box-shadow:0 -1px 3px rgba(0,0,0,.3)}
 /* height/margin/padding con --sab: el verde llega al borde físico del móvil pero el
    texto se queda en los 36px de arriba, fuera de la zona de gestos del sistema */
-#start-btn{height:calc(100% + var(--sab));margin-bottom:calc(-1 * var(--sab));padding:0 12px var(--sab) 6px;background:linear-gradient(180deg,#3c9a3c 0%,#308a30 15%,#2d7e2d 50%,#257025 85%,#1e651e 100%);border:none;color:#fff;font-size:13px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:5px;border-radius:0 8px 8px 0;letter-spacing:.5px;text-shadow:0 1px 1px rgba(0,0,0,.3);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 4px rgba(0,0,0,.18)}
-#start-btn:hover{background:linear-gradient(180deg,#4cb04c 0%,#3c9a3c 15%,#359035 50%,#2d802d 85%,#257025 100%)}
+#start-btn{height:calc(100% + var(--sab));margin-bottom:calc(-1 * var(--sab));padding:0 16px var(--sab) 7px;background:radial-gradient(120% 95% at 20% 0%,rgba(255,255,255,.36) 0%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#5fb65a 0%,#45a244 9%,#3c953c 22%,#388f38 52%,#368a36 78%,#2e7a2e 92%,#256825 100%);border:none;color:#fff;font-size:14px;font-weight:bold;font-style:italic;cursor:pointer;display:flex;align-items:center;gap:5px;border-radius:0 9px 11px 0;letter-spacing:.2px;text-shadow:1px 1px 2px rgba(0,0,0,.55);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset -3px 0 5px -2px rgba(0,0,0,.4),2px 0 3px rgba(0,0,0,.3)}
+#start-btn:hover{background:radial-gradient(120% 95% at 20% 0%,rgba(255,255,255,.44) 0%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#72c86c 0%,#55b353 9%,#48a647 22%,#429f42 52%,#3f993f 78%,#358935 92%,#2b752b 100%)}
+#start-btn:active{background:linear-gradient(180deg,#2c6f2c 0%,#2f7a2f 22%,#318231 60%,#2d7a2d 100%);box-shadow:inset 1px 2px 4px rgba(0,0,0,.5)}
+body.theme-classic #start-btn,body.era-95 #start-btn{font-style:normal;text-shadow:none}
+body.theme-aero #start-btn{text-shadow:none} /* el orbe de Vista no lleva texto: sin esto se veía su sombra */
 #start-btn .win-icon{width:20px;height:20px;display:grid;grid-template-columns:1fr 1fr;gap:1px;transform:rotate(-5deg)}
 #start-btn .win-icon div{border-radius:1px}
 #start-btn .win-icon div:nth-child(1){background:#f25022}
@@ -1628,11 +1668,12 @@ button:focus-visible{outline:2px solid #ffd54f;outline-offset:-2px}
 #start-btn .win-icon div:nth-child(3){background:#00a4ef}
 #start-btn .win-icon div:nth-child(4){background:#ffb900}
 #taskbar-items{display:flex;height:100%;flex:1;padding:0 4px;gap:2px;overflow:hidden}
-.taskbar-item{height:26px;padding:0 8px;background:linear-gradient(180deg,#3c7de0 0%,#2b6cd0 50%,#2460c0 100%);border:1px solid #1a4fa0;border-radius:2px;color:#fff;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:4px;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px rgba(0,0,0,.3);margin-top:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-.taskbar-item.active{background:linear-gradient(180deg,#1e52b8 0%,#1844a0 50%,#123890 100%);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
-.taskbar-item:hover{background:linear-gradient(180deg,#4c8df0 0%,#3c7de0 50%,#3470d0 100%)}
+.taskbar-item{height:26px;padding:0 8px;background:linear-gradient(180deg,#5296f8 0%,#3c81f3 14%,#3a7df0 60%,#3273e6 100%);border:1px solid #1d4bb0;border-radius:3px;color:#fff;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:4px;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px rgba(0,0,0,.3);margin-top:4px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.3),inset -1px 0 0 rgba(0,0,0,.16)}
+.taskbar-item.active{background:linear-gradient(180deg,#1a48a6 0%,#1e52b7 30%,#2059c4 100%);border-color:#143a8c;box-shadow:inset 1px 1px 2px rgba(0,0,0,.55),inset -1px 0 0 rgba(255,255,255,.07)}
+.taskbar-item:hover{background:linear-gradient(180deg,#72aeff 0%,#58a0ff 14%,#4f95f8 60%,#4489ee 100%)}
+.taskbar-item.active:hover{background:linear-gradient(180deg,#2254b8 0%,#2860c9 30%,#2b67d4 100%)}
 .taskbar-item .item-icon{font-size:14px}
-#system-tray{height:calc(100% + var(--sab));margin-bottom:calc(-1 * var(--sab));padding:0 10px var(--sab);background:linear-gradient(180deg,#0f8ce0 0%,#0c6fc0 50%,#0960a0 100%);display:flex;align-items:center;gap:8px;font-size:11px;color:#fff;border-left:1px solid rgba(0,0,0,.2);box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+#system-tray{height:calc(100% + var(--sab));margin-bottom:calc(-1 * var(--sab));padding:0 10px var(--sab);background:linear-gradient(180deg,#0c59b9 1%,#139ee9 6%,#18b5f2 10%,#139beb 14%,#1290e8 19%,#0d8dea 63%,#0d9ff1 81%,#0f9eed 88%,#119be9 91%,#1392e2 94%,#137ed7 97%,#095bc9 100%);display:flex;align-items:center;gap:8px;font-size:11px;color:#fff;border-left:1px solid #1042af;box-shadow:inset 1px 0 1px #18bbff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 /* La hora es lo último que se sacrifica: si algo no cabe en la bandeja, que sean los iconos.
    Sin esto, en un móvil estrecho se veía «12:0» y la fecha cortada. */
 #clock{font-size:11px;font-weight:bold;flex-shrink:0;white-space:nowrap}
@@ -1700,6 +1741,13 @@ button:focus-visible{outline:2px solid #ffd54f;outline-offset:-2px}
 /* En móvil el aviso ocupa casi todo el ancho, igual que el menú Inicio (z-index:5001):
    por debajo de él para que si coinciden sea el menú el que gane, no el aviso tapándolo. */
 @media(max-width:600px){#ach-toast{right:8px;left:8px;bottom:calc(var(--tb-h) + 6px);z-index:4990}}
+/* Con la vista móvil las ventanas ocupan la pantalla, y abajo están los mandos táctiles de
+   los juegos: el aviso salía justo encima de ellos a media partida. Arriba no estorba (y
+   se quita con un toque). */
+/* El botón de propiedades de las fichas medía 18 px: con el dedo no se acertaba. */
+body.mobile-layout .drive-item .drive-info{top:0;right:0;width:28px;height:28px;line-height:28px;font-size:15px;opacity:.9}
+body.mobile-layout #ach-toast{top:calc(var(--mobile-top,0px) + 6px);bottom:auto;right:8px;left:8px;z-index:4990;padding:7px 12px;animation-name:achInTop;cursor:pointer}
+@keyframes achInTop{0%{opacity:0;transform:translateY(-18px)}100%{opacity:1;transform:none}}
 /* Progreso del Coleccionista dentro del panel de Logros */
 .ach-collector{margin:0 10px 6px;padding:8px 10px;background:linear-gradient(180deg,#fffef5,#f3eeda);border:1px solid #d8cfa8;border-radius:5px;flex-shrink:0}
 .ach-col-head{font-size:11px;font-weight:bold;color:#8a6d1a;margin-bottom:6px}
@@ -1886,6 +1934,10 @@ body.theme-classic #show-desktop{color:#000;background:#c0c0c0;border-color:#fff
 /* ═══════════════════  § MENU INICIO  ═══════════════════ */
 #start-menu{position:fixed;bottom:var(--tb-h);left:0;width:380px;background:#fff;border:2px solid var(--xp-borde);border-radius:var(--xp-radio) var(--xp-radio) 0 0;z-index:5001;display:none;box-shadow:var(--xp-sombra);overflow:hidden}
 #start-menu.show{display:block}
+/* El menú sube desde el botón en vez de aparecer de golpe. Solo en escritorio: en la vista
+   móvil el menú ya se coloca con transform y la animación se lo pisaría. */
+body:not(.mobile-layout) #start-menu.show{animation:menuInicio .14s cubic-bezier(.2,.8,.3,1)}
+@keyframes menuInicio{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .start-header{background:linear-gradient(180deg,#245edb,#1a45b0);padding:8px 10px;display:flex;align-items:center;gap:10px;color:#fff}
 .start-avatar{width:40px;height:40px;background:linear-gradient(180deg,#3a8fd4 0%,#2a70b0 100%);border:2px solid #fff;border-radius:5px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:1px 1px 4px rgba(0,0,0,.3)}
 .start-username{font-size:14px;font-weight:bold;text-shadow:1px 1px 2px rgba(0,0,0,.3)}
@@ -1946,16 +1998,21 @@ body.era-vista #start-search:focus{box-shadow:0 0 0 3px rgba(120,180,255,.45),0 
 .window .resize-handle{position:absolute;bottom:0;right:0;width:16px;height:16px;cursor:nwse-resize;z-index:10}
 .window .resize-handle::before{content:'';position:absolute;bottom:3px;right:3px;width:8px;height:8px;border-right:2px solid #888;border-bottom:2px solid #888}
 .window .resize-handle::after{content:'';position:absolute;bottom:7px;right:7px;width:4px;height:4px;border-right:2px solid #888;border-bottom:2px solid #888}
-/* ANIMACION DE VENTANA. Corta a proposito: 160 ms al abrir y 200 al minimizar hacia la
-   barra de tareas. La regla global de prefers-reduced-motion (arriba del todo) ya las
+/* ANIMACION DE VENTANA. Corta a proposito: 160 ms al abrir y 240 al minimizar. Al
+   minimizar la ventana vuela hasta SU boton de la barra de tareas (minimizeWindow mide
+   el boton y deja el destino en --min-x/--min-y/--min-s) y al restaurarla sale de el:
+   asi se ve a donde ha ido cada una. Sin esas variables cae hacia abajo, como antes.
+   La regla global de prefers-reduced-motion (arriba del todo) ya las
    anula sola, asi que no hace falta repetirla aqui.
    .minimized sigue siendo display:none: la animacion la pinta .win-min ANTES de ocultarla,
    y el JS quita la clase al terminar. Si el navegador no dispara animationend, el
    temporizador de respaldo la oculta igual. */
 @keyframes winIn{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
-@keyframes winMin{from{opacity:1;transform:none}to{opacity:0;transform:scale(.3) translateY(60%)}}
+@keyframes winMin{0%{opacity:1;transform:none}55%{opacity:.9}100%{opacity:0;transform:translate(var(--min-x,0px),var(--min-y,60%)) scale(var(--min-s,.3))}}
+@keyframes winRest{0%{opacity:0;transform:translate(var(--min-x,0px),var(--min-y,60%)) scale(var(--min-s,.3))}45%{opacity:.9}100%{opacity:1;transform:none}}
 .window.win-open{animation:winIn .16s cubic-bezier(.2,.7,.3,1)}
-.window.win-min{animation:winMin .2s cubic-bezier(.5,0,.75,.3) forwards;transform-origin:50% 100%}
+.window.win-min{animation:winMin .24s cubic-bezier(.45,0,.85,.4) forwards}
+.window.win-rest{animation:winRest .22s cubic-bezier(.15,.75,.3,1)}
 .window.minimized{display:none!important}
 .window.focused{z-index:200}
 .window-titlebar{background:linear-gradient(180deg,#0997ff 0%,#0053e0 8%,#0050d8 20%,#0060e8 40%,#0070f0 60%,#0058e0 80%,#0048c8 95%,#0040b8 100%);padding:3px 5px 3px 8px;display:flex;align-items:center;justify-content:space-between;border-radius:6px 6px 0 0;cursor:default;height:28px;position:relative}
@@ -2042,6 +2099,12 @@ body.era-vista #start-search:focus{box-shadow:0 0 0 3px rgba(120,180,255,.45),0 
 .wallpaper-option{height:55px;border-radius:6px;cursor:pointer;border:3px solid transparent;transition:all .2s;position:relative;overflow:hidden}
 .wallpaper-option:hover{border-color:#88b8f0;transform:scale(1.03)}
 .wallpaper-option.active{border-color:#0054e5;box-shadow:0 0 8px rgba(0,84,229,.4)}
+.bliss-modos{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
+.bliss-modo{padding:4px 10px;font:11px Tahoma,sans-serif;color:#000;background:linear-gradient(180deg,#fff,#ece9d8);border:1px solid #7f9db9;border-radius:3px;cursor:pointer}
+.bliss-modo:hover{border-color:#0054e5}
+.bliss-modo.active{background:linear-gradient(180deg,#2f6fe0,#1c4fc0);border-color:#123a94;color:#fff;font-weight:bold}
+.bliss-chk{display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer}
+#bliss-opts[hidden]{display:none}
 .wallpaper-option.active::after{content:'\2713';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:18px;font-weight:bold;text-shadow:0 0 4px rgba(0,0,0,.8)}
 .color-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .color-row label{font-size:11px;color:#333;min-width:70px}
@@ -2645,6 +2708,7 @@ body.era-vista #start-search:focus{box-shadow:0 0 0 3px rgba(120,180,255,.45),0 
 #dim-layer{position:fixed;inset:0;z-index:8000;pointer-events:none;display:none}
 body.night-mode #desktop{filter:invert(1) hue-rotate(180deg)}
 body.night-mode #desktop img,body.night-mode #desktop video,body.night-mode #desktop canvas,body.night-mode #desktop svg,body.night-mode #desktop #xp-bg,body.night-mode #desktop .desktop-icon .icon-img{filter:invert(1) hue-rotate(180deg)}
+body.night-mode #desktop #xp-bg svg{filter:none} /* ya los re-invierte #xp-bg entero */
 /* ═══════════════════  § TABLA PERIÓDICA · CONVERSOR  ═══════════════════ */
 .pt-root{display:flex;flex-direction:column;height:100%;background:#eef2f8;font-family:Tahoma,sans-serif}
 .pt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 8px;background:linear-gradient(180deg,#f6f9ff,#e4ecf8);border-bottom:1px solid #cdd7e6}
@@ -2992,14 +3056,21 @@ body.theme-classic .start-header{background:linear-gradient(90deg,#000080,#1084d
 body.theme-olive .window{border-color:#6f7d43!important}
 body.theme-olive .window.focused .window-titlebar{background:linear-gradient(180deg,#b6c383,#7a8a4a 40%,#5e6b3c)!important}
 body.theme-olive #taskbar{background:linear-gradient(180deg,#a8b871 0%,#7d8d4c 50%,#5f6e3a 100%)!important}
-body.theme-olive #system-tray{background:linear-gradient(180deg,#8d9d5c,#6c7c42)!important;border-left-color:rgba(0,0,0,.25)}
+body.theme-olive #system-tray{background:linear-gradient(180deg,#8d9d5c,#6c7c42)!important;border-left-color:rgba(0,0,0,.25);box-shadow:inset 1px 0 0 rgba(255,255,255,.22)}
+/* Los botones de ventana de la barra seguían azules sobre la barra verde oliva */
+body.theme-olive .taskbar-item{background:linear-gradient(180deg,#c3cf94 0%,#a3b26c 14%,#98a862 60%,#8a9a56 100%);border-color:#5a6836}
+body.theme-olive .taskbar-item:hover{background:linear-gradient(180deg,#d2dca8 0%,#b3c17e 14%,#a8b872 60%,#9aaa66 100%)}
+body.theme-olive .taskbar-item.active,body.theme-olive .taskbar-item.active:hover{background:linear-gradient(180deg,#56633a 0%,#62703f 30%,#6c7a47 100%);border-color:#434e2a}
 body.theme-olive #start-menu{border-color:#5e6b3c}
 body.theme-olive .start-header{background:linear-gradient(180deg,#a8b871,#6f7d43)!important}
 body.theme-silver .window{border-color:#7f7f94!important}
 body.theme-silver .window.focused .window-titlebar{background:linear-gradient(180deg,#f4f4f8,#b9b9c8 45%,#8f8fa4)!important}
 body.theme-silver .window.focused .window-titlebar .window-title{color:#1a1a2a;text-shadow:none}
 body.theme-silver #taskbar{background:linear-gradient(180deg,#dcdce6 0%,#b0b0c0 50%,#8a8a9e 100%)!important}
-body.theme-silver #system-tray{background:linear-gradient(180deg,#c2c2d0,#9898ac)!important;color:#222!important}
+body.theme-silver #system-tray{background:linear-gradient(180deg,#c2c2d0,#9898ac)!important;color:#222!important;border-left-color:rgba(0,0,0,.25);box-shadow:inset 1px 0 0 rgba(255,255,255,.4);text-shadow:none}
+body.theme-silver .taskbar-item{background:linear-gradient(180deg,#fbfbfd 0%,#e4e4ec 14%,#d2d2de 60%,#bebecd 100%);border-color:#7c7c92;color:#1a1a2a;text-shadow:none}
+body.theme-silver .taskbar-item:hover{background:linear-gradient(180deg,#ffffff 0%,#f0f0f6 14%,#e2e2ec 60%,#d0d0dc 100%)}
+body.theme-silver .taskbar-item.active,body.theme-silver .taskbar-item.active:hover{background:linear-gradient(180deg,#8e8ea4 0%,#9c9cb0 30%,#a8a8ba 100%);border-color:#62627a;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 body.theme-silver #system-tray #clock{color:#222}
 body.theme-silver #start-menu{border-color:#8a8a9e}
 body.theme-silver .start-header{background:linear-gradient(180deg,#dcdce6,#9c9cb0)!important}
@@ -3011,7 +3082,7 @@ body.theme-aero .window:not(.focused) .window-titlebar{background:linear-gradien
 body.theme-aero .window-title{color:#eaf3ff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 body.theme-aero .window-controls button{border-radius:4px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06))}
 body.theme-aero #taskbar{background:linear-gradient(180deg,rgba(24,44,84,.92),rgba(10,22,52,.94))!important;border-top:1px solid rgba(140,180,255,.5);backdrop-filter:blur(8px)}
-body.theme-aero #system-tray{background:linear-gradient(180deg,rgba(40,70,130,.6),rgba(20,40,90,.6))!important;border-left:1px solid rgba(150,190,255,.35)}
+body.theme-aero #system-tray{background:linear-gradient(180deg,rgba(40,70,130,.6),rgba(20,40,90,.6))!important;border-left:1px solid rgba(150,190,255,.35);box-shadow:none}
 /* En Aero el botón es una pastilla redonda de alto fijo: sin margin-bottom:0 el
    desplazamiento de la zona segura la metería en la franja de gestos */
 body.theme-aero #start-btn{background:radial-gradient(circle at 50% 38%,#7dff9a,#2ea44f 60%,#0c6b2a)!important;color:transparent;border:2px solid rgba(255,255,255,.5);border-radius:50%;width:46px;height:30px;margin-bottom:0;box-shadow:0 0 12px rgba(80,255,140,.5),0 2px 6px rgba(0,0,0,.5)}
@@ -4456,7 +4527,7 @@ body.mobile-layout .start-item,body.mobile-layout .settings-tab{min-height:44px}
 body.mobile-layout #context-menu{min-width:0;max-width:var(--mobile-width);max-height:var(--mobile-height);overflow:auto}
 body.mobile-layout #context-menu .ctx-item{min-height:44px;white-space:normal}
 body.mobile-layout #calendar-popup{left:var(--mobile-left);right:auto;bottom:auto;top:calc(var(--mobile-top) + var(--mobile-height));transform:translateY(-100%);width:min(320px,var(--mobile-width));max-height:var(--mobile-height);overflow:auto}
-body.mobile-layout .window.win-open,body.mobile-layout .window.win-min{animation:none}
+body.mobile-layout .window.win-open,body.mobile-layout .window.win-min,body.mobile-layout .window.win-rest{animation:none}
 
 /* Anillo de foco visible solo para navegación por teclado (no con ratón) */
 :focus-visible{outline:2px solid #ffd54a;outline-offset:1px}
@@ -5531,7 +5602,7 @@ body.mobile-layout .window.win-open,body.mobile-layout .window.win-min{animation
 // ========== SYSTEM ==========
 // Versión única de la app. Súbela en cada despliegue Y en sw.js (mismo número):
 // el cambio de bytes del sw dispara la actualización, y un test verifica que coinciden.
-const APP_VERSION = '0.74.0';
+const APP_VERSION = '0.75.0';
 
 // ========== FALLOS QUE SE IGNORAN A PROPÓSITO ==========
 // El sistema está lleno de try/catch mudos, y es deliberado: una API que este navegador no
@@ -10516,7 +10587,7 @@ function showBSOD(){
 // Guarda qué ventanas hay abiertas (y dónde) y las restaura tras el arranque.
 const SESSION_OPENERS={
   systemhealth:()=>openSystemHealth(),contentsearch:()=>openContentSearch(),
-  proyectos:()=>openProyectos(),juegazos:()=>openJuegazos(),garmin:()=>openGarmin(),juegos:()=>openGamesFolder(),
+  proyectos:()=>openProyectos(),juegazos:()=>openJuegazos(),juegos:()=>openGamesFolder(),
   calc:()=>openCalculator(),notas:()=>openNotepad(),reloj:()=>openClock(),visor:()=>openImageViewer(),
   terminal:()=>openTerminal(),paint:()=>openPaint(),ajustes:()=>openSettings(),about:()=>openAbout(),
   papelera:()=>openPapelera(),records:()=>openRecords(),msn:()=>openMSN(),netscape:()=>openNetscape(),
@@ -10553,8 +10624,11 @@ function restoreSession(){
       if(window.innerWidth>600){
         if(s.w)win.style.width=s.w;
         if(s.h)win.style.height=s.h;
-        if(s.l)win.style.left=Math.max(60-win.offsetWidth,Math.min(parseInt(s.l)||60,window.innerWidth-80))+'px';
-        if(s.t)win.style.top=Math.max(0,Math.min(parseInt(s.t)||28,window.innerHeight-80))+'px';
+        // Number.isFinite y no "||": una ventana pegada al borde (left o top 0, p. ej. encajada
+        // a la izquierda) volvía desplazada a 60,28 porque el 0 se tomaba por "sin dato".
+        const sl=parseInt(s.l),st=parseInt(s.t);
+        if(Number.isFinite(sl))win.style.left=Math.max(60-win.offsetWidth,Math.min(sl,window.innerWidth-80))+'px';
+        if(Number.isFinite(st))win.style.top=Math.max(0,Math.min(st,window.innerHeight-80))+'px';
         if(s.max)toggleMaximize(win.id);
       }
       if(s.min)minimizeWindow(win.id,true);
@@ -10727,6 +10801,7 @@ function achToast(a){
   const t=document.createElement('div');
   t.id='ach-toast';
   t.innerHTML='<div class="ach-t-ic">'+a.icon+'</div><div><div class="ach-t-h">&#127881; Logro desbloqueado</div><div class="ach-t-l">'+a.label+'</div></div>';
+  t.onclick=()=>t.remove(); // un toque lo quita: en el móvil tapa lo que tenga debajo
   document.body.appendChild(t);
   try{playTone(659,0.09,'sine',0.35);setTimeout(()=>playTone(880,0.14,'sine',0.3),95);}catch(e){_ignora(e);}
   setTimeout(()=>{ if(t.parentNode)t.remove(); },4200);
@@ -11973,7 +12048,7 @@ const MAIL_MSGS=[
   {id:'m3',from:'jorge_de_clase',subj:'fotos_graciosas.pps (2,4 MB)',date:'10/07/2004',
    body:'<div>jajajaja mira el powerpoint q me han pasado esta wapisimo<br><br><span style="border:1px solid #999;padding:3px 8px;background:#eee">&#128206; fotos_graciosas.pps</span><br><br><small>(no lo abras en el trabajo jajaja)</small></div>'},
   {id:'m4',from:'Alejandro Torrecillas',subj:'Mis proyectos web (esto sí es de verdad)',date:'hoy',
-   body:'<div>Hola: entre tanto spam de 2004, un correo real. Estas son mis webs:<br><br>&#128663; <a href="https://solutioncar.torrecillas.cat" target="_blank" rel="noopener noreferrer">SolutionCar</a> — gesti&oacute;n de veh&iacute;culos<br>&#127828; <a href="https://woodpeckers.es" target="_blank" rel="noopener noreferrer">Woodpecker\'s</a> — hamburguesas en Gav&agrave;<br>&#127843; <a href="https://tottorigava.es" target="_blank" rel="noopener noreferrer">Tottori</a> — japon&eacute;s en Gav&agrave;<br>&#127865; <a href="https://miamilounge.es" target="_blank" rel="noopener noreferrer">Miami Lounge</a> — Costa Dorada<br><br>Un saludo,<br>Alejandro</div>'},
+   body:'<div>Hola: entre tanto spam de 2004, un correo real. Estas son mis webs:<br><br>&#128663; <a href="https://solutioncar.torrecillas.cat" target="_blank" rel="noopener noreferrer">SolutionCar</a> — gesti&oacute;n de veh&iacute;culos<br>&#127828; <a href="https://woodpeckers.es" target="_blank" rel="noopener noreferrer">Woodpecker\'s</a> — hamburguesas en Gav&agrave;<br>&#127843; <a href="https://tottorigava.com" target="_blank" rel="noopener noreferrer">Tottori</a> — japon&eacute;s en Gav&agrave;<br>&#127865; <a href="https://miamilounge.es" target="_blank" rel="noopener noreferrer">Miami Lounge</a> — Costa Dorada<br><br>Un saludo,<br>Alejandro</div>'},
   {id:'m5',from:'Servicio_MSN_Oficial',subj:'Tu cuenta sera ELIMINADA (reenvia este correo)',date:'09/07/2004',
    body:'<div style="color:#00c">Estimado usuario:<br>Hotmail esta lleno. Si no reenvias este correo a TODOS tus contactos, tu cuenta sera eliminada el viernes.<br><br>Atentamente,<br><b>Bill Gates en persona</b><br><small style="color:#999">(este correo es 100% oficial, f&iacute;jate que lo pone aqu&iacute;)</small></div>'},
   {id:'m6',from:'Hotmail Staff',subj:'Confirmacion: has sido uno de los elegidos',date:'08/07/2004',
@@ -12068,7 +12143,7 @@ const ENCARTA_ARTS=[
   {id:'modem',t:'Módem de 56k',cat:'Música experimental',see:['emule'],
    b:'<p>Dispositivo de conexión a Internet e instrumento de música concreta. Su obra más conocida, <i>pshhh-kzzzz (1997)</i>, se interpretaba cada vez que alguien quería entrar en Internet y se interrumpía cuando mamá cogía el teléfono.</p><p>Puede escucharse una reconstrucción fiel abriendo Netscape Navigator en este equipo.</p>'},
   {id:'gava',t:'Gavà',cat:'Geografía',see:['torrecillas'],
-   b:'<p>Ciudad del Baix Llobregat (Barcelona) con playa, espárragos con denominación de origen y una escena gastronómica sorprendente:</p><p>&#127828; <a href="https://woodpeckers.es" target="_blank" rel="noopener noreferrer">Woodpecker\'s</a> — posiblemente las mejores hamburguesas del mundo.<br>&#127843; <a href="https://tottorigava.es" target="_blank" rel="noopener noreferrer">Tottori</a> — cocina japonesa de verdad.</p>'},
+   b:'<p>Ciudad del Baix Llobregat (Barcelona) con playa, espárragos con denominación de origen y una escena gastronómica sorprendente:</p><p>&#127828; <a href="https://woodpeckers.es" target="_blank" rel="noopener noreferrer">Woodpecker\'s</a> — posiblemente las mejores hamburguesas del mundo.<br>&#127843; <a href="https://tottorigava.com" target="_blank" rel="noopener noreferrer">Tottori</a> — cocina japonesa de verdad.</p>'},
   {id:'torrecillas',t:'Torrecillas, Alejandro',cat:'Biografías',see:['gava','xp'],
    b:'<p>Desarrollador español (Gavà). Autor de este sistema operativo y de un peque&ntilde;o imperio de webs: restaurantes, ocio en la Costa Dorada y una aplicación de gestión de vehículos.</p><p>Obras completas en la carpeta <b>Proyectos</b> del escritorio.</p>'},
   {id:'reggaeton',t:'Reggaetón (2004)',cat:'Música',see:['emule'],
@@ -24873,7 +24948,7 @@ const NS_HOME_URL='about:home';
 const NS_BOOKMARKS=[
   {label:'Torrecillas OS (inicio)',url:'https://torrecillas.cat'},
   {label:"Woodpecker's",url:'https://woodpeckers.es'},
-  {label:'Restaurante Tottori',url:'https://tottorigava.es'},
+  {label:'Restaurante Tottori',url:'https://tottorigava.com'},
   {label:'Miami Lounge',url:'https://miamilounge.es'},
   {label:'SolutionCar',url:'https://solutioncar.torrecillas.cat'}
 ];
@@ -24891,7 +24966,7 @@ const NS_HOME=`<!doctype html><html><head><meta charset="utf-8"><title>Inicio</t
 <td align="center"><a href="#" onclick="parent.netscapeGo('https://woodpeckers.es');return false">&#127828; Woodpecker's</a><br><small>hamburguesas legendarias</small></td>
 </tr>
 <tr>
-<td align="center"><a href="#" onclick="parent.netscapeGo('https://tottorigava.es');return false">&#127843; Tottori</a><br><small>japon&eacute;s de Gav&agrave;</small></td>
+<td align="center"><a href="#" onclick="parent.netscapeGo('https://tottorigava.com');return false">&#127843; Tottori</a><br><small>japon&eacute;s de Gav&agrave;</small></td>
 <td align="center"><a href="#" onclick="parent.netscapeGo('https://miamilounge.es');return false">&#127865; Miami Lounge</a><br><small>c&oacute;cteles en la Costa Dorada</small></td>
 </tr>
 </table>
@@ -25554,7 +25629,7 @@ function _searchIndex(){
   ];
   gamesApps.forEach(g=>ix.push({label:g.label,icon:g.icon,hint:'Juego',run:()=>openGame(g.key)}));
   proyectosApps.forEach(p=>ix.push({label:p.label,icon:p.icon,hint:'Proyecto',run:()=>window.open(p.link,'_blank','noopener,noreferrer')}));
-  garminApps.forEach(g=>ix.push({label:g.label,icon:g.icon,hint:'App Garmin',run:()=>window.open(g.link,'_blank','noopener,noreferrer')}));
+  ix.push({label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,hint:'Connect IQ',run:openGarmin});
   [['Calculadora',ico('calculadora'),openCalculator],['Paint',ico('paint'),openPaint],['Bloc de notas',ico('bloc'),openNotepad],
    ['Reloj',ico('reloj'),openClock],['Visor de imágenes',ico('visor'),openImageViewer],['MSN Messenger',ico('msn'),openMSN],
    ['Winamp',ico('musica'),openPlayer],['Reproductor de vídeo',ico('video'),openVideo],['WordArt',ico('wordart'),openWordArt],
@@ -25610,28 +25685,20 @@ function clearStartSearch(){
 
 // ========== PROPIEDADES DE PROYECTO (portfolio) ==========
 // Las filas del centro de la ficha cambian según de dónde salga: una web de cliente se
-// describe por dónde está y a qué se dedica; una app de la tienda de Garmin, por su
-// versión y en cuántos relojes entra. Lo que NO se guarda aquí son descargas ni
-// valoración: se quedarían congeladas en el HTML, que es justo lo que se acaba de
-// arreglar en el JSON-LD.
+// describe por dónde está y a qué se dedica; un programa que se descarga, por su versión
+// y en qué sistemas entra. Lo que NO se guarda aquí son descargas ni valoración: se
+// quedarían congeladas en el HTML.
 function _propsFilas(app,host){
   const enlace=`<a href="${app.link}" target="_blank" rel="noopener noreferrer">${host}</a>`;
   // Un programa que se descarga no está "en producción" en ninguna zona: lo que dice algo
   // de él es en qué sistemas entra, por qué versión va, con qué licencia y dónde se baja.
-  // La versión sí se guarda aquí (como en las de Garmin): la publica uno mismo.
+  // La versión sí se guarda aquí: la publica uno mismo.
   if(app.repo)return [
     ['Tipo',`<b>${app.type}</b>`],
     ['Web',enlace],
     ['Versión',`<b>${app.ver}</b>`],
     ['Sistemas',`<b>${app.sistemas}</b>`],
     ['Licencia',`<b>${app.licencia}</b>`]
-  ];
-  if(app.tienda)return [
-    ['Tipo',`<b>${app.type}</b>`],
-    ['Tienda',`<b>${app.tienda}</b>`],
-    ['Versión',`<b>${app.ver}</b>`],
-    ['Compatible con',`<b>${app.devs} modelos de reloj</b>`],
-    ['Ficha',enlace]
   ];
   return [
     ['Tipo',`<b>${app.type||'Sitio web'}</b>`],
@@ -25641,12 +25708,11 @@ function _propsFilas(app,host){
   ];
 }
 function openProjectProps(pid){
-  const app=proyectosApps.find(p=>p.id===pid)||garminApps.find(p=>p.id===pid);
+  const app=proyectosApps.find(p=>p.id===pid);
   if(!app)return;
   if(focusExisting('props-'+pid))return;
   const chips=(app.tech||[]).map(t=>`<span class="props-chip">${t}</span>`).join('');
-  // Solo el dominio: la ruta completa (el UUID de las fichas de Garmin) partía fatal a
-  // media palabra en el diálogo. El enlace sigue yendo a la URL completa, solo cambia el texto.
+  // Solo el dominio: una ruta larga partía fatal a media palabra en el diálogo. El enlace sigue yendo a la URL completa, solo cambia el texto.
   const host=new URL(app.link).hostname;
   const filas=_propsFilas(app,host)
     .map(([k,v])=>`<div class="props-row"><span>${k}:</span>${v}</div>`).join('');
@@ -25657,9 +25723,9 @@ function openProjectProps(pid){
     <div class="props-sep"></div>
     <p class="props-desc">${app.desc||''}</p>
     <div class="props-chips">${chips}</div>
-    <div class="props-foot"><button class="props-visit">&#127760; ${app.tienda?'Ver en la tienda':'Visitar sitio'}</button></div>
+    <div class="props-foot"><button class="props-visit">&#127760; Visitar sitio</button></div>
   </div>`;
-  createWindow('Propiedades de '+app.label,'&#8505;&#65039;',380,430,content,{statusbar:false,onCreated:(id,win)=>{
+  createWindow('Propiedades de '+app.label,'&#8505;&#65039;',380,430,content,{statusbar:false,mobileFill:false,onCreated:(id,win)=>{
     const b=win.querySelector('.props-visit');
     if(b)b.onclick=()=>window.open(app.link,'_blank','noopener,noreferrer');
   }});
@@ -25862,7 +25928,7 @@ function openGamesFolder(){
 // Mismo motivo que GAME_ICONS: eran emoji y cada dispositivo los pintaba a su manera, o no
 // los pintaba (sin fuente de emoji salia un cuadrado vacio; 🪖 y 🪪 ni siquiera existen en
 // Windows 10). Van dibujados con la misma gramatica: fondo redondeado de color saturado,
-// formas planas y un brillo. Una ficha nueva en proyectosApps, juegazosApps o garminApps lleva el suyo aqui.
+// formas planas y un brillo. Una ficha nueva en proyectosApps o juegazosApps lleva el suyo aqui.
 const LINK_ICONS={
   // Karts Racing: kart rojo de perfil sobre asfalto, con la bandera a cuadros detrás
   karts:GI('<rect width="32" height="32" rx="5" fill="#2b2f38"/><g fill="#f4f4f4"><rect x="3" y="4" width="3" height="3"/><rect x="9" y="4" width="3" height="3"/><rect x="6" y="7" width="3" height="3"/><rect x="12" y="7" width="3" height="3"/></g><g fill="#15171c"><rect x="6" y="4" width="3" height="3"/><rect x="12" y="4" width="3" height="3"/><rect x="3" y="7" width="3" height="3"/><rect x="9" y="7" width="3" height="3"/></g><path d="M3 25.6h26" stroke="#4a505c" stroke-width="1.4"/><path d="M4.6 20.4 8 16.6h9.4l2.2-2.6h3.6l1.6 2.6h2.2c1.1 0 1.8 1 1.5 2l-.7 1.8Z" fill="#e0342b" stroke="#8f1812" stroke-width=".7" stroke-linejoin="round"/><path d="M8.4 17.4h8.6l-.8 1H7.6Z" fill="#fff" opacity=".45"/><circle cx="17.8" cy="11.6" r="3.2" fill="#f5c542" stroke="#9c7a06" stroke-width=".7"/><path d="M16.2 11.2h4.4v1.8h-4.4Z" fill="#1f2a44"/><circle cx="17" cy="10.4" r=".9" fill="#fff" opacity=".7"/><circle cx="9.2" cy="22.2" r="3.4" fill="#15171c"/><circle cx="9.2" cy="22.2" r="1.3" fill="#9aa3ae"/><circle cx="23.6" cy="22" r="3.6" fill="#15171c"/><circle cx="23.6" cy="22" r="1.4" fill="#9aa3ae"/>'),
@@ -25886,36 +25952,15 @@ const LINK_ICONS={
   woodpeckers:GI('<rect width="32" height="32" rx="5" fill="#2a1a12"/><path d="M4.6 15.4C4.6 9.8 9.6 6 16 6s11.4 3.8 11.4 9.4Z" fill="#e39a3b" stroke="#8a4f12" stroke-width=".8"/><path d="M8 11a9 9 0 0 1 6.4-3.4" stroke="#ffd9a0" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="#fff3d6"><ellipse cx="11.6" cy="11" rx="1" ry=".55" transform="rotate(-20 11.6 11)"/><ellipse cx="16" cy="9.4" rx="1" ry=".55"/><ellipse cx="20.4" cy="11" rx="1" ry=".55" transform="rotate(20 20.4 11)"/><ellipse cx="14" cy="12.8" rx="1" ry=".55"/><ellipse cx="18.4" cy="12.8" rx="1" ry=".55"/></g><path d="M3.6 16.4c2 1 3.4-.6 5-.2s2.6 1.6 4.4 1.2 2.8-1.4 4.6-1.2 2.6 1.4 4.6 1.2 2.8-1.6 4.6-.8l1.6.2-.2-1.4H3.8Z" fill="#4bb33a"/><path d="M5.4 16.8h21.2l-2.4 3.6-2.4-2.4-2.4 2.8-2.6-2.6-2.4 2.6-2.6-2.8-2.4 2.4Z" fill="#f5c542"/><rect x="4" y="18.6" width="24" height="4" rx="2" fill="#6b3416" stroke="#3e1d0a" stroke-width=".7"/><path d="M5.6 19.6h20.8" stroke="#9a5a2e" stroke-width=".8" stroke-linecap="round"/><path d="M4.8 23.2h22.4v1.2c0 1.8-1.4 3-3.2 3H8c-1.8 0-3.2-1.2-3.2-3Z" fill="#d88a30" stroke="#8a4f12" stroke-width=".8"/>'),
   // Restaurante Tottori: nigiri de salmón y un maki sobre la tabla
   tottori:GI('<rect width="32" height="32" rx="5" fill="#1d1d24"/><circle cx="25" cy="7" r="3.4" fill="#d8231d"/><rect x="2.6" y="22" width="26.8" height="4.4" rx="1.2" fill="#c89a5e" stroke="#7a5424" stroke-width=".7"/><path d="M4 23.2h24" stroke="#e2bd87" stroke-width=".8"/><rect x="5.4" y="26.4" width="2.4" height="2.4" fill="#7a5424"/><rect x="24.2" y="26.4" width="2.4" height="2.4" fill="#7a5424"/><path d="M3.8 19.6c0-2.2 1.6-3.6 3.8-3.6h6.4c2.2 0 3.8 1.4 3.8 3.6 0 1.4-1 2.4-2.4 2.4H6.2c-1.4 0-2.4-1-2.4-2.4Z" fill="#fafaf5" stroke="#a9a99a" stroke-width=".6"/><path d="M3.4 17.6c.4-3.2 3-5 7-5.2 4.2-.2 7.2 1.4 8 4.6.2.8-.4 1.4-1.2 1.2-2.4-.6-4.6-.6-6.8-.4s-4.4.6-5.8.8c-.8.2-1.4-.4-1.2-1Z" fill="#ff7a45" stroke="#c4471b" stroke-width=".6"/><path d="M7 14.6c1.6.6 2.6 1.6 3 3M11.6 13.4c1.4.8 2.2 2 2.4 3.4" stroke="#ffc2a2" stroke-width=".9" fill="none" stroke-linecap="round"/><rect x="9.6" y="15.4" width="2.4" height="6.6" fill="#1f3a26"/><circle cx="23.6" cy="17.6" r="4.4" fill="#1f3a26" stroke="#0f1e14" stroke-width=".6"/><circle cx="23.6" cy="17.6" r="3.2" fill="#fafaf5"/><circle cx="23.6" cy="17.6" r="1.5" fill="#ff7a45"/><circle cx="24.2" cy="18.2" r=".6" fill="#6fc36a"/>'),
-  // Carpeta Aplicaciones Garmin: reloj deportivo redondo con correa
+  // Aplicaciones Garmin (enlace a la tienda): reloj deportivo redondo con correa
   garmin:GI('<rect width="32" height="32" rx="5" fill="#dfe8f2"/><path d="M11 1h10l-1 6h-8ZM11 31h10l-1-6h-8Z" fill="#2b3240"/><path d="M12 2.4h8M12 29.6h8" stroke="#465062" stroke-width="1"/><rect x="25" y="12" width="2.6" height="3" rx=".6" fill="#6b7686"/><rect x="25" y="17.4" width="2.6" height="3" rx=".6" fill="#6b7686"/><circle cx="16" cy="16" r="10" fill="#3a4250" stroke="#1a1f28" stroke-width=".9"/><circle cx="16" cy="16" r="8" fill="#0d1117"/><path d="M16 8.6a7.4 7.4 0 0 1 6.4 3.7" stroke="#2fd0ff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M9.6 12.3A7.4 7.4 0 0 1 16 8.6" stroke="#4bd06a" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="16" y="18.6" fill="#fff" font-family="Tahoma,sans-serif" font-size="5.6" font-weight="bold" text-anchor="middle">10:08</text><path d="M12.4 21.4h7.2" stroke="#f0972a" stroke-width="1.2" stroke-linecap="round"/><path d="M9 11.4a8.4 8.4 0 0 1 5-3.8" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".35"/>'),
-  // --- Apps de Garmin (garminApps) ---
-  // Buscaminas: casillas descubiertas con sus números, la mina y la bandera
-  buscaminas:GI('<rect width="32" height="32" rx="5" fill="#2a3444"/><g fill="#c8d0da" stroke="#7d8896" stroke-width=".6"><rect x="4" y="4" width="7.6" height="7.6" rx="1"/><rect x="12.2" y="4" width="7.6" height="7.6" rx="1"/><rect x="4" y="12.2" width="7.6" height="7.6" rx="1"/><rect x="12.2" y="12.2" width="7.6" height="7.6" rx="1" fill="#e8b4b0" stroke="#a0524c"/><rect x="4" y="20.4" width="7.6" height="7.6" rx="1"/><rect x="12.2" y="20.4" width="7.6" height="7.6" rx="1"/></g><g fill="#5f7fa6" stroke="#3a5070" stroke-width=".6"><rect x="20.4" y="4" width="7.6" height="7.6" rx="1"/><rect x="20.4" y="12.2" width="7.6" height="7.6" rx="1"/><rect x="20.4" y="20.4" width="7.6" height="7.6" rx="1"/></g><path d="M21 4.8h6.4v1.2H21ZM21 13h6.4v1.2H21ZM21 21.2h6.4v1.2H21Z" fill="#fff" opacity=".35"/><g font-family="Tahoma,sans-serif" font-size="6.4" font-weight="bold" text-anchor="middle"><text x="7.8" y="10.2" fill="#1b6ac9">1</text><text x="16" y="10.2" fill="#2e8b3a">2</text><text x="7.8" y="18.4" fill="#1b6ac9">1</text><text x="16" y="26.6" fill="#d8231d">3</text></g><circle cx="16" cy="16" r="3.2" fill="#15171c"/><path d="M16 11.6v8.8M11.6 16h8.8M12.9 12.9l6.2 6.2M19.1 12.9l-6.2 6.2" stroke="#15171c" stroke-width="1.2"/><circle cx="15" cy="15" r="1" fill="#fff" opacity=".8"/><path d="M23.2 27v-4.6" stroke="#15171c" stroke-width=".9"/><path d="M23.6 22.4l3.2 1.4-3.2 1.4Z" fill="#e0342b"/>'),
-  // Sunset Drive: el descapotable rojo hacia el sol de los ochenta
-  sunsetdrive:GI('<rect width="32" height="32" rx="5" fill="#2a1450"/><path d="M0 5a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v12H0Z" fill="#6b2a8f"/><path d="M0 11h32v6H0Z" fill="#c2407a"/><circle cx="16" cy="17" r="7.4" fill="#ffb53d"/><path d="M8.6 17a7.4 7.4 0 0 1 14.8 0Z" fill="#ffd23f"/><g stroke="#c2407a" stroke-width="1"><path d="M8 13.6h16M8.4 15.4h15.2"/></g><path d="M0 17h32v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#1b0f33"/><path d="M13.6 17 6 32M18.4 17 26 32M16 17v15" stroke="#ff4fb0" stroke-width=".8" opacity=".8"/><path d="M0 17h32M0 20.4h32M0 25h32" stroke="#ff4fb0" stroke-width=".7" opacity=".6"/><path d="M9.6 27.6v-2.8l1.8-.4 1.6-2h6l1.6 2 1.8.4v2.8Z" fill="#e0342b" stroke="#6e0d0a" stroke-width=".6" stroke-linejoin="round"/><path d="M13.4 22.8h5.2l1.2 1.6h-7.6Z" fill="#7fd6ff" opacity=".8"/><rect x="10.2" y="25.2" width="2.2" height="1" fill="#ffd23f"/><rect x="19.6" y="25.2" width="2.2" height="1" fill="#ffd23f"/><rect x="9.6" y="27.4" width="2.6" height="2" rx=".5" fill="#15171c"/><rect x="19.8" y="27.4" width="2.6" height="2" rx=".5" fill="#15171c"/>'),
-  // Block Drop: pieza en T cayendo sobre un tablero casi lleno
-  blockdrop:GI('<rect width="32" height="32" rx="5" fill="#151a33"/><rect x="6" y="3" width="20" height="26" rx="1.4" fill="#0b0f22" stroke="#39406a" stroke-width=".7"/><g stroke="#0b0f22" stroke-width=".6"><rect x="10" y="5" width="4" height="4" fill="#b04fe0"/><rect x="14" y="5" width="4" height="4" fill="#b04fe0"/><rect x="18" y="5" width="4" height="4" fill="#b04fe0"/><rect x="14" y="9" width="4" height="4" fill="#b04fe0"/><rect x="6" y="21" width="4" height="4" fill="#39c7f0"/><rect x="6" y="25" width="4" height="4" fill="#39c7f0"/><rect x="10" y="25" width="4" height="4" fill="#f0c419"/><rect x="14" y="25" width="4" height="4" fill="#f0c419"/><rect x="10" y="21" width="4" height="4" fill="#f0c419"/><rect x="18" y="25" width="4" height="4" fill="#e0453e"/><rect x="18" y="21" width="4" height="4" fill="#e0453e"/><rect x="22" y="21" width="4" height="4" fill="#4bd06a"/><rect x="22" y="25" width="4" height="4" fill="#4bd06a"/><rect x="22" y="17" width="4" height="4" fill="#4bd06a"/></g><g fill="#fff" opacity=".45"><rect x="10.6" y="5.6" width="2.8" height=".9"/><rect x="14.6" y="5.6" width="2.8" height=".9"/><rect x="18.6" y="5.6" width="2.8" height=".9"/><rect x="6.6" y="21.6" width="2.8" height=".9"/><rect x="22.6" y="17.6" width="2.8" height=".9"/></g><path d="M16 14.6v4" stroke="#b04fe0" stroke-width="1" stroke-dasharray="1 1" opacity=".7"/>'),
-  // Flappy Wings: el pájaro colándose entre los dos tubos
-  flappywings:GI('<rect width="32" height="32" rx="5" fill="#58c0ea"/><g fill="#fff" opacity=".85"><ellipse cx="7" cy="8" rx="4" ry="1.8"/><ellipse cx="10" cy="7" rx="2.6" ry="1.8"/></g><path d="M0 27h32a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#dcc27a"/><path d="M0 26h32v1.4H0Z" fill="#5fbf3c"/><g stroke="#26701f" stroke-width=".7"><rect x="21" y="0" width="7" height="9" fill="#4bc23c"/><rect x="20" y="8" width="9" height="3.4" fill="#5fd84a"/><rect x="21" y="21" width="7" height="5" fill="#4bc23c"/><rect x="20" y="18.6" width="9" height="3.4" fill="#5fd84a"/></g><path d="M22.2 0v8M22.2 22v4" stroke="#b2f09f" stroke-width="1.2"/><ellipse cx="12.4" cy="15.4" rx="5.6" ry="4.6" fill="#ffd23f" stroke="#b27a06" stroke-width=".8"/><path d="M7.4 16.6c1.2 2.4 4 2.6 5 .8-1-1.6-3.2-2-5-.8Z" fill="#fff4c9" stroke="#b27a06" stroke-width=".6"/><circle cx="14.6" cy="13.4" r="1.9" fill="#fff" stroke="#6b5a2a" stroke-width=".4"/><circle cx="15.2" cy="13.4" r=".9" fill="#1c1c1c"/><path d="M16.8 15.2h3.4c.6 0 .6 1 0 1.1l-3.4.7Z" fill="#f0772a" stroke="#a8430e" stroke-width=".5"/><path d="M8.6 12.6a5 5 0 0 1 4-2.6" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/>'),
-  // España Campeona!: la esfera con la bandera y las dos estrellas
-  espanacampeona:GI('<rect width="32" height="32" rx="5" fill="#1f2530"/><circle cx="16" cy="16" r="13" fill="#3a4250" stroke="#12161d" stroke-width=".8"/><clipPath id="lk-es"><circle cx="16" cy="16" r="11"/></clipPath><g clip-path="url(#lk-es)"><rect x="4" y="4" width="24" height="24" fill="#c60b1e"/><rect x="4" y="11.6" width="24" height="8.8" fill="#ffc400"/></g><circle cx="16" cy="16" r="11" fill="none" stroke="#12161d" stroke-width=".6"/><g fill="#fff" stroke="#9c7a06" stroke-width=".3"><path d="m12.4 5.8.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2Z"/><path d="m19.6 5.8.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2Z"/></g><text x="16" y="18.4" fill="#7a0612" font-family="Tahoma,sans-serif" font-size="6.2" font-weight="bold" text-anchor="middle">10:08</text><path d="M11 24.4a7 7 0 0 0 4 1.4" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M17 25.8a7 7 0 0 0 4-1.4" stroke="#4bd06a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M8 9.6a11 11 0 0 1 6-4.4" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".4"/>'),
-  // Corta fruta a lo loco: sandía partida en dos por el tajo
-  cortafruta:GI('<rect width="32" height="32" rx="5" fill="#3a2418"/><path d="M0 11h32M0 21h32" stroke="#4a2f20" stroke-width="1"/><g transform="rotate(-18 11 18)"><path d="M3.4 16.6a8 8 0 0 0 16 0Z" fill="#2e9a3a"/><path d="M4.6 16.6a6.8 6.8 0 0 0 13.6 0Z" fill="#dff5c2"/><path d="M5.6 16.6a5.8 5.8 0 0 0 11.6 0Z" fill="#f0424f"/><g fill="#1c1c1c"><ellipse cx="9" cy="18.6" rx=".5" ry=".8"/><ellipse cx="11.4" cy="20.2" rx=".5" ry=".8"/><ellipse cx="13.8" cy="18.6" rx=".5" ry=".8"/></g></g><g transform="rotate(-18 21 13)"><path d="M13 13.4a8 8 0 0 1 16 0Z" fill="#2e9a3a"/><path d="M14.2 13.4a6.8 6.8 0 0 1 13.6 0Z" fill="#dff5c2"/><path d="M15.2 13.4a5.8 5.8 0 0 1 11.6 0Z" fill="#f0424f"/><g fill="#1c1c1c"><ellipse cx="18.6" cy="11.4" rx=".5" ry=".8"/><ellipse cx="21" cy="9.8" rx=".5" ry=".8"/><ellipse cx="23.4" cy="11.4" rx=".5" ry=".8"/></g></g><path d="M3 25.4 29 6.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M5 25.6 29 8.2" stroke="#9fe0ff" stroke-width=".8" stroke-linecap="round" opacity=".8"/><g fill="#f0424f"><circle cx="7" cy="9" r="1"/><circle cx="25" cy="24" r="1.2"/><circle cx="27.6" cy="20.6" r=".7"/></g>'),
-  // Fling Fury: tirachinas tenso frente a la fortaleza de madera y piedra
-  flingfury:GI('<rect width="32" height="32" rx="5" fill="#8fd3f5"/><path d="M0 25h32v2a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#5fae3c"/><path d="M0 25h32v1.2H0Z" fill="#88d05e"/><path d="M8 25v-6.4M8 18.6l-2.8-4.4M8 18.6l2.8-4.4" stroke="#8a4f12" stroke-width="2.2" stroke-linecap="round"/><path d="M5.2 14.2l2.6 4.2 3-4.2" stroke="#3a2418" stroke-width=".8" fill="none"/><circle cx="7.8" cy="18" r="2.6" fill="#e0342b" stroke="#6e0d0a" stroke-width=".6"/><path d="M7.4 16.6l1.8.2-.3.8Z" fill="#1c1c1c"/><path d="M8.4 18.6h1.8l-.9.8Z" fill="#f5c542"/><g stroke="#6e4413" stroke-width=".6"><rect x="18" y="19" width="2.4" height="6" fill="#d9964a"/><rect x="25" y="19" width="2.4" height="6" fill="#d9964a"/><rect x="17.2" y="17.4" width="11" height="1.8" fill="#c27d35"/></g><g stroke="#5c6773" stroke-width=".6"><rect x="20.8" y="13.4" width="4" height="4" fill="#b9c1cc"/></g><rect x="19.8" y="9.8" width="6" height="3.6" rx=".4" fill="#bfe8ff" stroke="#5aa7d8" stroke-width=".6" opacity=".95"/><path d="M11.2 15.6c3-3.6 6.4-5.6 9.4-6" stroke="#fff" stroke-width="1" fill="none" stroke-dasharray="1.4 1.4" opacity=".9"/>'),
-  // One More Run: la zapatilla lanzada a toda velocidad por el carril
-  onemorerun:GI('<rect width="32" height="32" rx="5" fill="#ff6a2a"/><path d="M8 32 14 6h4l6 26Z" fill="#ff8a4a"/><path d="M16 8v4M16 16v4M16 24v4" stroke="#ffd2b8" stroke-width="1" stroke-linecap="round"/><path d="M2.4 13.2h6M1.6 17h5M2.4 20.8h4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"/><path d="M8.2 21.6c-.2-2.4.6-4.8 2.4-6.4l2.8-2.6 2.6 1.6 2.2 2c1.6 1.4 3.6 2 5.8 2.2 2.2.2 3.6 1.4 3.6 3.2Z" fill="#fbfbfb" stroke="#2a2f38" stroke-width=".8" stroke-linejoin="round"/><path d="M13.4 12.6l1.8-1.4 2.2 1.8-1.6 1.2Z" fill="#1d6fd1" stroke="#2a2f38" stroke-width=".6"/><path d="M11 17.6c3.2 1.8 7 2.4 12 2.4" stroke="#1d6fd1" stroke-width="1.6" fill="none"/><path d="M14.4 15l1.6-.6M15.6 16.6l1.6-.6" stroke="#2a2f38" stroke-width=".8" stroke-linecap="round"/><path d="M7.8 21.6h20.8c.2 1-.4 2-1.4 2H9.2c-.8 0-1.4-.8-1.4-2Z" fill="#2a2f38"/>'),
-  // Memoria de Colores: los cuatro botones redondos, con uno encendido
-  memoriacolores:GI('<rect width="32" height="32" rx="5" fill="#20242c"/><circle cx="16" cy="16" r="12.6" fill="#11141a"/><path d="M15 15V4.4A11.6 11.6 0 0 0 4.4 15Z" fill="#2e9a3a"/><path d="M17 15h10.6A11.6 11.6 0 0 0 17 4.4Z" fill="#ff5a4d"/><path d="M17 17v10.6A11.6 11.6 0 0 0 27.6 17Z" fill="#1b5fae"/><path d="M15 17H4.4A11.6 11.6 0 0 0 15 27.6Z" fill="#b8900c"/><path d="M17 15h10.6A11.6 11.6 0 0 0 17 4.4Z" fill="#ff8a7a" opacity=".6"/><circle cx="23" cy="9" r="5" fill="#ff5a4d" opacity=".25"/><circle cx="16" cy="16" r="4" fill="#20242c" stroke="#3a4150" stroke-width=".8"/><text x="16" y="17.8" fill="#fff" font-family="Tahoma,sans-serif" font-size="4.6" font-weight="bold" text-anchor="middle">4</text><path d="M19 6.6a9.6 9.6 0 0 1 5.6 4.2" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>'),
-  // Neon Snake: la serpiente de neón dando la vuelta a la esfera redonda
-  neonsnake:GI('<rect width="32" height="32" rx="5" fill="#0a0716"/><circle cx="16" cy="16" r="13" fill="#140e2e" stroke="#3a2a6e" stroke-width=".8"/><circle cx="16" cy="16" r="10.4" fill="none" stroke="#241a4f" stroke-width=".6" stroke-dasharray="1.4 1.6"/><path d="M8 20.6h6.4v-6h6.4v-4.4" stroke="#39ff9a" stroke-width="5" fill="none" stroke-linejoin="round" opacity=".25"/><path d="M8 20.6h6.4v-6h6.4v-4.4" stroke="#39ff9a" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 20.6h6.4v-6h6.4v-4.4" stroke="#caffe4" stroke-width=".9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20.8" cy="9.2" r="2" fill="#39ff9a"/><circle cx="20.2" cy="8.8" r=".5" fill="#0a0716"/><circle cx="21.4" cy="8.8" r=".5" fill="#0a0716"/><circle cx="11" cy="11" r="1.8" fill="#ff3ec8"/><circle cx="11" cy="11" r="3" fill="#ff3ec8" opacity=".3"/>')
 };
 
 const proyectosApps=[
   {id:'woodpeckers',label:"Woodpecker's",icon:LINK_ICONS.woodpeckers,link:'https://woodpeckers.es',
    type:'Sitio web',loc:'Gavà (Barcelona)',tech:['Web','Restauración','Diseño responsive'],
    desc:"Web oficial de la hamburguesería Woodpecker's: carta, promociones y la filosofía de la casa. «Posiblemente las mejores hamburguesas del mundo»."},
-  {id:'tottori',label:'Restaurante Tottori',icon:LINK_ICONS.tottori,link:'https://tottorigava.es',
+  {id:'tottori',label:'Restaurante Tottori',icon:LINK_ICONS.tottori,link:'https://tottorigava.com',
    type:'Sitio web',loc:'Gavà (Barcelona)',tech:['Web','Restauración','Reservas'],
    desc:'Web del restaurante japonés Tottori: carta, presentación del local y reservas.'},
   {id:'miamilounge',label:'Miami Lounge',icon:'<img src="data:image/png;base64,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" alt="" style="width:1em;height:1em;display:block;margin:0 auto">',link:'https://miamilounge.es',
@@ -25944,47 +25989,20 @@ const juegazosApps=[
   {id:'princeofpersia',label:'Prince of Persia',icon:LINK_ICONS.princeofpersia,link:'https://princeofpersia.torrecillas.cat',apaisado:true}
 ];
 
-// Mis apps publicadas en la tienda Connect IQ de Garmin (relojes)
-const garminApps=[
-  {id:'buscaminas',label:'Buscaminas',icon:LINK_ICONS.buscaminas,link:'https://apps.garmin.com/es-ES/apps/8f3b2efb-da22-4f1c-8d11-d8f1df22bbe4',
-   type:'Aplicación de reloj',ver:'0.9.1',devs:172,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Lógica'],
-   desc:'Despeja el campo de minas sin adivinar: el reloj comprueba que el tablero se pueda resolver razonando. Tres tamaños y reto diario.'},
-  {id:'sunsetdrive',label:'Sunset Drive',icon:LINK_ICONS.sunsetdrive,link:'https://apps.garmin.com/es-ES/apps/dd3f811c-7495-4fe6-8591-abe7addc33ce',
-   type:'Aplicación de reloj',ver:'0.9.8',devs:172,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Arcade'],
-   desc:'Arcade de conducción al estilo de los ochenta: descapotable rojo, sol en el horizonte y el tiempo agotándose.'},
-  {id:'blockdrop',label:'Block Drop',icon:LINK_ICONS.blockdrop,link:'https://apps.garmin.com/es-ES/apps/96c3fafb-94b2-428e-9dcf-ba085d5207c8',
-   type:'Aplicación de reloj',ver:'1.3',devs:172,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Puzle'],
-   desc:'El clásico de encajar piezas, con tablero 10x20, bolsa de siete y giros con empujón de pared.'},
-  {id:'flappywings',label:'Flappy Wings',icon:LINK_ICONS.flappywings,link:'https://apps.garmin.com/es-ES/apps/e9a3cbac-132b-40ee-881d-b29c4faeee83',
-   type:'Aplicación de reloj',ver:'1.4',devs:173,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Arcade'],
-   desc:'Un pájaro, dos tubos y un hueco. Reto del día con los mismos tubos para todo el mundo.'},
-  {id:'espanacampeona',label:'España Campeona!',icon:LINK_ICONS.espanacampeona,link:'https://apps.garmin.com/es-ES/apps/e8d50c35-edc3-426f-9adb-20d6eefff19e',
-   type:'Esfera de reloj',ver:'2.2',devs:118,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Watch face'],
-   desc:'Esfera con la bandera de España y las dos estrellas: colores oficiales, dos medidores y cuatro campos configurables.'},
-  {id:'cortafruta',label:'Corta fruta a lo loco',icon:LINK_ICONS.cortafruta,link:'https://apps.garmin.com/es-ES/apps/db343517-8427-4eff-8845-c645698ad321',
-   type:'Aplicación de reloj',ver:'1.8',devs:87,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Táctil'],
-   desc:'Desliza el dedo y parte la fruta en dos. Modo clásico con tres vidas y bombas que acaban la partida.'},
-  {id:'flingfury',label:'Fling Fury',icon:LINK_ICONS.flingfury,link:'https://apps.garmin.com/es-ES/apps/2986fa99-a434-4b98-870f-0a30d31a4dc3',
-   type:'Aplicación de reloj',ver:'0.9.7',devs:90,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Física'],
-   desc:'Tirachinas para el reloj: arrastra al pájaro, apunta y derriba fortalezas de madera, piedra y hielo. Cuarenta niveles en cuatro mundos.'},
-  {id:'onemorerun',label:'One More Run',icon:LINK_ICONS.onemorerun,link:'https://apps.garmin.com/es-ES/apps/2ce042a2-f83f-4d5d-93bb-3c4c432337e3',
-   type:'Aplicación de reloj',ver:'0.9.4',devs:162,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Arcade'],
-   desc:'Corres solo sin parar: cambia de carril, salta y agáchate para esquivar. Reto diario con la misma secuencia para todo el mundo.'},
-  {id:'memoriacolores',label:'Memoria de Colores',icon:LINK_ICONS.memoriacolores,link:'https://apps.garmin.com/es-ES/apps/c9ebd880-24f3-4079-885b-0a912bf39228',
-   type:'Aplicación de reloj',ver:'1.2',devs:189,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Memoria'],
-   desc:'El clásico juego de memoria: repite secuencias de colores cada vez más largas y rápidas, con tres niveles de dificultad.'},
-  {id:'neonsnake',label:'Neon Snake',icon:LINK_ICONS.neonsnake,link:'https://apps.garmin.com/es-ES/apps/c2ac19a8-13e7-4600-a06f-817a0454c37e',
-   type:'Aplicación de reloj',ver:'1.2',devs:200,tienda:'Garmin Connect IQ',tech:['Connect IQ','Monkey C','Arcade'],
-   desc:'La serpiente de siempre en un tablero redondo que llega hasta el bisel, con cuatro modos y premios que cambian la partida.'}
-];
+// Mi página de desarrollador (TorrecillasLabs) en la tienda Connect IQ de Garmin. Antes
+// había aquí una carpeta con una ficha por app, escrita a mano, que se quedaba corta en
+// cuanto publicaba algo nuevo: la tienda las enseña todas y al día. Sin idioma en la
+// ruta, para que Garmin use el del visitante.
+const GARMIN_DEV_URL='https://apps.garmin.com/developer/cbfbf385-0c43-49ab-9644-4861d4b9f47b/apps';
 
-// Subcarpetas dentro de Proyectos (antes eran iconos sueltos del escritorio)
+// Subcarpetas dentro de Proyectos (antes eran iconos sueltos del escritorio).
+// `externo` = no es una carpeta: abre una web en otra pestaña.
 const PROY_SUBFOLDERS=[
   {id:'juegos',label:'Juegos',icon:ico('carpeta-juegos'),open:()=>openGamesFolder(),desc:'Los 21 juegos clásicos del sistema'},
   {id:'juegazos',label:'Juegos AAA',icon:ico('mando'),open:()=>openJuegazos(),desc:'Mis juegos web publicados'},
-  {id:'garmin',label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,open:()=>openGarmin(),desc:'Mis apps y esferas publicadas en Connect IQ'}
+  {id:'garmin',label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,externo:true,open:()=>openGarmin(),desc:'Todas mis apps y esferas en la tienda Connect IQ (se abre en otra pestaña)'}
 ];
-// Proyectos, Juegos AAA y Aplicaciones Garmin son la MISMA carpeta con otros datos:
+// Proyectos y Juegos AAA son la MISMA carpeta con otros datos:
 // una rejilla de fichas que abren una web en otra pestaña. Lo que cambia va en cfg:
 //   id     · manda en el id del contenido, en la sesión y en focusExisting
 //   apps   · las fichas ({id,label,icon,link} y desc opcional para la barra de estado)
@@ -25998,7 +26016,7 @@ function openLinkFolder(cfg){
   let items='';
   // Las carpetas van primero, como en el explorador clásico
   folders.forEach(f=>{
-    items+=`<button type="button" class="drive-item drive-folder" data-folder="${f.id}" aria-label="Carpeta ${f.label}">
+    items+=`<button type="button" class="drive-item drive-folder" data-folder="${f.id}" aria-label="${f.externo?'':'Carpeta '}${f.label}">
       <div class="drive-icon">${f.icon}</div>
       <div class="drive-label">${f.label}</div>
     </button>`;
@@ -26059,7 +26077,7 @@ function openProyectos(){
     // 480 y no 380: con tres carpetas y cinco proyectos son tres filas de fichas, y a la
     // altura de antes la última quedaba cortada por debajo (ya pasaba con cuatro).
     folders:PROY_SUBFOLDERS,props:true,alto:480,
-    idle:proyectosApps.length+' proyectos · '+PROY_SUBFOLDERS.length+' carpetas'});
+    idle:proyectosApps.length+' proyectos · '+PROY_SUBFOLDERS.filter(f=>!f.externo).length+' carpetas'});
 }
 function openJuegazos(){
   openLinkFolder({id:'juegazos',title:'Juegos AAA',icon:ico('mando'),apps:juegazosApps,
@@ -26108,10 +26126,7 @@ function abrirJuegoAAA(app){
   iframe.addEventListener('load',()=>{ try{ iframe.focus(); }catch(e){_ignora(e);} },{once:true});
   try{ if(capa.requestFullscreen)capa.requestFullscreen({navigationUI:'hide'}).catch(_ignora); }catch(e){_ignora(e);}
 }
-function openGarmin(){
-  openLinkFolder({id:'garmin',title:'Aplicaciones Garmin',icon:ico('reloj'),apps:garminApps,props:true,
-    idle:garminApps.length+' apps en Connect IQ'});
-}
+function openGarmin(){ window.open(GARMIN_DEV_URL,'_blank','noopener,noreferrer'); }
 
 function initDesktop(){
   unlock('primer-arranque');
@@ -26420,9 +26435,16 @@ function createWindow(title,icon,width,height,content,opts={}){
   win.id=id;
   win.style.width=width+'px';
   win.style.height=height+'px';
+  // En cascada, pero alrededor del centro del área de trabajo: arriba a la izquierda
+  // (60,28) las ventanas se apilaban sobre los iconos del escritorio y dejaban vacío el
+  // resto de un monitor grande. El origen de la cascada es el de una ventana corriente
+  // (600×440) centrada, para que las esquinas queden en diagonal aunque cada ventana mida
+  // distinto; una más ancha que eso se centra por sí misma.
   const step=windowCascade++ % 8;
-  win.style.left=(60+step*26)+'px';
-  win.style.top=(28+step*24)+'px';
+  const areaW=window.innerWidth,areaH=window.innerHeight-(document.getElementById('taskbar')?.offsetHeight||36);
+  const origenX=Math.round(Math.min(areaW-width,areaW-600)/2),origenY=Math.round((areaH-440)/2.6); // si no cabe a lo alto, la sube el tope de abajo
+  win.style.left=Math.max(8,Math.min(areaW-width-8,origenX+(step-2)*26))+'px';
+  win.style.top=Math.max(8,Math.min(areaH-height-8,origenY+(step-2)*24))+'px';
   win.style.zIndex=++windowZIndex;
 
   const statusbar=opts.statusbar!==false;
@@ -26481,6 +26503,9 @@ function createWindow(title,icon,width,height,content,opts={}){
   try{win.focus({preventScroll:true});}catch(e){win.focus();}
 
   openWindows[id]={title,icon,minimized:false,maximized:false,prevBounds:null,session:opts.session||_pendingGameSession||null,trayOnly:!!opts.trayOnly,desktop:_curDesktop};
+  // En el móvil: true = ocupa la pantalla, false = se queda en su tamaño; sin decir nada
+  // lo decide _mobileClampWindow por las medidas que pide.
+  if(typeof opts.mobileFill==='boolean')openWindows[id].mobileFill=opts.mobileFill;
   _mobileClampWindow(win);
   _pendingGameSession=null;
   _lastWindowId=id;
@@ -26564,6 +26589,34 @@ function focusWindow(id){
   updateTaskbar();
 }
 
+// Deja en la ventana el camino hasta su botón de la barra de tareas (lo usan las
+// animaciones winMin y winRest). Si no tiene botón (el MSN vive en la bandeja) quita las
+// variables y la animación cae hacia abajo.
+function _winDestinoBarra(win,id){
+  const btn=document.querySelector('#taskbar-items .taskbar-item[data-win="'+id+'"]');
+  const r=win.getBoundingClientRect();
+  if(!btn||!r.width){ ['--min-x','--min-y','--min-s'].forEach(k=>win.style.removeProperty(k)); return; }
+  const b=btn.getBoundingClientRect();
+  win.style.setProperty('--min-x',Math.round(b.left+b.width/2-(r.left+r.width/2))+'px');
+  win.style.setProperty('--min-y',Math.round(b.top+b.height/2-(r.top+r.height/2))+'px');
+  win.style.setProperty('--min-s',Math.max(.06,Math.min(.4,b.width/r.width)).toFixed(3));
+}
+function _sinMovimiento(){ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+// Cambio de tamaño con transición (maximizar, restaurar, encajar en un borde). La ventana
+// ya está en su sitio nuevo: se dibuja deformada hasta ocupar el hueco de antes y se
+// suelta. Solo se anima transform, así que el contenido se maqueta una vez, no en cada
+// fotograma. `antes` es su getBoundingClientRect previo al cambio.
+function _winFlip(win,antes){
+  if(!win||!antes||!win.animate||_mobileActive||_restoringSession||_sinMovimiento())return;
+  const r=win.getBoundingClientRect();
+  if(!r.width||!r.height||!antes.width||!antes.height)return;
+  const sx=antes.width/r.width,sy=antes.height/r.height,dx=antes.left-r.left,dy=antes.top-r.top;
+  if(Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01&&Math.abs(dx)<2&&Math.abs(dy)<2)return;
+  try{
+    win.animate([{transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'},{transformOrigin:'0 0',transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.8,.25,1)'});
+  }catch(e){_ignora(e);}
+}
+
 // inmediato = sin animacion, oculta ya. Lo usan "Mostrar escritorio" (doce ventanas
 // encogiendose a la vez es una traca, igual que los sonidos al restaurar sesion) y la
 // propia restauracion de sesion.
@@ -26577,10 +26630,12 @@ function minimizeWindow(id,inmediato){
     // el navegador no dispara animationend (pestaña oculta, reduced-motion, animacion cortada).
     if(inmediato||_mobileActive){ win.classList.remove('win-min'); win.classList.add('minimized'); }
     else{
+      _winDestinoBarra(win,id);
+      win.classList.remove('win-rest');
       win.classList.add('win-min');
       const cancel=()=>{clearTimeout(timer);win.removeEventListener('animationend',fin);win._cancelMinimize=null;win.classList.remove('win-min');};
       const fin=()=>{cancel();if(openWindows[id]?.minimized)win.classList.add('minimized');};
-      const timer=setTimeout(fin,260);
+      const timer=setTimeout(fin,320);
       win._cancelMinimize=cancel;
       win.addEventListener('animationend',fin,{once:true});
     }
@@ -26599,12 +26654,21 @@ function minimizeWindow(id,inmediato){
   saveSession();
 }
 
-function restoreWindow(id){
+// desdeBarra = la ha pedido el usuario desde su botón: sale creciendo de él. Las que vuelven
+// en bloque (Mostrar escritorio, restaurar sesión) aparecen sin más.
+function restoreWindow(id,desdeBarra){
   const win=document.getElementById(id);
   if(!win||!openWindows[id])return;
   if(win._cancelMinimize)win._cancelMinimize();
   win.style.display=(openWindows[id].desktop||0)===_curDesktop?'':'none';
+  const estabaMin=win.classList.contains('minimized');
   if(win){win.classList.remove('win-min');win.classList.remove('minimized');openWindows[id].minimized=false;focusWindow(id);}
+  if(desdeBarra===true&&estabaMin&&!_mobileActive&&!_restoringSession){
+    _winDestinoBarra(win,id);
+    win.classList.add('win-rest');
+    win.addEventListener('animationend',()=>win.classList.remove('win-rest'),{once:true});
+    setTimeout(()=>win.classList.remove('win-rest'),320);
+  }
   // Reanudar el bucle del juego (el motor lo pausa al minimizar)
   if(gameInstances[id]&&gameInstances[id].resume)gameInstances[id].resume();
   updateTaskbar();
@@ -26636,6 +26700,7 @@ function toggleMaximize(id){
   const win=document.getElementById(id);
   if(!win)return;
   const info=openWindows[id];
+  const antes=win.getBoundingClientRect();
   info.snap=null; // maximizar/restaurar deshace el encaje en mitades o cuartos
   if(info.maximized){
     win.style.left=info.prevBounds.left;
@@ -26654,6 +26719,8 @@ function toggleMaximize(id){
     info.maximized=true;
   }
   _mobileClampWindow(win);
+  _winFlip(win,antes);
+  _blissPausa();
   saveSession();
 }
 
@@ -26677,6 +26744,7 @@ function closeWindow(id){
 
 function updateTaskbar(){
   _mobileUpdateSwitcher();
+  _blissPausa();
   const container=document.getElementById('taskbar-items');
   container.innerHTML='';
   Object.keys(openWindows).forEach(id=>{
@@ -26686,8 +26754,9 @@ function updateTaskbar(){
     const item=document.createElement('div');
     item.className='taskbar-item'+(id===activeWindowId&&!info.minimized?' active':'');
     item.innerHTML=`<span class="item-icon">${info.icon}</span>${escHtml(info.title)}`;
+    item.dataset.win=id; // minimizeWindow/restoreWindow lo buscan para animar hacia él
     item.onclick=()=>{
-      if(info.minimized)restoreWindow(id);
+      if(info.minimized)restoreWindow(id,true);
       else if(id===activeWindowId)minimizeWindow(id);
       else focusWindow(id);
     };
@@ -26764,6 +26833,7 @@ function _kbAdjustStep(e){
     else if(e.key==='ArrowUp')h-=paso; else if(e.key==='ArrowDown')h+=paso;
     else return;
     win.style.width=Math.max(280,w)+'px'; win.style.height=Math.max(180,h)+'px';
+    if(openWindows[win.id])openWindows[win.id].mobileFill=false; // tamaño a mano: manda el usuario
   }
   _mobileClampWindow(win);
 }
@@ -26859,20 +26929,60 @@ function applySnap(win,kind){
 // Girar el móvil o redimensionar el navegador dejaba fuera de la pantalla lo que
 // estuviera colocado en píxeles: las mitades/cuartos del snap (calculados con el
 // tamaño anterior) y cualquier ventana movida a mano cerca de un borde.
+//
+// En el móvil, además, la ventana se coloca y se dimensiona para la pantalla que hay. Las
+// medidas que pide cada app están pensadas para un monitor: en un teléfono se abrían en
+// cascada, a 420 px de alto, con el contenido apretado dentro y media pantalla de fondo
+// vacía debajo. Ahora, la primera vez que el móvil ve una ventana decide (info.mobileFill):
+//   · si ya necesita casi todo el ancho y no es un diálogo pequeño, ocupa también el alto;
+//   · si no (calculadora, piano, diálogos), se queda con su tamaño, pero centrada en vez
+//     de en cascada.
+// Llenar no es maximizar: conserva el marco y el margen, y se sigue pudiendo maximizar.
+// Si el usuario la redimensiona a mano, manda él (mobileFill pasa a false).
 function _mobileClampWindow(win){
   if(!_mobileActive||!win)return;
+  const info=openWindows[win.id];
   const bar=document.getElementById('taskbar').getBoundingClientRect();
   const top=parseFloat(document.body.style.getPropertyValue('--vv-top'))||0;
-  const maximized=!!openWindows[win.id]?.maximized;
+  const maximized=!!info?.maximized;
   const margin=maximized?0:12;
   const left=bar.left+margin,y=top+margin;
   const maxW=Math.max(1,bar.width-margin*2),maxH=Math.max(1,bar.top-top-margin*2);
-  const w=maximized?maxW:Math.min(parseFloat(win.style.width)||win.offsetWidth||280,maxW);
-  const h=maximized?maxH:Math.min(parseFloat(win.style.height)||win.offsetHeight||180,maxH);
+  const pideW=parseFloat(win.style.width)||win.offsetWidth||280;
+  const pideH=parseFloat(win.style.height)||win.offsetHeight||180;
+  let estrena=false;
+  if(info&&!maximized){
+    if(!info.mobileSeen){
+      estrena=info.mobileSeen=true;
+      info.mobileNat=[pideW,pideH];
+      // createWindow puede traerlo ya decidido (opts.mobileFill): Propiedades se queda en
+      // diálogo aunque sea ancha. Los juegos también llenan: el tablero de Tetris, Snake o
+      // Flappy crece con la ventana, que en un teléfono es justo lo que hace falta.
+      if(info.mobileFill===undefined)info.mobileFill=pideW>=maxW-40&&pideH>=340;
+    }else if(info.mobileLast&&(Math.abs(pideW-info.mobileLast[0])>.5||Math.abs(pideH-info.mobileLast[1])>.5)){
+      // Alguien le ha cambiado el tamaño desde la última vez (el usuario con el tirador, o
+      // la app: la calculadora crece al pasar a científica): ese es ahora su tamaño.
+      info.mobileNat=[pideW,pideH];
+    }
+  }
+  const llena=!maximized&&!!info?.mobileFill;
+  // Se parte SIEMPRE del tamaño propio (mobileNat), no del que tenga puesto: antes, al
+  // salir el teclado o girar el teléfono la ventana se encogía para caber y ya no volvía
+  // a crecer cuando había sitio otra vez.
+  const nat=(!maximized&&info?.mobileNat)||[pideW,pideH];
+  const w=(maximized||llena)?maxW:Math.min(nat[0],maxW);
+  const h=(maximized||llena)?maxH:Math.min(nat[1],maxH);
   win.style.width=w+'px';
   win.style.height=h+'px';
-  win.style.left=(maximized?left:Math.max(left,Math.min(parseFloat(win.style.left)||left,bar.right-margin-w)))+'px';
-  win.style.top=(maximized?y:Math.max(y,Math.min(parseFloat(win.style.top)||y,bar.top-margin-h)))+'px';
+  if(info&&!maximized)info.mobileLast=[w,h];
+  if(estrena&&!llena){
+    // Centrada, y algo por encima del centro: a un tercio del hueco, como un diálogo
+    win.style.left=(left+(maxW-w)/2)+'px';
+    win.style.top=(y+(maxH-h)/3)+'px';
+  }
+  const fija=maximized||llena;
+  win.style.left=(fija?left:Math.max(left,Math.min(parseFloat(win.style.left)||left,bar.right-margin-w)))+'px';
+  win.style.top=(fija?y:Math.max(y,Math.min(parseFloat(win.style.top)||y,bar.top-margin-h)))+'px';
 }
 function reflowWindows(){
   if(_mobileActive){
@@ -26908,20 +27018,25 @@ function _isTyping(){
 function _mobileViewport(){
   const wasMobile=_mobileActive;
   _mobileActive=_mobileWanted();
+  // Las medidas del viewport se leen TODAS aquí, antes de escribir nada. Antes se
+  // alternaba: poner la clase, leer offsetLeft, escribir --vv-left, leer offsetTop… y
+  // como la clase y cada variable cuelgan de <body>, cada lectura obligaba a recalcular
+  // el estilo del documento entero: cuatro veces seguidas en el arranque del móvil. Ni
+  // la clase ni las variables cambian lo que mide el viewport (body no tiene scroll).
+  const vp=window.visualViewport;
+  const vv=_mobileActive&&(!vp||Math.abs(vp.scale-1)<0.01)
+    ?(vp?[vp.offsetLeft,vp.offsetTop,vp.width,vp.height]:[0,0,window.innerWidth,window.innerHeight]):null;
   if(_mobileActive&&!wasMobile){
     _kbAdjustEnd(false);
     if(_wdrag.win){_wdrag.snap=null;_wdragEnd();}
   }
   document.body.classList.toggle('mobile-layout',_mobileActive);
-  if(_mobileActive){
-    const vp=window.visualViewport;
-    if(!vp||Math.abs(vp.scale-1)<0.01){
-      const style=document.body.style;
-      style.setProperty('--vv-left',(vp?vp.offsetLeft:0)+'px');
-      style.setProperty('--vv-top',(vp?vp.offsetTop:0)+'px');
-      style.setProperty('--vv-width',(vp?vp.width:window.innerWidth)+'px');
-      style.setProperty('--vv-height',(vp?vp.height:window.innerHeight)+'px');
-    }
+  if(vv){
+    const style=document.body.style;
+    style.setProperty('--vv-left',vv[0]+'px');
+    style.setProperty('--vv-top',vv[1]+'px');
+    style.setProperty('--vv-width',vv[2]+'px');
+    style.setProperty('--vv-height',vv[3]+'px');
   }
   if(wasMobile!==_mobileActive){
     if(_reflowRaf!==null){cancelAnimationFrame(_reflowRaf);_reflowRaf=null;}
@@ -26998,13 +27113,19 @@ function _wdragMove(cx,cy,touch){
   }else{
     d.win.style.width=Math.max(280,d.ow+(cx-d.ox))+'px';
     d.win.style.height=Math.max(180,d.oh+(cy-d.oy))+'px';
+    if(openWindows[d.win.id])openWindows[d.win.id].mobileFill=false; // tamaño a mano: manda el usuario
   }
   _mobileClampWindow(d.win);
 }
 function _wdragEnd(){
   const d=_wdrag;
   if(!d.win)return;
-  if(d.mode==='move'&&d.snap&&document.body.contains(d.win))applySnap(d.win,d.snap);
+  if(d.mode==='move'&&d.snap&&document.body.contains(d.win)){
+    const antes=d.win.getBoundingClientRect();
+    applySnap(d.win,d.snap);
+    _winFlip(d.win,antes); // de donde la sueltas a la mitad o cuarto que le toca
+    _blissPausa();
+  }
   showSnapPreview(null);
   d.win=null;d.mode=null;d.snap=null;
   document.removeEventListener('touchmove',_wdragTouch,{passive:false});
@@ -27152,6 +27273,168 @@ const WALLPAPERS=[
   {id:'teal95',label:'Teal 95',css:'linear-gradient(135deg,#0a7a7a 0%,#008080 45%,#016b6b 100%)'}
 ];
 
+// ═══════════════════  § BLISS VIVO  ═══════════════════
+// El cielo del fondo sigue la hora de quien mira. No hay ubicación (ni se pide): la altura
+// del sol se calcula para la latitud de Gavà con el reloj del visitante, que para pintar
+// un fondo sobra. De esa altura salen los colores, mezclando entre seis paletas:
+//   noche (-13° o menos) → hora azul (-6°) → alba u ocaso (-1°) → hora dorada (4°) → día (11°+)
+// Cada paleta: 17 colores en este orden y luego 7 números.
+//   cielo ×5 (cénit→horizonte) · colina ×4 · loma lejana ×2 · nube, halo y panza de nube ·
+//   borde de luz de la cresta · bruma · resplandor del sol
+//   opacidad de nubes · luz en la cresta · borde · bruma · sombras de nube · estrellas · resplandor
+const BLISS_COL=['c0','c1','c2','c3','c4','h0','h1','h2','h3','f0','f1','nube','halo','base','borde','bruma','glow'];
+const BLISS_NUM=['nube-o','luz','borde-o','bruma-o','sombra','estrellas','glow-o'];
+const BLISS_PAL={
+  noche: ['030717 08133a 122456 1a3068 1e3672 1c4a36 143a2c 0c2a20 061812 17382f 0e2620 33437a 263466 151d42 a9c1f5 3d5596 ff9a5c',[.7,0,.3,.28,0,1,0]],
+  azul:  ['070e2e 17235c 3d427f 7a5a86 b5788a 2f5a3a 234a30 173824 0c2416 33503f 233b30 5a6aa6 46548f 2c3566 9fb0e0 6f6aa8 c8705a',[.8,.06,.25,.3,0,.6,.4]],
+  alba:  ['1d2f73 6a67b0 f3aea6 ffd2a8 ffe6c0 6c9644 4c8030 2e6222 173f14 7a9a66 4f7448 ffd9d2 f7a8b8 8a7aa6 ffe2b0 ffd9c8 ffc070',[.95,.4,.45,.7,.3,.1,.75]],
+  ocaso: ['1b2a6e 6b4a96 f0895a ffb56b ffd08a 6f8f3a 4f7a2a 2f5a1e 173a12 6a7f4a 44603a ffb894 ff8a70 7a4a6a ffcf8a ffb07a ff9a3c',[.95,.35,.5,.55,.3,.08,.85]],
+  dorada:['2f5cba 86a9df f1dcb4 ffe2b0 ffe9c4 c9cf4a 9dba32 5f9620 2f6814 a9b85a 6f9438 fff4df ffe2b8 d9b9a8 fff3b0 ffe6bf ffd27a',[1,1,.4,.6,.9,0,.55]],
+  dia:   ['1f55c4 3672dd 5b96ea 93c1f2 cfe4f7 a8d24a 7dbb2e 4f9a1d 2c6e12 8fbf57 5d9a35 ffffff ffffff b9cbea e8ffb0 eaf4ff ffd27a',[1,1,.3,.55,1,0,0]]
+};
+// Cada paleta pasa a ser un vector de números (r,g,b de cada color + los 7 sueltos) para
+// poder mezclarlas y animarlas con la misma resta
+Object.keys(BLISS_PAL).forEach(k=>{
+  const [cols,nums]=BLISS_PAL[k],v=[];
+  cols.split(' ').forEach(h=>{ const n=parseInt(h,16); v.push(n>>16,(n>>8)&255,n&255); });
+  BLISS_PAL[k]=v.concat(nums);
+});
+let _blissAhora=null,_blissAnim=0,_blissReloj=0;
+const _blissCache={};
+
+// Altura del sol en grados y si es por la mañana, a la hora del reloj `d`
+function _blissSol(d){
+  const N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+  const decl=-23.44*Math.cos(2*Math.PI*(N+10)/365)*Math.PI/180,lat=41.3*Math.PI/180;
+  // Horario de verano: lo que el reloj va adelantado respecto al de invierno
+  const inv=Math.max(new Date(d.getFullYear(),0,1).getTimezoneOffset(),new Date(d.getFullYear(),6,1).getTimezoneOffset());
+  const verano=(inv-d.getTimezoneOffset())/60;
+  // Mediodía solar hacia las 12:50 de invierno, que es donde cae en la costa de Barcelona
+  const solar=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600-verano-0.85;
+  const a=Math.sin(lat)*Math.sin(decl),b=Math.cos(lat)*Math.cos(decl);
+  const e=Math.asin(a+b*Math.cos((solar-12)*15*Math.PI/180))*180/Math.PI;
+  // Progreso de la noche (0 al oscurecer, 1 al clarear), para llevar la luna de lado a lado
+  const hn=Math.acos(Math.max(-1,Math.min(1,(Math.sin(-6*Math.PI/180)-a)/b)))*12/Math.PI; // horas del mediodía al crepúsculo
+  const larga=Math.max(.5,24-2*hn),desde=(((solar-12-hn)%24)+24)%24; // horas desde que oscureció
+  const manana=((solar%24)+24)%24<12;
+  // Fuera de la noche la luna espera en su extremo: a la izquierda por la tarde (por donde
+  // va a salir) y a la derecha por la mañana (por donde se acaba de ir). Sin esto, en el
+  // crepúsculo de la tarde aparecía a la derecha y saltaba de lado al hacerse de noche.
+  const pn=desde<=larga?desde/larga:(manana?1:0);
+  return {e,manana,pn};
+}
+// El vector objetivo: paleta mezclada + sol (x, y, opacidad del disco) + luna (x%, y%, opacidad)
+function _blissObjetivo(){
+  const modo=Store.get('tos-bliss-cielo')||'auto';
+  let e,manana,pn;
+  if(modo==='dia'){e=45;manana=true;pn=.5;}
+  else if(modo==='alba'){e=2.8;manana=true;pn=1;}
+  else if(modo==='ocaso'){e=1.6;manana=false;pn=0;}
+  else if(modo==='noche'){e=-40;manana=false;pn=.66;}
+  else ({e,manana,pn}=_blissSol(new Date()));
+  const tramos=[[-13,'noche'],[-6,'azul'],[-1,manana?'alba':'ocaso'],[4,'dorada'],[11,'dia']];
+  let v;
+  if(e<=tramos[0][0])v=BLISS_PAL.noche.slice();
+  else if(e>=tramos[4][0])v=BLISS_PAL.dia.slice();
+  else{
+    let i=0; while(e>=tramos[i+1][0])i++;
+    let t=(e-tramos[i][0])/(tramos[i+1][0]-tramos[i][0]); t=t*t*(3-2*t);
+    const A=BLISS_PAL[tramos[i][1]],B=BLISS_PAL[tramos[i+1][1]];
+    v=A.map((x,k)=>x+(B[k]-x)*t);
+  }
+  // Sol: sale por el valle (derecha) y se pone tras la cresta (izquierda). En coordenadas
+  // de la escena (1024×768). El disco se funde con el cielo según sube.
+  const disco=Math.max(0,Math.min(1,(e+3)/2.5,(11-e)/5));
+  v.push(manana?792:206,(manana?440:332)-e*9.5,disco);
+  // Luna: un arco de lado a lado durante la noche; asoma con las estrellas
+  const est=v[BLISS_COL.length*3+5];
+  v.push(14+72*pn,36-26*Math.sin(Math.PI*pn),Math.max(0,Math.min(1,(est-.3)/.4)));
+  return v;
+}
+function _blissPon(el,k,val){ if(_blissCache[k]!==val){ _blissCache[k]=val; el.style.setProperty('--bl-'+k,val); } }
+function _blissPinta(v){
+  const el=document.getElementById('xp-bg'); if(!el)return;
+  _blissAhora=v;
+  const nc=BLISS_COL.length;
+  BLISS_COL.forEach((k,i)=>_blissPon(el,k,'rgb('+Math.round(v[i*3])+','+Math.round(v[i*3+1])+','+Math.round(v[i*3+2])+')'));
+  BLISS_NUM.forEach((k,i)=>_blissPon(el,k,String(Math.round(v[nc*3+i]*1000)/1000)));
+  const o=nc*3+BLISS_NUM.length; // sol x, y, disco · luna x, y, opacidad
+  const glow=v[o-1],disco=v[o+2],sol=document.getElementById('bl-sol');
+  _blissPon(el,'sol-o',String(Math.round(disco*1000)/1000));
+  if(sol){
+    const visible=glow>.004||disco>.004;
+    if(sol.style.display!==(visible?'':'none'))sol.style.display=visible?'':'none';
+    if(visible)sol.setAttribute('transform','translate('+Math.round(v[o])+' '+Math.round(v[o+1]*10)/10+')');
+  }
+  _blissPon(el,'luna-x',(Math.round(v[o+3]*10)/10)+'%');
+  _blissPon(el,'luna-y',(Math.round(v[o+4]*10)/10)+'%');
+  _blissPon(el,'luna-o',String(Math.round(v[o+5]*1000)/1000));
+  el.classList.toggle('bl-de-dia',v[nc*3+5]<.004); // sin estrellas: ni se pintan ni parpadean
+}
+// Pone el cielo al día. Con `animar`, va de lo que hay a lo nuevo en ~1,6 s (al elegir
+// otro cielo en Ajustes se ve amanecer o caer la noche); sin él, de golpe.
+function blissActualiza(animar){
+  const el=document.getElementById('xp-bg');
+  if(!el||el.style.display==='none')return; // otro fondo elegido: nada que pintar
+  cancelAnimationFrame(_blissAnim);
+  const fin=_blissObjetivo(),ini=_blissAhora;
+  const quieto=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!animar||!ini||quieto||document.hidden){ _blissPinta(fin); return; }
+  const t0=performance.now(),dur=1600;
+  const paso=ahora=>{
+    let t=Math.min(1,(ahora-t0)/dur); t=t*t*(3-2*t);
+    _blissPinta(ini.map((x,i)=>x+(fin[i]-x)*t));
+    if(t<1)_blissAnim=requestAnimationFrame(paso);
+  };
+  _blissAnim=requestAnimationFrame(paso);
+}
+// Estrellas: siempre las mismas (semilla fija), repartidas en tres capas de box-shadow.
+// Cubren 3840×1300 px: una pantalla mayor enseña más cielo, no estrellas más grandes.
+function _blissEstrellas(){
+  const capas=document.querySelectorAll('#bl-estrellas i'); if(!capas.length)return;
+  let s=20011025; const azar=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
+  const tonos=['255,255,255','214,226,255','255,240,214'];
+  capas.forEach(capa=>{
+    const p=[];
+    for(let i=0;i<170;i++){
+      const x=Math.round(azar()*3840),y=Math.round(azar()*1300),brillo=azar(),tono=tonos[Math.floor(azar()*3)];
+      // Casi todas son un punto tenue; una de cada diez brilla con algo de halo
+      p.push(brillo>.9?x+'px '+y+'px 2px 1px rgba('+tono+',1)':x+'px '+y+'px 0 '+(brillo>.5?'.5px':'0')+' rgba('+tono+','+(.5+brillo*.5).toFixed(2)+')');
+    }
+    capa.style.boxShadow=p.join(',');
+  });
+}
+// La luna, en su fase real de hoy. La parte iluminada es medio disco más (o menos) media
+// elipse: el terminador. Creciente se ilumina por la derecha; menguante, espejada.
+function _blissLuna(){
+  const luz=document.getElementById('bl-luna-luz'); if(!luz)return;
+  const sinodico=29.530588853;
+  const fase=(((Date.now()/864e5-10962.76)%sinodico)+sinodico)%sinodico/sinodico; // 0 nueva · .5 llena
+  const f=fase<.5?fase:1-fase,k=Math.cos(2*Math.PI*f);
+  luz.setAttribute('d','M20,2A18,18 0 0 1 20,38A'+(Math.abs(k)*18).toFixed(2)+',18 0 0 '+(k>0?0:1)+' 20,2');
+  if(fase<.5)luz.removeAttribute('transform'); else luz.setAttribute('transform','matrix(-1 0 0 1 40 0)');
+}
+// Con una ventana tapando el escritorio (maximizada, o a pantalla completa en el móvil)
+// el cielo se para: nadie lo ve y la GPU descansa.
+function _blissPausa(){
+  const el=document.getElementById('xp-bg'); if(!el)return;
+  const tapado=Object.keys(openWindows).some(id=>{ const i=openWindows[id]; return !i.minimized&&(i.desktop||0)===_curDesktop&&(i.maximized||(_mobileActive&&i.mobileFill)); });
+  if(el.classList.contains('bl-pausa')!==tapado)el.classList.toggle('bl-pausa',tapado);
+}
+function blissInicia(){
+  const el=document.getElementById('xp-bg'); if(!el)return;
+  try{
+    _blissEstrellas(); _blissLuna();
+    el.classList.toggle('bl-quieto',Store.get('tos-bliss-quieto')==='1');
+    blissActualiza(false);
+  }catch(e){_ignora(e);} // si algo falla queda el Bliss de día del CSS
+  if(_blissReloj)return;
+  // El sol se mueve despacio: con mirar una vez por minuto basta. Al volver a la pestaña,
+  // de inmediato (los temporizadores de una pestaña oculta se retrasan).
+  _blissReloj=setInterval(()=>{ if(!document.hidden){ try{blissActualiza(false);}catch(e){_ignora(e);} } },60000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ try{_blissLuna();blissActualiza(false);}catch(e){_ignora(e);} } });
+}
+
 // Aplica un fondo: "bliss" muestra el SVG vectorial; el resto lo oculta
 // (antes el SVG opaco tapaba cualquier fondo elegido)
 function applyWallpaper(wpId){
@@ -27178,6 +27461,7 @@ function applyWallpaper(wpId){
   if(wp.id==='bliss'){
     if(svg)svg.style.display='';
     if(bg)bg.style.background='transparent';
+    try{blissActualiza(false);}catch(e){_ignora(e);} // mientras estuvo oculto no se actualizaba
   }else{
     if(svg)svg.style.display='none';
     if(bg)bg.style.background=wp.css;
@@ -27191,6 +27475,7 @@ function loadSavedAppearance(){
   _mobileViewport();
   const savedWP=Store.get('tos-wp');
   if(savedWP)applyWallpaper(savedWP);
+  blissInicia(); // el cielo, a la hora que es (no hace nada si el fondo elegido es otro)
   // El tema completo va primero; los colores sueltos solo aplican con el tema Luna
   const savedTheme=Store.get('tos-theme');
   if(savedTheme&&savedTheme!=='luna')applyTheme(savedTheme);
@@ -27224,6 +27509,18 @@ function openSettings(){
       <div class="settings-tab" data-tab="display">&#128187; ${t('set.tab.display')}</div>
     </div>
     <div class="settings-section active" id="settings-wp">
+      <div class="settings-group" id="bliss-opts">
+        <h3>&#127780; Cielo de Bliss</h3>
+        <p>El fondo Bliss est&aacute; vivo: las nubes se mueven y la luz cambia con la hora.</p>
+        <div class="bliss-modos" role="radiogroup" aria-label="Cielo de Bliss">
+          <button type="button" class="bliss-modo" role="radio" data-m="auto">Seg&uacute;n mi hora</button>
+          <button type="button" class="bliss-modo" role="radio" data-m="alba">Amanecer</button>
+          <button type="button" class="bliss-modo" role="radio" data-m="dia">D&iacute;a</button>
+          <button type="button" class="bliss-modo" role="radio" data-m="ocaso">Atardecer</button>
+          <button type="button" class="bliss-modo" role="radio" data-m="noche">Noche</button>
+        </div>
+        <label class="bliss-chk"><input type="checkbox" id="bliss-mov"> Nubes en movimiento</label>
+      </div>
       <div class="settings-group">
         <h3>&#127748; Fondos de escritorio</h3>
         <p>Selecciona un fondo para tu escritorio</p>
@@ -27496,6 +27793,28 @@ function openSettings(){
       const opt=document.querySelector(`.wallpaper-option[data-wp="${savedWP}"]`);
       if(opt){document.querySelectorAll('.wallpaper-option').forEach(o=>o.classList.remove('active'));opt.classList.add('active');}
     }
+    // Cielo de Bliss: solo tiene sentido con ese fondo puesto
+    const blissOpts=document.getElementById('bliss-opts');
+    const blissVer=()=>{ blissOpts.hidden=(Store.get('tos-wp')||'bliss')!=='bliss'; };
+    const blissMarca=()=>{
+      const m=Store.get('tos-bliss-cielo')||'auto';
+      blissOpts.querySelectorAll('.bliss-modo').forEach(b=>{ const on=b.dataset.m===m; b.classList.toggle('active',on); b.setAttribute('aria-checked',String(on)); });
+    };
+    blissOpts.querySelectorAll('.bliss-modo').forEach(b=>{
+      b.onclick=()=>{
+        if(b.dataset.m==='auto')Store.del('tos-bliss-cielo'); else Store.set('tos-bliss-cielo',b.dataset.m);
+        blissMarca();
+        blissActualiza(true); // se ve amanecer o caer la noche, no un salto
+      };
+    });
+    const blissMov=document.getElementById('bliss-mov');
+    blissMov.checked=Store.get('tos-bliss-quieto')!=='1';
+    blissMov.onchange=()=>{
+      if(blissMov.checked)Store.del('tos-bliss-quieto'); else Store.set('tos-bliss-quieto','1');
+      document.getElementById('xp-bg').classList.toggle('bl-quieto',!blissMov.checked);
+    };
+    blissMarca(); blissVer();
+    document.querySelectorAll('.wallpaper-option').forEach(opt=>opt.addEventListener('click',blissVer));
     // Taskbar color
     const tcInput=document.getElementById('taskbar-color');
     tcInput.oninput=()=>{applyTaskbarColor(tcInput.value);};
@@ -27604,6 +27923,8 @@ function applyWindowColor(color){
 function resetSettings(){
   Store.del('tos-mobile-layout');
   Store.del('tos-wp');
+  Store.del('tos-bliss-cielo');
+  Store.del('tos-bliss-quieto');
   Store.del('tos-taskbar-color');
   Store.del('tos-window-color');
   Store.del('tos-brightness');
@@ -28343,7 +28664,7 @@ function openPaint(){
             <option value="5">5</option><option value="8">8</option><option value="12">12</option><option value="20">20</option>
           </select>
         </div>
-        <div style="margin-left:auto;display:flex;gap:3px">
+        <div style="margin-left:auto;display:flex;gap:3px;flex-wrap:wrap">
           <button class="game-btn game-btn-sm" id="paint-open" title="Abrir una imagen del equipo">&#128193; ${t('btn.open')}</button>
           <input type="file" id="paint-file" accept="image/*" style="display:none" aria-label="Abrir imagen en Paint">
           <button class="game-btn game-btn-sm" id="paint-undo" title="${t('btn.undo')}">&#8617;</button>

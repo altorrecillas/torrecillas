@@ -7,7 +7,7 @@
 Windows XP renacido en HTML: 21 juegos clásicos, ~75 aplicaciones, terminal,
 Paint y mi portfolio. Sin instalar nada, sin cuentas, sin servidor.
 
-[![Versión](https://img.shields.io/badge/versión-0.74.0-7c8cff)](#historial)
+[![Versión](https://img.shields.io/badge/versión-0.75.0-7c8cff)](#historial)
 [![PWA](https://img.shields.io/badge/PWA-instalable%20y%20sin%20conexión-2ea44f)](#instalarlo-como-app)
 [![Dependencias](https://img.shields.io/badge/dependencias-0-blue)](#cómo-está-hecho)
 [![Build](https://img.shields.io/badge/build-ninguno-lightgrey)](#cómo-está-hecho)
@@ -27,6 +27,12 @@ No es una imitación con capturas de pantalla: es un escritorio que funciona.
 Las ventanas se arrastran, se redimensionan, se minimizan y se apilan; los
 iconos se mueven por el escritorio y se tiran a la papelera; la barra de tareas
 recuerda lo que tienes abierto y te lo devuelve cuando vuelves.
+
+Y el fondo está vivo: en la colina de Bliss las nubes cruzan el cielo, su sombra
+recorre la hierba y la luz sigue tu hora. Amanece por el valle, atardece tras la
+cresta y de noche salen las estrellas y la luna, en la fase que toca hoy. Si
+prefieres el Bliss de siempre, en *Ajustes → Fondo* puedes dejar el cielo fijo
+(amanecer, día, atardecer o noche) y parar las nubes.
 
 Todo eso vive en **un solo archivo `index.html`**. Sin React, sin webpack, sin
 `npm install`. Lo abres con doble clic y funciona.
@@ -75,9 +81,10 @@ dificultad donde tiene sentido (Buscaminas, Sudoku, Mahjong y Sopa de letras).
 
 ### Mi portfolio
 
-La carpeta **Proyectos** reúne webs de clientes, mis 9 juegos web publicados
-aparte y mis 10 apps y esferas en la tienda **Garmin Connect IQ**. Cada ficha
-tiene su diálogo de propiedades al estilo XP.
+La carpeta **Proyectos** reúne webs de clientes y mis 9 juegos web publicados
+aparte; cada ficha tiene su diálogo de propiedades al estilo XP. **Aplicaciones
+Garmin** abre directamente mi página de desarrollador (TorrecillasLabs) en la
+tienda **Garmin Connect IQ**, donde están todas mis apps y esferas al día.
 
 ## Instalarlo como app
 
@@ -156,6 +163,15 @@ Detalles que quizá te interesen si abres el código:
 - **Estrategia de caché** *stale-while-revalidate* para todo, documento
   incluido: la copia guardada se pinta al instante y el refresco va por detrás.
   Las fuentes y los iconos se sirven como inmutables dentro de cada versión.
+- **El fondo Bliss va por capas** (sección `§ BLISS VIVO`). Cielo, estrellas,
+  luna, nubes y colina son elementos distintos y lo único que se anima es
+  `transform`, así que las nubes las mueve la GPU sin repintar nada. Los colores
+  son variables CSS `--bl-*` que `blissActualiza()` recalcula una vez por minuto
+  a partir de la altura del sol (latitud de Gavà, reloj del visitante: no se
+  pide ubicación). El cielo se pausa cuando una ventana maximizada lo tapa.
+- **Las ventanas se animan solo con `transform`**: al minimizar vuelan hasta su
+  botón de la barra de tareas y al maximizar o encajar en un borde usan FLIP
+  (`_winFlip`). Todo respeta `prefers-reduced-motion`.
 - **Los datos estructurados** (JSON-LD de schema.org) van escritos a mano en el
   HTML para los rastreadores que no ejecutan JavaScript.
 
@@ -171,12 +187,13 @@ python3 -m http.server 8000
 
 Para publicar: sube los archivos tal cual. Es estático.
 
-### Añadir un juego AAA, un proyecto o una app de Garmin
+### Añadir un juego AAA o un proyecto
 
-Las fichas de las carpetas **Juegos AAA**, **Proyectos** y **Aplicaciones Garmin**
-salen de tres arrays de `index.html`: `juegazosApps`, `proyectosApps` y
-`garminApps`. Para añadir una, hay que tocar **tres sitios** (búscalos por el
-nombre):
+Las fichas de las carpetas **Juegos AAA** y **Proyectos** salen de dos arrays de
+`index.html`: `juegazosApps` y `proyectosApps`. Para añadir una, hay que tocar
+**tres sitios** (búscalos por el nombre). Las apps de Garmin ya no se listan a
+mano: **Aplicaciones Garmin** enlaza a la página del desarrollador en la tienda
+(`GARMIN_DEV_URL`), así que una app nueva aparece sola en cuanto Garmin la publica.
 
 1. **La ficha**, al final de su array:
 
@@ -187,7 +204,7 @@ nombre):
    Pon como `label` el título que muestra la propia web del juego o proyecto.
    Si es un juego AAA y su manifest pide `"orientation": "landscape"`, añade
    `apaisado:true`: con la app instalada se gira la pantalla al empezar.
-   Un proyecto o una app de Garmin llevan además los datos de su ficha de
+   Un proyecto lleva además los datos de su ficha de
    Propiedades (`type`, `tech`, `desc`…): copia los de una ficha que ya exista.
 
 2. **Su icono**, en `LINK_ICONS`, justo encima de `proyectosApps`. **Nada de
@@ -207,7 +224,7 @@ nombre):
    incrustado como `<img src="data:image/png;base64,…">`, que también vale.
 
 3. **Los datos estructurados** (JSON-LD) al principio del `<head>`: añade la
-   misma entrada a su lista (`#juegos-aaa`, proyectos o Garmin), con el siguiente
+   misma entrada a su lista (`#juegos-aaa` o proyectos), con el siguiente
    `position`. Tienen que cuadrar una a una con los arrays.
 
 Después, sube `APP_VERSION` (ver abajo) para que a quien tenga la web abierta
@@ -232,7 +249,7 @@ versión local.
 
 ## Historial
 
-La versión vive en `APP_VERSION`. La actual es la **0.74.0**.
+La versión vive en `APP_VERSION`. La actual es la **0.75.0**.
 
 ---
 
