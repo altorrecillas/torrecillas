@@ -5602,7 +5602,7 @@ body.mobile-layout .window.win-open,body.mobile-layout .window.win-min,body.mobi
 // ========== SYSTEM ==========
 // Versión única de la app. Súbela en cada despliegue Y en sw.js (mismo número):
 // el cambio de bytes del sw dispara la actualización, y un test verifica que coinciden.
-const APP_VERSION = '0.75.0';
+const APP_VERSION = '0.76.0';
 
 // ========== FALLOS QUE SE IGNORAN A PROPÓSITO ==========
 // El sistema está lleno de try/catch mudos, y es deliberado: una API que este navegador no
@@ -25628,7 +25628,7 @@ function _searchIndex(){
     {label:t('content.title'),icon:ico('docs'),hint:'Ctrl+Shift+F',run:openContentSearch}
   ];
   gamesApps.forEach(g=>ix.push({label:g.label,icon:g.icon,hint:'Juego',run:()=>openGame(g.key)}));
-  proyectosApps.forEach(p=>ix.push({label:p.label,icon:p.icon,hint:'Proyecto',run:()=>window.open(p.link,'_blank','noopener,noreferrer')}));
+  proyectosApps.forEach(p=>ix.push({label:p.label,icon:p.icon,hint:'Proyecto',run:()=>abrirEnVentana(p.link)}));
   ix.push({label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,hint:'Connect IQ',run:openGarmin});
   [['Calculadora',ico('calculadora'),openCalculator],['Paint',ico('paint'),openPaint],['Bloc de notas',ico('bloc'),openNotepad],
    ['Reloj',ico('reloj'),openClock],['Visor de imágenes',ico('visor'),openImageViewer],['MSN Messenger',ico('msn'),openMSN],
@@ -25727,7 +25727,11 @@ function openProjectProps(pid){
   </div>`;
   createWindow('Propiedades de '+app.label,'&#8505;&#65039;',380,430,content,{statusbar:false,mobileFill:false,onCreated:(id,win)=>{
     const b=win.querySelector('.props-visit');
-    if(b)b.onclick=()=>window.open(app.link,'_blank','noopener,noreferrer');
+    if(b)b.onclick=()=>abrirEnVentana(app.link);
+    // El dominio de la ficha abre lo mismo que el botón; conserva su href para el clic
+    // central y para copiar la dirección.
+    const a=win.querySelector('.props-row a');
+    if(a)a.onclick=(e)=>{ if(e.ctrlKey||e.metaKey||e.shiftKey)return; e.preventDefault(); abrirEnVentana(app.link); };
   }});
 }
 
@@ -25991,19 +25995,21 @@ const juegazosApps=[
 
 // Mi página de desarrollador (TorrecillasLabs) en la tienda Connect IQ de Garmin. Antes
 // había aquí una carpeta con una ficha por app, escrita a mano, que se quedaba corta en
-// cuanto publicaba algo nuevo: la tienda las enseña todas y al día. Sin idioma en la
-// ruta, para que Garmin use el del visitante.
-const GARMIN_DEV_URL='https://apps.garmin.com/developer/cbfbf385-0c43-49ab-9644-4861d4b9f47b/apps';
+// cuanto publicaba algo nuevo: la tienda las enseña todas y al día. Con es-ES en la
+// ruta: es la dirección de la página tal como la doy, la misma que va en el JSON-LD.
+const GARMIN_DEV_URL='https://apps.garmin.com/es-ES/developer/cbfbf385-0c43-49ab-9644-4861d4b9f47b/apps';
 
 // Subcarpetas dentro de Proyectos (antes eran iconos sueltos del escritorio).
-// `externo` = no es una carpeta: abre una web en otra pestaña.
+// `externo` = no es una carpeta: abre una web en una ventana nueva del navegador.
 const PROY_SUBFOLDERS=[
   {id:'juegos',label:'Juegos',icon:ico('carpeta-juegos'),open:()=>openGamesFolder(),desc:'Los 21 juegos clásicos del sistema'},
   {id:'juegazos',label:'Juegos AAA',icon:ico('mando'),open:()=>openJuegazos(),desc:'Mis juegos web publicados'},
-  {id:'garmin',label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,externo:true,open:()=>openGarmin(),desc:'Todas mis apps y esferas en la tienda Connect IQ (se abre en otra pestaña)'}
+  {id:'garmin',label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,externo:true,open:()=>openGarmin(),desc:'Todas mis apps y esferas en la tienda Connect IQ (se abre en una ventana nueva)'}
 ];
-// Proyectos y Juegos AAA son la MISMA carpeta con otros datos:
-// una rejilla de fichas que abren una web en otra pestaña. Lo que cambia va en cfg:
+// Proyectos y Juegos AAA son la MISMA carpeta con otros datos: una rejilla de fichas que
+// abren una web. Cómo la abren lo dice cfg.abrir (los proyectos, en una ventana nueva del
+// navegador que ocupa la pantalla; los juegos AAA, según estén o no en la app instalada);
+// sin él, en otra pestaña. Lo que cambia va en cfg:
 //   id     · manda en el id del contenido, en la sesión y en focusExisting
 //   apps   · las fichas ({id,label,icon,link} y desc opcional para la barra de estado)
 //   folders· subcarpetas, que van delante (solo las usa Proyectos)
@@ -26060,7 +26066,8 @@ function openLinkFolder(cfg){
       el.addEventListener('contextmenu',(ev)=>{
         ev.preventDefault();ev.stopPropagation();
         showContextMenu(ev.clientX,ev.clientY,[
-          {icon:'&#127760;',label:'Abrir sitio',action:()=>window.open(app.link,'_blank','noopener,noreferrer')},
+          {icon:'&#127760;',label:'Abrir sitio',action:()=>abrirEnVentana(app.link)},
+          {icon:'&#8599;&#65039;',label:'Abrir en una pestaña',action:()=>window.open(app.link,'_blank','noopener,noreferrer')},
           {icon:'&#8505;&#65039;',label:'Propiedades',action:()=>openProjectProps(app.id)}
         ]);
       });
@@ -26076,7 +26083,7 @@ function openProyectos(){
   openLinkFolder({id:'proyectos',title:'Proyectos',icon:ico('carpeta'),apps:proyectosApps,
     // 480 y no 380: con tres carpetas y cinco proyectos son tres filas de fichas, y a la
     // altura de antes la última quedaba cortada por debajo (ya pasaba con cuatro).
-    folders:PROY_SUBFOLDERS,props:true,alto:480,
+    folders:PROY_SUBFOLDERS,props:true,alto:480,abrir:app=>abrirEnVentana(app.link),
     idle:proyectosApps.length+' proyectos · '+PROY_SUBFOLDERS.filter(f=>!f.externo).length+' carpetas'});
 }
 function openJuegazos(){
@@ -26126,7 +26133,21 @@ function abrirJuegoAAA(app){
   iframe.addEventListener('load',()=>{ try{ iframe.focus(); }catch(e){_ignora(e);} },{once:true});
   try{ if(capa.requestFullscreen)capa.requestFullscreen({navigationUI:'hide'}).catch(_ignora); }catch(e){_ignora(e);}
 }
-function openGarmin(){ window.open(GARMIN_DEV_URL,'_blank','noopener,noreferrer'); }
+// ========== PROYECTOS: CADA WEB EN SU VENTANA DEL NAVEGADOR ==========
+// Un proyecto no se abre en otra pestaña, donde se pierde entre las demás, sino en una
+// ventana nueva del navegador: sin pestañas ni barras de herramientas y del tamaño del
+// monitor. Es lo más cerca de la pantalla completa que deja el navegador: la de verdad
+// (la de F11) solo puede pedirla la propia página y dentro de un gesto suyo, nunca otra
+// ventana. Las medidas son las del área útil de la pantalla en la que está el escritorio;
+// availLeft/availTop la sitúan cuando hay varios monitores. En el móvil no hay ventanas:
+// el navegador ignora las medidas y abre su pestaña de siempre, que ya lo ocupa todo.
+// noopener: la web abierta no recibe ninguna referencia a este escritorio.
+function abrirEnVentana(url){
+  const p=window.screen||{};
+  const ancho=p.availWidth||p.width||1280,alto=p.availHeight||p.height||800;
+  window.open(url,'_blank',`noopener,noreferrer,popup=yes,left=${p.availLeft||0},top=${p.availTop||0},width=${ancho},height=${alto}`);
+}
+function openGarmin(){ abrirEnVentana(GARMIN_DEV_URL); }
 
 function initDesktop(){
   unlock('primer-arranque');

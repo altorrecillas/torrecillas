@@ -7,7 +7,7 @@
 Windows XP renacido en HTML: 21 juegos clásicos, ~75 aplicaciones, terminal,
 Paint y mi portfolio. Sin instalar nada, sin cuentas, sin servidor.
 
-[![Versión](https://img.shields.io/badge/versión-0.75.0-7c8cff)](#historial)
+[![Versión](https://img.shields.io/badge/versión-0.76.0-7c8cff)](#historial)
 [![PWA](https://img.shields.io/badge/PWA-instalable%20y%20sin%20conexión-2ea44f)](#instalarlo-como-app)
 [![Dependencias](https://img.shields.io/badge/dependencias-0-blue)](#cómo-está-hecho)
 [![Build](https://img.shields.io/badge/build-ninguno-lightgrey)](#cómo-está-hecho)
@@ -82,9 +82,12 @@ dificultad donde tiene sentido (Buscaminas, Sudoku, Mahjong y Sopa de letras).
 ### Mi portfolio
 
 La carpeta **Proyectos** reúne webs de clientes y mis 9 juegos web publicados
-aparte; cada ficha tiene su diálogo de propiedades al estilo XP. **Aplicaciones
-Garmin** abre directamente mi página de desarrollador (TorrecillasLabs) en la
-tienda **Garmin Connect IQ**, donde están todas mis apps y esferas al día.
+aparte; cada ficha tiene su diálogo de propiedades al estilo XP. Cada proyecto
+se abre en una **ventana nueva del navegador** que ocupa toda la pantalla, sin
+pestañas ni barras de herramientas (`abrirEnVentana()`); en el móvil, donde no
+hay ventanas, en una pestaña. **Aplicaciones Garmin** abre del mismo modo mi
+página de desarrollador (TorrecillasLabs) en la tienda **Garmin Connect IQ**,
+donde están todas mis apps y esferas al día.
 
 ## Instalarlo como app
 
@@ -249,7 +252,7 @@ versión local.
 
 ## Historial
 
-La versión vive en `APP_VERSION`. La actual es la **0.75.0**.
+La versión vive en `APP_VERSION`. La actual es la **0.76.0**.
 
 ---
 
