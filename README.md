@@ -7,7 +7,7 @@
 Windows XP renacido en HTML: 21 juegos clásicos, ~75 aplicaciones, terminal,
 Paint y mi portfolio. Sin instalar nada, sin cuentas, sin servidor.
 
-[![Versión](https://img.shields.io/badge/versión-0.76.0-7c8cff)](#historial)
+[![Versión](https://img.shields.io/badge/versión-0.77.0-7c8cff)](#historial)
 [![PWA](https://img.shields.io/badge/PWA-instalable%20y%20sin%20conexión-2ea44f)](#instalarlo-como-app)
 [![Dependencias](https://img.shields.io/badge/dependencias-0-blue)](#cómo-está-hecho)
 [![Build](https://img.shields.io/badge/build-ninguno-lightgrey)](#cómo-está-hecho)
@@ -118,8 +118,14 @@ mezclados.
 
 ## Tus datos son tuyos
 
-No hay servidor, no hay analítica, no hay cuentas. Todo lo que escribes se queda
-en el `localStorage` de tu navegador.
+No hay servidor ni cuentas en la nube. Todo lo que escribes se queda en el
+`localStorage` de tu navegador.
+
+Lo único que sale es un recuento de visitas con **Cloudflare Web Analytics**,
+sin cookies: no guarda nada en tu navegador, no te sigue de una visita a otra
+y no sabe qué apps abres ni qué escribes. Solo ve la visita (procedencia,
+país, tipo de dispositivo y tiempos de carga). Con «Do Not Track» activado no
+se carga.
 
 Si quieres, puedes crear una **cuenta local cifrada**: se protege con una
 contraseña y todo lo guardado se cifra con **PBKDF2 + AES-GCM** dentro del
@@ -233,6 +239,20 @@ mano: **Aplicaciones Garmin** enlaza a la página del desarrollador en la tienda
 Después, sube `APP_VERSION` (ver abajo) para que a quien tenga la web abierta
 o instalada le salga el aviso de actualización.
 
+### Estadísticas de visitas
+
+Cloudflare Web Analytics, en un `<script>` corto al final del `<head>` de
+`index.html`, activo desde la 0.77.0. Los datos se ven en Cloudflare →
+**Web Analytics → torrecillas.cat** (el dominio no pasa por Cloudflare: sigue en
+GitHub Pages). El token es el de **Manage site** (`data-cf-beacon='{"token": "…"}'`)
+y va en `TOKEN`; dejarlo vacío lo apaga. No se pega el código de Cloudflare tal
+cual: este hace lo mismo y además filtra el dominio, «Do Not Track» y el modo SPA.
+
+Solo se carga en `torrecillas.cat` (nunca en local ni en `*.github.io`) y
+respeta «Do Not Track». Va con `spa:false`: Torrecillas OS es una sola página y
+la URL cambia sin que nadie navegue (el historial de los juegos AAA, la limpieza
+de `?app=`), así que con el modo SPA de Cloudflare saldrían visitas de más.
+
 ### Subirlo a GitHub
 
 Los commits los haces tú, a tu nombre:
@@ -252,7 +272,7 @@ versión local.
 
 ## Historial
 
-La versión vive en `APP_VERSION`. La actual es la **0.76.0**.
+La versión vive en `APP_VERSION`. La actual es la **0.77.0**.
 
 ---
 

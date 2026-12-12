@@ -277,6 +277,34 @@ button:focus-visible{outline:2px solid #ffd54f;outline-offset:-2px}
    pocas reglas en vez de masticar 190 KB primero. El orden de la cascada se mantiene
    (esta hoja va antes que aquella), así que las reglas de abajo siguen ganando. */
 </style>
+<!-- Estadísticas sin cookies: Cloudflare Web Analytics, igual que en woodpeckers.es.
+     Activa desde la 0.77.0. Con TOKEN vacío no hace nada (así se apaga). El token sale de
+     Cloudflare → Web Analytics → torrecillas.cat → «Manage site», del código que enseña
+     (data-cf-beacon='{"token": "…"}'). El dominio no pasa por Cloudflare: sigue en GitHub
+     Pages con las DNS de cdmon. No se pega su código tal cual porque este hace lo mismo
+     y además filtra el dominio, «Do Not Track» y el modo SPA.
+     Cuenta visitas, procedencia, país, dispositivo y tiempos de carga. No guarda nada en el
+     navegador ni sabe qué apps se abren. Solo se carga en el dominio real (nunca en local ni
+     en *.github.io) y respeta «Do Not Track». El service worker no lo toca: deja pasar
+     directo todo lo que va a otro dominio.
+     spa:false porque esto es UNA página. Con el modo SPA, que Cloudflare trae encendido, cada
+     cambio de URL cuenta como visita nueva, y aquí la URL cambia sin que nadie navegue: el
+     pushState con el que un juego AAA se apunta en el historial para que el gesto atrás lo
+     cierre, o el replaceState que limpia ?app= y ?shared= al arrancar. -->
+<script>
+(function(){
+  var TOKEN='6a8df34d497a4e9a9a8e06d6034bd5a7'; // token de Cloudflare Web Analytics para torrecillas.cat (es público, va en la página)
+  var DOMINIOS=['torrecillas.cat','www.torrecillas.cat'];
+  if(!TOKEN||DOMINIOS.indexOf(location.hostname)===-1)return;
+  var dnt=navigator.doNotTrack||window.doNotTrack||navigator.msDoNotTrack;
+  if(dnt==='1'||dnt==='yes')return;
+  var s=document.createElement('script');
+  s.type='module'; // así lo da Cloudflare en su código; un módulo nunca frena la carga
+  s.src='https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon',JSON.stringify({token:TOKEN,spa:false}));
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 
@@ -5602,7 +5630,7 @@ body.mobile-layout .window.win-open,body.mobile-layout .window.win-min,body.mobi
 // ========== SYSTEM ==========
 // Versión única de la app. Súbela en cada despliegue Y en sw.js (mismo número):
 // el cambio de bytes del sw dispara la actualización, y un test verifica que coinciden.
-const APP_VERSION = '0.76.0';
+const APP_VERSION = '0.77.0';
 
 // ========== FALLOS QUE SE IGNORAN A PROPÓSITO ==========
 // El sistema está lleno de try/catch mudos, y es deliberado: una API que este navegador no
