@@ -7,7 +7,7 @@
 Windows XP renacido en HTML: 21 juegos clásicos, ~75 aplicaciones, terminal,
 Paint y mi portfolio. Sin instalar nada, sin cuentas, sin servidor.
 
-[![Versión](https://img.shields.io/badge/versión-0.77.0-7c8cff)](#historial)
+[![Versión](https://img.shields.io/badge/versión-0.78.0-7c8cff)](#historial)
 [![PWA](https://img.shields.io/badge/PWA-instalable%20y%20sin%20conexión-2ea44f)](#instalarlo-como-app)
 [![Dependencias](https://img.shields.io/badge/dependencias-0-blue)](#cómo-está-hecho)
 [![Build](https://img.shields.io/badge/build-ninguno-lightgrey)](#cómo-está-hecho)
@@ -81,13 +81,21 @@ dificultad donde tiene sentido (Buscaminas, Sudoku, Mahjong y Sopa de letras).
 
 ### Mi portfolio
 
-La carpeta **Proyectos** reúne webs de clientes y mis 9 juegos web publicados
-aparte; cada ficha tiene su diálogo de propiedades al estilo XP. Cada proyecto
-se abre en una **ventana nueva del navegador** que ocupa toda la pantalla, sin
-pestañas ni barras de herramientas (`abrirEnVentana()`); en el móvil, donde no
-hay ventanas, en una pestaña. **Aplicaciones Garmin** abre del mismo modo mi
-página de desarrollador (TorrecillasLabs) en la tienda **Garmin Connect IQ**,
-donde están todas mis apps y esferas al día.
+La carpeta **Proyectos** tiene dentro:
+
+- **WEBS** — las páginas web que he hecho: Woodpecker's, Restaurante Tottori y
+  Miami Lounge.
+- **APPS** — mis aplicaciones: SolutionCar y VeloxFinder.
+- **JUEGAZOS** — mis 10 juegos web publicados aparte, siempre a pantalla
+  completa. El último, **Gavá Circuit** (carreras por las calles reales de
+  Gavà), tiene además icono propio en el escritorio.
+- **Aplicaciones Garmin** — mi página de desarrollador (TorrecillasLabs) en la
+  tienda **Garmin Connect IQ**, con todas mis apps y esferas al día.
+
+Las fichas de WEBS y APPS tienen su diálogo de propiedades al estilo XP y se
+abren, igual que Garmin, en una **ventana nueva del navegador** que ocupa toda
+la pantalla, sin pestañas ni barras de herramientas (`abrirEnVentana()`); en el
+móvil, donde no hay ventanas, en una pestaña.
 
 ## Instalarlo como app
 
@@ -103,11 +111,12 @@ Una vez instalada:
   enlace desde cualquier sitio del móvil y se abre aquí.
 - **Abre archivos.** Los `.epub` y `.pdf` del sistema se pueden abrir con
   Torrecillas OS.
-- **Juegos AAA a pantalla completa.** Desde la app instalada, un enlace a otra
-  web no llega al navegador (Android lo abre en una pestaña dentro de la app, y
-  el iPhone en una hoja de Safari). Por eso los juegos AAA se abren dentro de la
-  propia app, tapándolo todo y a pantalla completa. Para volver al escritorio,
-  sal de la pantalla completa (atrás o Esc) o pulsa la ✕ si no la hay.
+- **JUEGAZOS a pantalla completa.** Igual que en el navegador: se abren dentro
+  de la propia página, tapándolo todo (`abrirJuegoAAA()`). En el móvil, el gesto
+  atrás cierra el juego. En el ordenador, Esc no lo cierra (en casi todos es la
+  pausa): en Chrome y Edge se sale manteniéndolo pulsado, y en los demás con una
+  pulsación; el juego sigue ahí, con una ✕ para cerrarlo y un botón para volver a
+  la pantalla completa. En iPhone no hay pantalla completa: queda la ✕.
 
 ### Actualizaciones
 
@@ -196,9 +205,9 @@ python3 -m http.server 8000
 
 Para publicar: sube los archivos tal cual. Es estático.
 
-### Añadir un juego AAA o un proyecto
+### Añadir un juegazo o un proyecto
 
-Las fichas de las carpetas **Juegos AAA** y **Proyectos** salen de dos arrays de
+Las fichas de **JUEGAZOS** y de **WEBS** y **APPS** salen de dos arrays de
 `index.html`: `juegazosApps` y `proyectosApps`. Para añadir una, hay que tocar
 **tres sitios** (búscalos por el nombre). Las apps de Garmin ya no se listan a
 mano: **Aplicaciones Garmin** enlaza a la página del desarrollador en la tienda
@@ -211,9 +220,12 @@ mano: **Aplicaciones Garmin** enlaza a la página del desarrollador en la tienda
    ```
 
    Pon como `label` el título que muestra la propia web del juego o proyecto.
-   Si es un juego AAA y su manifest pide `"orientation": "landscape"`, añade
-   `apaisado:true`: con la app instalada se gira la pantalla al empezar.
-   Un proyecto lleva además los datos de su ficha de
+   Si es un juegazo y su manifest pide `"orientation": "landscape"`, añade
+   `apaisado:true`: en el móvil se gira la pantalla al empezar. Si usa algún
+   permiso del navegador (micrófono, por ejemplo), que esté en
+   `JUEGAZO_PERMISOS`: dentro de un marco se le niega sin avisar.
+   Un proyecto lleva `carpeta:'webs'` o `carpeta:'apps'`, que dice dónde sale, y
+   además los datos de su ficha de
    Propiedades (`type`, `tech`, `desc`…): copia los de una ficha que ya exista.
 
 2. **Su icono**, en `LINK_ICONS`, justo encima de `proyectosApps`. **Nada de
@@ -250,7 +262,7 @@ cual: este hace lo mismo y además filtra el dominio, «Do Not Track» y el modo
 
 Solo se carga en `torrecillas.cat` (nunca en local ni en `*.github.io`) y
 respeta «Do Not Track». Va con `spa:false`: Torrecillas OS es una sola página y
-la URL cambia sin que nadie navegue (el historial de los juegos AAA, la limpieza
+la URL cambia sin que nadie navegue (el historial de los juegazos, la limpieza
 de `?app=`), así que con el modo SPA de Cloudflare saldrían visitas de más.
 
 ### Subirlo a GitHub
@@ -272,7 +284,7 @@ versión local.
 
 ## Historial
 
-La versión vive en `APP_VERSION`. La actual es la **0.77.0**.
+La versión vive en `APP_VERSION`. La actual es la **0.78.0**.
 
 ---
 

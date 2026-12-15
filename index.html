@@ -41,7 +41,7 @@
     {"@type":"ListItem","position":4,"item":{"@type":"WebApplication","name":"SolutionCar","url":"https://solutioncar.torrecillas.cat","description":"Aplicación de gestión de vehículos","applicationCategory":"BusinessApplication"}},
     {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"VeloxFinder","url":"https://veloxfinder.torrecillas.cat/","description":"Buscador de archivos instantáneo para Windows y Linux: indexa la tabla maestra de NTFS y responde mientras escribes","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://torrecillas.cat/#author"}}}
   ]},
-  {"@type":"ItemList","@id":"https://torrecillas.cat/#juegos-aaa","name":"Juegos AAA","description":"Juegos web publicados aparte del escritorio","itemListElement":[
+  {"@type":"ItemList","@id":"https://torrecillas.cat/#juegos-aaa","name":"Juegazos","description":"Juegos web publicados aparte del escritorio","itemListElement":[
     {"@type":"ListItem","position":1,"item":{"@type":"VideoGame","name":"Karts Racing","url":"https://karts.torrecillas.cat","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}},
     {"@type":"ListItem","position":2,"item":{"@type":"VideoGame","name":"Cursa Mossos 5k","url":"https://cursa.torrecillas.cat","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}},
     {"@type":"ListItem","position":3,"item":{"@type":"VideoGame","name":"Copa del mundo","url":"https://copadelmundo.torrecillas.cat/","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}},
@@ -50,7 +50,8 @@
     {"@type":"ListItem","position":6,"item":{"@type":"VideoGame","name":"Ivan de vacaciones","url":"https://ivandevacaciones.torrecillas.cat","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}},
     {"@type":"ListItem","position":7,"item":{"@type":"VideoGame","name":"Linda en busca de su carnet","url":"https://linda.torrecillas.cat","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}},
     {"@type":"ListItem","position":8,"item":{"@type":"VideoGame","name":"Puños de Barrio","url":"https://tekken.torrecillas.cat","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}},
-    {"@type":"ListItem","position":9,"item":{"@type":"VideoGame","name":"Prince of Persia","url":"https://princeofpersia.torrecillas.cat","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}}
+    {"@type":"ListItem","position":9,"item":{"@type":"VideoGame","name":"Prince of Persia","url":"https://princeofpersia.torrecillas.cat","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}},
+    {"@type":"ListItem","position":10,"item":{"@type":"VideoGame","name":"Gavá Circuit","url":"https://gavacircuit.torrecillas.cat","description":"Carreras y contrarreloj por las calles reales de Gavà","genre":"Carreras","gamePlatform":"Navegador web","author":{"@id":"https://torrecillas.cat/#author"}}}
   ]}
 ]}
 </script>
@@ -289,7 +290,7 @@ button:focus-visible{outline:2px solid #ffd54f;outline-offset:-2px}
      directo todo lo que va a otro dominio.
      spa:false porque esto es UNA página. Con el modo SPA, que Cloudflare trae encendido, cada
      cambio de URL cuenta como visita nueva, y aquí la URL cambia sin que nadie navegue: el
-     pushState con el que un juego AAA se apunta en el historial para que el gesto atrás lo
+     pushState con el que un juegazo se apunta en el historial para que el gesto atrás lo
      cierre, o el replaceState que limpia ?app= y ?shared= al arrancar. -->
 <script>
 (function(){
@@ -501,6 +502,20 @@ button:focus-visible{outline:2px solid #ffd54f;outline-offset:-2px}
     <path d="M6.8 4.6h11.9l-1 1.2H6.8Z" fill="url(#gl)"/>
   </symbol>
 
+  <symbol id="i-carpeta-webs" viewBox="0 0 24 24">
+    <path d="M2.5 6.6c0-.8.6-1.4 1.4-1.4h4.6l2 2.2h9.6c.8 0 1.4.6 1.4 1.4v1.2H2.5Z" fill="#d9a316"/>
+    <path d="M2.5 9.6h19v8.6c0 .8-.6 1.4-1.4 1.4H3.9c-.8 0-1.4-.6-1.4-1.4Z" fill="url(#gm)" stroke="#b7860a" stroke-width=".7"/>
+    <circle cx="12" cy="14.6" r="3.9" fill="url(#ga)" stroke="#0a3a86" stroke-width=".6"/>
+    <path d="M12 10.8c1 0 1.7 1.7 1.7 3.8s-.7 3.8-1.7 3.8-1.7-1.7-1.7-3.8.7-3.8 1.7-3.8ZM8.3 13.4h7.4M8.3 15.8h7.4" fill="none" stroke="#d6ebff" stroke-width=".6"/>
+  </symbol>
+  <symbol id="i-carpeta-apps" viewBox="0 0 24 24">
+    <path d="M2.5 6.6c0-.8.6-1.4 1.4-1.4h4.6l2 2.2h9.6c.8 0 1.4.6 1.4 1.4v1.2H2.5Z" fill="#d9a316"/>
+    <path d="M2.5 9.6h19v8.6c0 .8-.6 1.4-1.4 1.4H3.9c-.8 0-1.4-.6-1.4-1.4Z" fill="url(#gm)" stroke="#b7860a" stroke-width=".7"/>
+    <rect x="7.4" y="11.2" width="9.2" height="7" rx="1" fill="#fff" stroke="#0a3a86" stroke-width=".6"/>
+    <path d="M7.4 13.3v-1.1c0-.6.4-1 1-1h7.2c.6 0 1 .4 1 1v1.1Z" fill="#1f6fd6"/>
+    <rect x="8.7" y="14.5" width="2.5" height="2.5" rx=".4" fill="#7ac143"/>
+    <path d="M12.2 15.1h3M12.2 16.5h2.1" stroke="#7b8797" stroke-width=".7" stroke-linecap="round"/>
+  </symbol>
   <symbol id="i-carpeta-juegos" viewBox="0 0 24 24">
     <path d="M2.5 6.6c0-.8.6-1.4 1.4-1.4h4.6l2 2.2h9.6c.8 0 1.4.6 1.4 1.4v1.2H2.5Z" fill="#d9a316"/>
     <path d="M2.5 9.6h19v8.6c0 .8-.6 1.4-1.4 1.4H3.9c-.8 0-1.4-.6-1.4-1.4Z" fill="url(#gm)" stroke="#b7860a" stroke-width=".7"/>
@@ -1518,7 +1533,7 @@ button:focus-visible{outline:2px solid #ffd54f;outline-offset:-2px}
         </button>
         <button type="button" class="start-item" onclick="closeStartMenu();openJuegazos()">
           <div class="si-icon"><svg class="ico" aria-hidden="true"><use href="#i-mando"></use></svg></div>
-          <div><div class="si-label">Juegos AAA</div></div>
+          <div><div class="si-label">JUEGAZOS</div></div>
         </button>
         <button type="button" class="start-item" onclick="closeStartMenu();openProyectos()">
           <div class="si-icon"><svg class="ico" aria-hidden="true"><use href="#i-carpeta"></use></svg></div>
@@ -2252,9 +2267,13 @@ body.era-vista #start-search:focus{box-shadow:0 0 0 3px rgba(120,180,255,.45),0 
    se sale con atrás o Esc, y así no tapa nada del juego */
 #aaa-juego{position:fixed;inset:0;z-index:99996;background:#000}
 #aaa-juego iframe{display:block;width:100%;height:100%;border:0}
-#aaa-juego .aaa-cerrar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 8px);width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:bold 18px/34px Tahoma,sans-serif;cursor:pointer;opacity:.55}
-#aaa-juego .aaa-cerrar:hover,#aaa-juego .aaa-cerrar:focus-visible{opacity:1}
-#aaa-juego:fullscreen .aaa-cerrar{display:none}
+#aaa-juego .aaa-botones{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 8px);display:flex;gap:8px}
+#aaa-juego .aaa-botones button{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:bold 18px/34px Tahoma,sans-serif;cursor:pointer;opacity:.55;display:flex;align-items:center;justify-content:center}
+#aaa-juego .aaa-botones svg{width:15px;height:15px;display:block}
+#aaa-juego .aaa-botones button:hover,#aaa-juego .aaa-botones button:focus-visible{opacity:1}
+#aaa-juego:fullscreen .aaa-botones{display:none}
+/* Con un juegazo abierto el escritorio de detrás no se pinta: la GPU, entera para el juego */
+body.aaa-abierto #desktop{visibility:hidden}
 
 /* ═══════════════════  § ALT+TAB  ═══════════════════ */
 #alt-tab{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9800;background:#ece9d8;border:2px solid #0054e3;border-radius:6px;box-shadow:4px 4px 16px rgba(0,0,0,.45);padding:12px 14px 10px;min-width:200px;max-width:80vw;font-family:Tahoma,sans-serif}
@@ -4514,7 +4533,7 @@ body.theme-aero .g-btn,body.theme-aero .game-btn{box-shadow:0 0 0 1px rgba(255,2
   .window-titlebar{height:26px}
   .window-title{font-size:11px}
   .window-controls button{width:20px;height:20px;font-size:11px}
-  /* Carpetas (Juegos, Juegos AAA, Proyectos): cuadricula real con columnas fijas
+  /* Carpetas (Juegos, JUEGAZOS, Proyectos): cuadricula real con columnas fijas
      — las filas incompletas quedan alineadas en orden, no centradas */
   .computer-content{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));justify-items:center;padding:10px;gap:8px;align-content:flex-start}
   .drive-item{width:84px;padding:8px 4px}
@@ -5630,7 +5649,7 @@ body.mobile-layout .window.win-open,body.mobile-layout .window.win-min,body.mobi
 // ========== SYSTEM ==========
 // Versión única de la app. Súbela en cada despliegue Y en sw.js (mismo número):
 // el cambio de bytes del sw dispara la actualización, y un test verifica que coinciden.
-const APP_VERSION = '0.77.0';
+const APP_VERSION = '0.78.0';
 
 // ========== FALLOS QUE SE IGNORAN A PROPÓSITO ==========
 // El sistema está lleno de try/catch mudos, y es deliberado: una API que este navegador no
@@ -10615,7 +10634,7 @@ function showBSOD(){
 // Guarda qué ventanas hay abiertas (y dónde) y las restaura tras el arranque.
 const SESSION_OPENERS={
   systemhealth:()=>openSystemHealth(),contentsearch:()=>openContentSearch(),
-  proyectos:()=>openProyectos(),juegazos:()=>openJuegazos(),juegos:()=>openGamesFolder(),
+  proyectos:()=>openProyectos(),webs:()=>openWebs(),apps:()=>openAppsProyectos(),juegazos:()=>openJuegazos(),juegos:()=>openGamesFolder(),
   calc:()=>openCalculator(),notas:()=>openNotepad(),reloj:()=>openClock(),visor:()=>openImageViewer(),
   terminal:()=>openTerminal(),paint:()=>openPaint(),ajustes:()=>openSettings(),about:()=>openAbout(),
   papelera:()=>openPapelera(),records:()=>openRecords(),msn:()=>openMSN(),netscape:()=>openNetscape(),
@@ -25657,6 +25676,8 @@ function _searchIndex(){
   ];
   gamesApps.forEach(g=>ix.push({label:g.label,icon:g.icon,hint:'Juego',run:()=>openGame(g.key)}));
   proyectosApps.forEach(p=>ix.push({label:p.label,icon:p.icon,hint:'Proyecto',run:()=>abrirEnVentana(p.link)}));
+  juegazosApps.forEach(j=>ix.push({label:j.label,icon:j.icon,hint:'Juegazo',run:()=>abrirJuegoAAA(j)}));
+  PROY_SUBFOLDERS.filter(f=>!f.externo).forEach(f=>ix.push({label:f.label,icon:f.icon,hint:'Carpeta de Proyectos',run:f.open}));
   ix.push({label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,hint:'Connect IQ',run:openGarmin});
   [['Calculadora',ico('calculadora'),openCalculator],['Paint',ico('paint'),openPaint],['Bloc de notas',ico('bloc'),openNotepad],
    ['Reloj',ico('reloj'),openClock],['Visor de imágenes',ico('visor'),openImageViewer],['MSN Messenger',ico('msn'),openMSN],
@@ -25873,10 +25894,15 @@ const DESK_ICON_PAPELERA='<svg class="di" viewBox="0 0 48 48" aria-hidden="true"
  +'<path d="M13.4 25h21.2M14.2 32h19.6" stroke="#5b8ec2" stroke-width="1.1" opacity=".6" fill="none"/>'
  +'<ellipse cx="24" cy="16" rx="12" ry="3.6" fill="url(#dpR)" stroke="#3f6c9f"/>'
  +'<path d="M15 14.6c1.6-1.5 5-2.5 9-2.5" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none" stroke-linecap="round"/></svg>';
+// Gavá Circuit: el logo del propio juego (assets/pwa/icono.svg). Va como <image> y no con sus
+// trazos sueltos porque trae degradados con id de una letra que chocarían con los de aquí.
+// Se define antes que desktopApps, que lo necesita ya; LINK_ICONS lo reutiliza más abajo.
+const DESK_ICON_GAVA=GI('<image width="32" height="32" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImYiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyNjJiMzQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjMTIxNTFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDYwNzBhIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InIiIGN4PSIuNjgiIGN5PSIuNDYiIHI9Ii41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmMmIzM2QiIHN0b3Atb3BhY2l0eT0iLjMiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2YyYjMzZCIgc3RvcC1vcGFjaXR5PSIuMDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmMmIzM2QiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJsIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4wOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjI4Ii8+PHN0b3Agb2Zmc2V0PSIuMzUiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjA0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9Ii4zNSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTUwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNSIvPjwvZmlsdGVyPjxjbGlwUGF0aCBpZD0iYyI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2YpIi8+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjcikiLz48cGF0aCBkPSJNLTYwIDUxMkwyMzYgLTIwSDQwMEwxMDQgNTEyWiIgZmlsbD0idXJsKCNsKSIvPjxwYXRoIGQ9Ik0yNTAgNTEyTDU0NiAtMjBINjAwTDMwNCA1MTJaIiBmaWxsPSJ1cmwoI2wpIiBvcGFjaXR5PSIuNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNi4xIDEyMy4wKSBzY2FsZSgxLjkpIHNrZXdYKC0xMikiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjUgNSkiIG9wYWNpdHk9Ii43IiBmaWx0ZXI9InVybCgjcykiPjxwYXRoIGQ9Ik03NSAzMFYyNlE3NSA5IDU4IDlIMjZROSA5IDkgMjZWNzRROSA5MSAyNiA5MUg1OFE3NSA5MSA3NSA3NFY1Mkg0NCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIwIi8+PHBhdGggZD0iTTcxIDMwVjI2UTcxIDkgNTQgOUgyNlE5IDkgOSAyNlY3NFE5IDkxIDI2IDkxSDU0UTcxIDkxIDcxIDc0VjcwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5OSAwKSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIwIi8+PC9nPjxwYXRoIGQ9Ik03NSAzMFYyNlE3NSA5IDU4IDlIMjZROSA5IDkgMjZWNzRROSA5MSAyNiA5MUg1OFE3NSA5MSA3NSA3NFY1Mkg0NCIgc3Ryb2tlPSIjZjFlZGU0IiBzdHJva2Utd2lkdGg9IjIwIi8+PHBhdGggZD0iTTcxIDMwVjI2UTcxIDkgNTQgOUgyNlE5IDkgOSAyNlY3NFE5IDkxIDI2IDkxSDU0UTcxIDkxIDcxIDc0VjcwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5OSAwKSIgc3Ryb2tlPSIjZjJiMzNkIiBzdHJva2Utd2lkdGg9IjIwIi8+PHBhdGggZD0iTTEuNSAxMjJoMTkuNHYxNmgtMTkuNHoiIGZpbGw9IiNmMmIzM2QiLz48cGF0aCBkPSJNMjMuOSAxMjJoMTkuNHYxNmgtMTkuNHoiIGZpbGw9IiNmMWVkZTQiLz48cGF0aCBkPSJNNDYuMyAxMjJoMTkuNHYxNmgtMTkuNHoiIGZpbGw9IiNmMmIzM2QiLz48cGF0aCBkPSJNNjguNiAxMjJoMTkuNHYxNmgtMTkuNHoiIGZpbGw9IiNmMWVkZTQiLz48cGF0aCBkPSJNOTEuMCAxMjJoMTkuNHYxNmgtMTkuNHoiIGZpbGw9IiNmMmIzM2QiLz48cGF0aCBkPSJNMTEzLjQgMTIyaDE5LjR2MTZoLTE5LjR6IiBmaWxsPSIjZjFlZGU0Ii8+PHBhdGggZD0iTTEzNS44IDEyMmgxOS40djE2aC0xOS40eiIgZmlsbD0iIzE5YzhmZiIvPjxwYXRoIGQ9Ik0xNTguMSAxMjJoMTkuNHYxNmgtMTkuNHoiIGZpbGw9IiMxOWM4ZmYiLz48L2c+PHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjUwNiIgaGVpZ2h0PSI1MDYiIHJ4PSIxMDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNiKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PC9nPjwvc3ZnPg=="/>');
 const desktopApps=[
   {id:'mipc',label:'Mi PC',i18n:'desk.mipc',icon:DESK_ICON_MIPC,action:()=>openMiPC()},
   {id:'docs',label:'Mis documentos',i18n:'app.docs',icon:DESK_ICON_DOCS,action:()=>openMyDocuments()},
   {id:'proyectos',label:'Proyectos',i18n:'desk.projects',icon:DESK_ICON_CARPETA,action:()=>openProyectos()},
+  {id:'gavacircuit',label:'Gavá Circuit',icon:DESK_ICON_GAVA,action:()=>abrirJuegoAAA(juegazosApps.find(j=>j.id==='gavacircuit'))},
   {id:'netscape',label:'Netscape Navigator',icon:NS_ICON,action:()=>openNetscape()},
   {id:'papelera',label:'Papelera de reciclaje',i18n:'desk.trash',icon:DESK_ICON_PAPELERA,action:()=>openPapelera()},
   {id:'instalar',label:'Instalar app',i18n:'app.install',icon:ico('torrecillas'),action:()=>openInstallApp()}
@@ -25956,7 +25982,7 @@ function openGamesFolder(){
   placeFolderWindow(winId,sz);
 }
 
-// ========== ICONOS DE PROYECTOS Y JUEGOS AAA ==========
+// ========== ICONOS DE PROYECTOS Y JUEGAZOS ==========
 // Mismo motivo que GAME_ICONS: eran emoji y cada dispositivo los pintaba a su manera, o no
 // los pintaba (sin fuente de emoji salia un cuadrado vacio; 🪖 y 🪪 ni siquiera existen en
 // Windows 10). Van dibujados con la misma gramatica: fondo redondeado de color saturado,
@@ -25980,6 +26006,7 @@ const LINK_ICONS={
   tekken:GI('<rect width="32" height="32" rx="5" fill="#1c1426"/><path d="m24.6 4.4 1.2 4.4 4-2-1.6 4.2 2 .8-2 1.4 2.2 3.4-4.2-.6.2 4.4-3.2-3-2.4 3.6-.6-4.4-4 1.4 2.2-3.8-3.6-1.8 4.2-1-1.6-4 4 2Z" fill="#f5c542"/><path d="M2.6 13.6h4.6M1.8 17.6h5M2.6 21.6h4.6" stroke="#8a7aa8" stroke-width="1.4" stroke-linecap="round"/><g transform="rotate(-10 16 18)"><rect x="6.6" y="13.6" width="6" height="10.4" rx="1.4" fill="#f4f4f4" stroke="#8d8d96" stroke-width=".7"/><path d="M8 15.6h3.2M8 18.8h3.2M8 22h3.2" stroke="#d8231d" stroke-width="1"/><path d="M12 12.6c0-3.4 2.8-5.4 7.2-5.4 5 0 8.4 3.2 8.4 8.6 0 5.4-3.4 9-8.6 9H12Z" fill="#d8231d" stroke="#6e0d0a" stroke-width=".9" stroke-linejoin="round"/><path d="M12 17.4c2.2-.4 4.4.2 5.6 1.8 1 1.4 3.2 1.6 4.6.8" stroke="#8f1812" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14.2 10.6c1.4-1.4 3.4-2 5.6-1.8" stroke="#ff9a8a" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>'),
   // Prince of Persia: la cimitarra delante del arco del palacio, con la luna creciente de noche
   princeofpersia:GI('<rect width="32" height="32" rx="5" fill="#c0682e"/><path d="M0 27h32a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#7a3d1c"/><path d="M8 29.6h16" stroke="#9c5428" stroke-width=".8"/><path d="M5.6 27V14.6C5.6 9.2 11.2 7 16 2.6c4.8 4.4 10.4 6.6 10.4 12V27Z" fill="#f2bf4c" stroke="#7a4a12" stroke-width=".8" stroke-linejoin="round"/><path d="M8.4 27V15c0-3.8 4.4-5.8 7.6-9.2 3.2 3.4 7.6 5.4 7.6 9.2v12Z" fill="#141a3c"/><g fill="#fff" opacity=".8"><circle cx="11.8" cy="12.4" r=".5"/><circle cx="13.6" cy="18.4" r=".4"/><circle cx="21.4" cy="20" r=".4"/></g><circle cx="18.4" cy="12.6" r="3.2" fill="#fff1c2"/><circle cx="19.8" cy="11.6" r="2.8" fill="#141a3c"/><path d="M7.4 14.4c.2-3.2 3.6-5.2 6.6-8.2" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".55"/><path d="M10.6 22.4c5.4.2 11-2.2 15-6.8-.8 4.8-6.6 9.8-15 8.8Z" fill="#eef2f6" stroke="#3e4654" stroke-width=".7" stroke-linejoin="round"/><path d="M12.4 23.2c4.4-.2 8.6-2 11.6-5" stroke="#9aa6b4" stroke-width=".6" fill="none" stroke-linecap="round"/><path d="M9.4 23.6 4.8 24.6" stroke="#5a2e12" stroke-width="1.8" stroke-linecap="round"/><rect x="9.4" y="20.6" width="1.6" height="5.6" rx=".6" fill="#f2bf4c" stroke="#7a4a12" stroke-width=".6" transform="rotate(-12 10.2 23.4)"/><circle cx="4.6" cy="24.7" r="1.1" fill="#f2bf4c" stroke="#7a4a12" stroke-width=".5"/>'),
+  gavacircuit:DESK_ICON_GAVA,
   //
   woodpeckers:GI('<rect width="32" height="32" rx="5" fill="#2a1a12"/><path d="M4.6 15.4C4.6 9.8 9.6 6 16 6s11.4 3.8 11.4 9.4Z" fill="#e39a3b" stroke="#8a4f12" stroke-width=".8"/><path d="M8 11a9 9 0 0 1 6.4-3.4" stroke="#ffd9a0" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="#fff3d6"><ellipse cx="11.6" cy="11" rx="1" ry=".55" transform="rotate(-20 11.6 11)"/><ellipse cx="16" cy="9.4" rx="1" ry=".55"/><ellipse cx="20.4" cy="11" rx="1" ry=".55" transform="rotate(20 20.4 11)"/><ellipse cx="14" cy="12.8" rx="1" ry=".55"/><ellipse cx="18.4" cy="12.8" rx="1" ry=".55"/></g><path d="M3.6 16.4c2 1 3.4-.6 5-.2s2.6 1.6 4.4 1.2 2.8-1.4 4.6-1.2 2.6 1.4 4.6 1.2 2.8-1.6 4.6-.8l1.6.2-.2-1.4H3.8Z" fill="#4bb33a"/><path d="M5.4 16.8h21.2l-2.4 3.6-2.4-2.4-2.4 2.8-2.6-2.6-2.4 2.6-2.6-2.8-2.4 2.4Z" fill="#f5c542"/><rect x="4" y="18.6" width="24" height="4" rx="2" fill="#6b3416" stroke="#3e1d0a" stroke-width=".7"/><path d="M5.6 19.6h20.8" stroke="#9a5a2e" stroke-width=".8" stroke-linecap="round"/><path d="M4.8 23.2h22.4v1.2c0 1.8-1.4 3-3.2 3H8c-1.8 0-3.2-1.2-3.2-3Z" fill="#d88a30" stroke="#8a4f12" stroke-width=".8"/>'),
   // Restaurante Tottori: nigiri de salmón y un maki sobre la tabla
@@ -25988,27 +26015,28 @@ const LINK_ICONS={
   garmin:GI('<rect width="32" height="32" rx="5" fill="#dfe8f2"/><path d="M11 1h10l-1 6h-8ZM11 31h10l-1-6h-8Z" fill="#2b3240"/><path d="M12 2.4h8M12 29.6h8" stroke="#465062" stroke-width="1"/><rect x="25" y="12" width="2.6" height="3" rx=".6" fill="#6b7686"/><rect x="25" y="17.4" width="2.6" height="3" rx=".6" fill="#6b7686"/><circle cx="16" cy="16" r="10" fill="#3a4250" stroke="#1a1f28" stroke-width=".9"/><circle cx="16" cy="16" r="8" fill="#0d1117"/><path d="M16 8.6a7.4 7.4 0 0 1 6.4 3.7" stroke="#2fd0ff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M9.6 12.3A7.4 7.4 0 0 1 16 8.6" stroke="#4bd06a" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="16" y="18.6" fill="#fff" font-family="Tahoma,sans-serif" font-size="5.6" font-weight="bold" text-anchor="middle">10:08</text><path d="M12.4 21.4h7.2" stroke="#f0972a" stroke-width="1.2" stroke-linecap="round"/><path d="M9 11.4a8.4 8.4 0 0 1 5-3.8" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".35"/>'),
 };
 
+// `carpeta` = en cuál de las carpetas de Proyectos sale la ficha: 'webs' o 'apps'.
 const proyectosApps=[
-  {id:'woodpeckers',label:"Woodpecker's",icon:LINK_ICONS.woodpeckers,link:'https://woodpeckers.es',
+  {id:'woodpeckers',carpeta:'webs',label:"Woodpecker's",icon:LINK_ICONS.woodpeckers,link:'https://woodpeckers.es',
    type:'Sitio web',loc:'Gavà (Barcelona)',tech:['Web','Restauración','Diseño responsive'],
    desc:"Web oficial de la hamburguesería Woodpecker's: carta, promociones y la filosofía de la casa. «Posiblemente las mejores hamburguesas del mundo»."},
-  {id:'tottori',label:'Restaurante Tottori',icon:LINK_ICONS.tottori,link:'https://tottorigava.com',
+  {id:'tottori',carpeta:'webs',label:'Restaurante Tottori',icon:LINK_ICONS.tottori,link:'https://tottorigava.com',
    type:'Sitio web',loc:'Gavà (Barcelona)',tech:['Web','Restauración','Reservas'],
    desc:'Web del restaurante japonés Tottori: carta, presentación del local y reservas.'},
-  {id:'miamilounge',label:'Miami Lounge',icon:'<img src="data:image/png;base64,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" alt="" style="width:1em;height:1em;display:block;margin:0 auto">',link:'https://miamilounge.es',
+  {id:'miamilounge',carpeta:'webs',label:'Miami Lounge',icon:'<img src="data:image/png;base64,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" alt="" style="width:1em;height:1em;display:block;margin:0 auto">',link:'https://miamilounge.es',
    type:'Sitio web',loc:'Miami Platja (Tarragona)',tech:['Web','Ocio','Costa Dorada'],
    desc:'Web del Miami Lounge Bar: cócteles artesanales, terraza chill-out con hamacas y columpios, y música en vivo en la Costa Dorada.'},
-  {id:'solutioncar',label:'SolutionCar',icon:'<img src="data:image/png;base64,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" alt="" style="width:1em;height:1em;display:block;margin:0 auto">',link:'https://solutioncar.torrecillas.cat',
+  {id:'solutioncar',carpeta:'apps',label:'SolutionCar',icon:'<img src="data:image/png;base64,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" alt="" style="width:1em;height:1em;display:block;margin:0 auto">',link:'https://solutioncar.torrecillas.cat',
    type:'Aplicación web',loc:'Proyecto propio',tech:['Web app','Gestión','Panel de control'],
    desc:'Aplicación de gestión de vehículos: flota, mantenimientos y documentación al día desde un panel sencillo.'},
-  {id:'veloxfinder',label:'VeloxFinder',icon:'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAA/1BMVEVypf94kv1mzP+Anf////9OuPFaqvX9/v5tmfpDwu5jo/c7yesAAACy1PrG3fzK5Ptvt/Y31vGNxvesy/tRqfV/f/9vxvMA//+Z1PdVtPaQufpbm/e24vlStfR///8+t+800+1Zq/VRtfJ1kvx2k/13k/010uxaq/VVtfZUsvNxivzl7v4Af/8yzOUzzug01O420ew54PxV//91lP2Grvvd8PwAAP8uudAzz+c1z+o10+0z5f9brPZXrPFdrPl0j/sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACpMHIbAAAAQHRSTlMKlAr/Af7+//7///4A//////3//w0C/wH/1P///7IC/9YvLy+z1rG1dpQY/wIeOCd2/wN2//8BC5W6lAp4ld+V4mcmoQAAAuNJREFUeNqllwlzoyAYhtkDFMWo0dxXczRNNrttt93uffz/f7WAcgmYxH4z7UxmeB5fPhEFEFZfS0K2z7vb0FGRXojV37vDmpByxFHA/g0ovgvdZfMIwQwt1hyrBAPy4U14Bc8d8FiSZSWg/O21PFNMSpYBdOWFAbwfgE48hNTwdjkCJfn3rhNPCx9JCcg27MrT2tAe7K7is4zSkscLArbX8FkaBGkmeRYBPNuonw946YYDaM6gOAWnwhTI/GklSDXBAjT4Hh/SC53zD+rSpgAbgmk9ZDpz9D+9QFDUQ3ozm5cB9Cn4BIHj/ssAQ3R+CkExa/IqAGyZQiguc7LWnwzQR35BNJNzmCKT9wSwEkRiXK8hSGSAFgENPZMDM+TswAt0CqZJXYVqoyHwBagFX3qi0kI2y9mBAJ4V9FW35dPvD2BNIYkiteAuCKCaKNe+3kYrwNgn0B8+eblE8C0BsC2IUKONbQGwU2C2ke6A3gBYCBTM/7Tnlu3/3gC4FkSFvAd9unoipLWRjfMFwEJQpGoZ8AWstZEGGMtfDp4KoobA2rw8AXAtiCJzCrz0NnoCYCVwbcBaG90BsEvgeviyvjMAPidQbXTu5dglMF+/khM1d/MxUCtIf3urNsq93M0LAerXtyET739/AIOvBfS9TdcAq0R8vyS+ACavCVIlYOMyM8DKw1cCtnS0KfCBZhuHPp4LnN8/aKjx6crHM4Hn+wm+2AFsngp8PBxbARx8DLy8dieHfr4pMB6Yufk6dfINgfnED40Abt4UNPfMubYIPbwhsDZ93sdxK68LoKswXLXxeQzuYBsPYfv18x/gd/YKPs4fwfpVfP4ACJ9DNz7O9/S8sIbd+fye0CPPH4i68fHn7+QJjJZg0mJo4/ObX/TQRU9u5aQj/4l8rA6e5QR3yE/5UXX0XZLyCPGV9y//+Y3x8vC9WdgK7/qltb8nNL8QkBE9/m8Oi8ll17/ZPz4Q8lQd//8DJPyM/hOK8rQAAAAASUVORK5CYII=" alt="" style="width:1em;height:1em;display:block;margin:0 auto">',link:'https://veloxfinder.torrecillas.cat/',
+  {id:'veloxfinder',carpeta:'apps',label:'VeloxFinder',icon:'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAA/1BMVEVypf94kv1mzP+Anf////9OuPFaqvX9/v5tmfpDwu5jo/c7yesAAACy1PrG3fzK5Ptvt/Y31vGNxvesy/tRqfV/f/9vxvMA//+Z1PdVtPaQufpbm/e24vlStfR///8+t+800+1Zq/VRtfJ1kvx2k/13k/010uxaq/VVtfZUsvNxivzl7v4Af/8yzOUzzug01O420ew54PxV//91lP2Grvvd8PwAAP8uudAzz+c1z+o10+0z5f9brPZXrPFdrPl0j/sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACpMHIbAAAAQHRSTlMKlAr/Af7+//7///4A//////3//w0C/wH/1P///7IC/9YvLy+z1rG1dpQY/wIeOCd2/wN2//8BC5W6lAp4ld+V4mcmoQAAAuNJREFUeNqllwlzoyAYhtkDFMWo0dxXczRNNrttt93uffz/f7WAcgmYxH4z7UxmeB5fPhEFEFZfS0K2z7vb0FGRXojV37vDmpByxFHA/g0ovgvdZfMIwQwt1hyrBAPy4U14Bc8d8FiSZSWg/O21PFNMSpYBdOWFAbwfgE48hNTwdjkCJfn3rhNPCx9JCcg27MrT2tAe7K7is4zSkscLArbX8FkaBGkmeRYBPNuonw946YYDaM6gOAWnwhTI/GklSDXBAjT4Hh/SC53zD+rSpgAbgmk9ZDpz9D+9QFDUQ3ozm5cB9Cn4BIHj/ssAQ3R+CkExa/IqAGyZQiguc7LWnwzQR35BNJNzmCKT9wSwEkRiXK8hSGSAFgENPZMDM+TswAt0CqZJXYVqoyHwBagFX3qi0kI2y9mBAJ4V9FW35dPvD2BNIYkiteAuCKCaKNe+3kYrwNgn0B8+eblE8C0BsC2IUKONbQGwU2C2ke6A3gBYCBTM/7Tnlu3/3gC4FkSFvAd9unoipLWRjfMFwEJQpGoZ8AWstZEGGMtfDp4KoobA2rw8AXAtiCJzCrz0NnoCYCVwbcBaG90BsEvgeviyvjMAPidQbXTu5dglMF+/khM1d/MxUCtIf3urNsq93M0LAerXtyET739/AIOvBfS9TdcAq0R8vyS+ACavCVIlYOMyM8DKw1cCtnS0KfCBZhuHPp4LnN8/aKjx6crHM4Hn+wm+2AFsngp8PBxbARx8DLy8dieHfr4pMB6Yufk6dfINgfnED40Abt4UNPfMubYIPbwhsDZ93sdxK68LoKswXLXxeQzuYBsPYfv18x/gd/YKPs4fwfpVfP4ACJ9DNz7O9/S8sIbd+fye0CPPH4i68fHn7+QJjJZg0mJo4/ObX/TQRU9u5aQj/4l8rA6e5QR3yE/5UXX0XZLyCPGV9y//+Y3x8vC9WdgK7/qltb8nNL8QkBE9/m8Oi8ll17/ZPz4Q8lQd//8DJPyM/hOK8rQAAAAASUVORK5CYII=" alt="" style="width:1em;height:1em;display:block;margin:0 auto">',link:'https://veloxfinder.torrecillas.cat/',
    type:'Aplicación de escritorio',repo:'GitHub',ver:'1.0.1',sistemas:'Windows 10/11 y Linux',licencia:'MIT',
    tech:['Rust','Tauri','NTFS','Código abierto'],
    desc:'Buscador de archivos instantáneo para Windows y Linux: lee la tabla maestra de NTFS para indexar millones de archivos en segundos y responde mientras escribes.'}
 ];
 
-// Juegos AAA. `apaisado` = su manifest pide orientación horizontal: con la app instalada,
-// abrirJuegoAAA gira la pantalla al entrar en pantalla completa.
+// JUEGAZOS (antes «Juegos AAA»). `apaisado` = su manifest pide orientación horizontal:
+// abrirJuegoAAA gira la pantalla del móvil al entrar en pantalla completa.
 const juegazosApps=[
   {id:'karts',label:'Karts Racing',icon:LINK_ICONS.karts,link:'https://karts.torrecillas.cat'},
   {id:'cursa',label:'Cursa Mossos 5k',icon:LINK_ICONS.cursa,link:'https://cursa.torrecillas.cat'},
@@ -26018,7 +26046,8 @@ const juegazosApps=[
   {id:'ivanvacaciones',label:'Ivan de vacaciones',icon:LINK_ICONS.ivanvacaciones,link:'https://ivandevacaciones.torrecillas.cat'},
   {id:'linda',label:'Linda en busca de su carnet',icon:LINK_ICONS.linda,link:'https://linda.torrecillas.cat'},
   {id:'tekken',label:'Puños de Barrio',icon:LINK_ICONS.tekken,link:'https://tekken.torrecillas.cat',apaisado:true},
-  {id:'princeofpersia',label:'Prince of Persia',icon:LINK_ICONS.princeofpersia,link:'https://princeofpersia.torrecillas.cat',apaisado:true}
+  {id:'princeofpersia',label:'Prince of Persia',icon:LINK_ICONS.princeofpersia,link:'https://princeofpersia.torrecillas.cat',apaisado:true},
+  {id:'gavacircuit',label:'Gavá Circuit',icon:LINK_ICONS.gavacircuit,link:'https://gavacircuit.torrecillas.cat',apaisado:true}
 ];
 
 // Mi página de desarrollador (TorrecillasLabs) en la tienda Connect IQ de Garmin. Antes
@@ -26027,21 +26056,24 @@ const juegazosApps=[
 // ruta: es la dirección de la página tal como la doy, la misma que va en el JSON-LD.
 const GARMIN_DEV_URL='https://apps.garmin.com/es-ES/developer/cbfbf385-0c43-49ab-9644-4861d4b9f47b/apps';
 
-// Subcarpetas dentro de Proyectos (antes eran iconos sueltos del escritorio).
+// Lo que hay dentro de Proyectos: solo carpetas. Los 21 juegos clásicos no son proyectos y
+// ya no están aquí: su carpeta sigue en el menú Inicio y en Mi PC.
 // `externo` = no es una carpeta: abre una web en una ventana nueva del navegador.
 const PROY_SUBFOLDERS=[
-  {id:'juegos',label:'Juegos',icon:ico('carpeta-juegos'),open:()=>openGamesFolder(),desc:'Los 21 juegos clásicos del sistema'},
-  {id:'juegazos',label:'Juegos AAA',icon:ico('mando'),open:()=>openJuegazos(),desc:'Mis juegos web publicados'},
+  {id:'webs',label:'WEBS',icon:ico('carpeta-webs'),open:()=>openWebs(),desc:'Las páginas web que he hecho'},
+  {id:'apps',label:'APPS',icon:ico('carpeta-apps'),open:()=>openAppsProyectos(),desc:'Mis aplicaciones: SolutionCar y VeloxFinder'},
+  {id:'juegazos',label:'JUEGAZOS',icon:ico('mando'),open:()=>openJuegazos(),desc:'Mis juegos web, a pantalla completa'},
   {id:'garmin',label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,externo:true,open:()=>openGarmin(),desc:'Todas mis apps y esferas en la tienda Connect IQ (se abre en una ventana nueva)'}
 ];
-// Proyectos y Juegos AAA son la MISMA carpeta con otros datos: una rejilla de fichas que
-// abren una web. Cómo la abren lo dice cfg.abrir (los proyectos, en una ventana nueva del
-// navegador que ocupa la pantalla; los juegos AAA, según estén o no en la app instalada);
+// Proyectos, WEBS, APPS y JUEGAZOS son la MISMA carpeta con otros datos: una rejilla de
+// fichas que abren una web. Cómo la abren lo dice cfg.abrir (webs y apps, en una ventana
+// nueva del navegador que ocupa la pantalla; los juegazos, a pantalla completa aquí mismo);
 // sin él, en otra pestaña. Lo que cambia va en cfg:
 //   id     · manda en el id del contenido, en la sesión y en focusExisting
 //   apps   · las fichas ({id,label,icon,link} y desc opcional para la barra de estado)
 //   folders· subcarpetas, que van delante (solo las usa Proyectos)
-//   props  · fichas con botón de propiedades y menú contextual (solo Proyectos)
+//   props  · fichas con botón de propiedades y menú contextual (WEBS y APPS)
+//   ancho, alto · tamaño de la ventana en el ordenador (560×420 si no se dice)
 //   idle   · texto de reposo de la barra de estado; sin él, no se toca la barra
 function openLinkFolder(cfg){
   const contentId=cfg.id+'-folder-content';
@@ -26072,7 +26104,8 @@ function openLinkFolder(cfg){
     </button>`;
   });
   const content=`<div class="computer-content" id="${contentId}">${items}</div>`;
-  const sz=folderWindowSize(cfg.apps.length+folders.length,560,cfg.alto||420);
+  // Ancho justo para que quepan todas sin scroll, sin pasarse de la pantalla
+  const sz=folderWindowSize(cfg.apps.length+folders.length,Math.min(cfg.ancho||560,window.innerWidth-40),cfg.alto||420);
   const winId=createWindow(cfg.title,cfg.icon,sz.w,sz.h,content,{session:cfg.id,onCreated:(id,win)=>{
     const status=win.querySelector('.window-statusbar');
     const idle=cfg.idle||'';
@@ -26108,58 +26141,99 @@ function openLinkFolder(cfg){
 }
 
 function openProyectos(){
-  openLinkFolder({id:'proyectos',title:'Proyectos',icon:ico('carpeta'),apps:proyectosApps,
-    // 480 y no 380: con tres carpetas y cinco proyectos son tres filas de fichas, y a la
-    // altura de antes la última quedaba cortada por debajo (ya pasaba con cuatro).
-    folders:PROY_SUBFOLDERS,props:true,alto:480,abrir:app=>abrirEnVentana(app.link),
-    idle:proyectosApps.length+' proyectos · '+PROY_SUBFOLDERS.filter(f=>!f.externo).length+' carpetas'});
+  openLinkFolder({id:'proyectos',title:'Proyectos',icon:ico('carpeta'),apps:[],folders:PROY_SUBFOLDERS,ancho:620,alto:220,
+    idle:PROY_SUBFOLDERS.length+' objetos'});
 }
+// WEBS y APPS: las fichas de proyectosApps repartidas según su `carpeta`
+function _openProyectosDe(carpeta,title,uno,varios){
+  const apps=proyectosApps.filter(p=>p.carpeta===carpeta);
+  openLinkFolder({id:carpeta,title,icon:ico('carpeta-'+carpeta),apps,props:true,alto:220,
+    abrir:app=>abrirEnVentana(app.link),idle:apps.length+' '+(apps.length===1?uno:varios)});
+}
+function openWebs(){ _openProyectosDe('webs','WEBS','página web','páginas web'); }
+function openAppsProyectos(){ _openProyectosDe('apps','APPS','aplicación','aplicaciones'); }
 function openJuegazos(){
-  openLinkFolder({id:'juegazos',title:'Juegos AAA',icon:ico('mando'),apps:juegazosApps,
-    abrir:app=>{ if(isStandalone())abrirJuegoAAA(app); else window.open(app.link,'_blank','noopener,noreferrer'); }});
+  openLinkFolder({id:'juegazos',title:'JUEGAZOS',icon:ico('mando'),apps:juegazosApps,ancho:760,alto:360,abrir:abrirJuegoAAA});
 }
 
-// Juegos AAA con la app instalada. En el navegador se abren en una pestaña nueva y el propio
-// juego pide la pantalla completa. Desde la app instalada, en cambio, un enlace a otro dominio
-// no llega al navegador: Android lo abre en una Custom Tab y el iPhone en una hoja de Safari,
-// y ninguna web puede forzar otra cosa (el truco del intent:// no es fiable). Así que el juego
-// se carga aquí, en un iframe que lo tapa todo, y la pantalla completa se pide en el mismo
-// toque: si se esperase al load del iframe, el navegador ya no lo contaría como gesto del
-// usuario. Salir de la pantalla completa (atrás o Esc) cierra el juego. Donde no hay pantalla
-// completa (iPhone) quedan el botón de cerrar y el gesto atrás. Los juegos son subdominios de
-// torrecillas.cat, el mismo sitio: por ir en un iframe no se les particiona lo guardado.
+// ========== JUEGAZOS: SIEMPRE A PANTALLA COMPLETA ==========
+// En el navegador y en la app instalada, desde la carpeta, el escritorio o el buscador. Antes
+// el navegador los abría en otra pestaña confiando en que cada juego pidiera la pantalla
+// completa, y cuatro de ellos no la piden nunca. Y desde la app instalada un enlace a otro
+// dominio ni siquiera llega al navegador: Android lo abre en una Custom Tab y el iPhone en
+// una hoja de Safari. Así que el juego se carga aquí, en un iframe que lo tapa todo, y la
+// pantalla completa se pide en el mismo toque: si se esperase al load del iframe, el
+// navegador ya no lo contaría como gesto del usuario.
+//   · Móvil: salir de la pantalla completa (gesto atrás) cierra el juego.
+//   · Ordenador: Esc es la pausa de casi todos los juegos, y cerrar ahí sería perder la
+//     partida. Chrome y Edge dejan reservar la tecla (keyboard.lock): Esc llega al juego y
+//     para salir hay que mantenerlo pulsado. En Firefox y Safari Esc sale igualmente. En los
+//     dos casos el juego sigue en marcha tapando la ventana, con un botón para cerrarlo y
+//     otro para volver a la pantalla completa.
+//   · iPhone: no hay pantalla completa; quedan el botón de cerrar y el gesto atrás.
+// Los juegos son subdominios de torrecillas.cat, el mismo sitio: por ir en un iframe no se
+// les particiona lo guardado. `allow` lleva lo que usan (volante por inclinación, mando,
+// copiar y compartir el código de la sala, cámara para leer el QR): sin eso, dentro de un
+// iframe el navegador se lo niega sin avisar.
+const JUEGAZO_PERMISOS='fullscreen; autoplay; gamepad; screen-wake-lock; accelerometer; gyroscope; clipboard-read; clipboard-write; web-share; camera';
 function abrirJuegoAAA(app){
-  if(document.getElementById('aaa-juego'))return;
+  if(!app||document.getElementById('aaa-juego'))return;
+  const tactil=window.matchMedia('(pointer:coarse)').matches;
+  const focoPrevio=document.activeElement;
   const capa=document.createElement('div');
   capa.id='aaa-juego';
-  capa.innerHTML=`<iframe src="${app.link}" title="${app.label}" allow="fullscreen; autoplay; gamepad; screen-wake-lock" allowfullscreen></iframe>
-    <button type="button" class="aaa-cerrar" title="${t('btn.close')}" aria-label="${t('btn.close')}">&#10005;</button>`;
+  capa.innerHTML=`<iframe src="${app.link}" title="${app.label}" allow="${JUEGAZO_PERMISOS}" allowfullscreen></iframe>
+    <div class="aaa-botones">
+      <button type="button" class="aaa-cerrar" title="${t('btn.close')}" aria-label="${t('btn.close')}">&#10005;</button>
+      <button type="button" class="aaa-completa" title="${t('reader.fullscreen')}" aria-label="${t('reader.fullscreen')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>`;
   document.body.appendChild(capa);
+  document.body.classList.add('aaa-abierto'); // el escritorio de detrás deja de pintarse
+  _blissPausa();
   const iframe=capa.querySelector('iframe');
+  const enfoca=()=>{ try{ iframe.focus(); }catch(e){_ignora(e);} };
   let enPantallaCompleta=false, enHistorial=false, cerrado=false;
+  const pantallaCompleta=()=>{
+    try{
+      capa.requestFullscreen({navigationUI:'hide'}).then(()=>{
+        if(cerrado||!navigator.keyboard||!navigator.keyboard.lock)return;
+        navigator.keyboard.lock(['Escape']).catch(_ignora);
+      }).catch(_ignora);
+    }catch(e){_ignora(e);}
+    enfoca();
+  };
   const onFs=()=>{
     if(document.fullscreenElement){
       if(enPantallaCompleta)return;
       enPantallaCompleta=true;
       if(app.apaisado){ try{ screen.orientation.lock('landscape').catch(_ignora); }catch(e){_ignora(e);} }
-    }else if(enPantallaCompleta)cerrar();
+    }else if(enPantallaCompleta){
+      enPantallaCompleta=false;
+      if(tactil)cerrar(); else enfoca();
+    }
   };
   const onPop=()=>{ enHistorial=false; cerrar(); };
   const cerrar=()=>{
     if(cerrado)return; cerrado=true;
     document.removeEventListener('fullscreenchange',onFs);
     window.removeEventListener('popstate',onPop);
+    try{ if(navigator.keyboard&&navigator.keyboard.unlock)navigator.keyboard.unlock(); }catch(e){_ignora(e);}
     try{ if(document.fullscreenElement)document.exitFullscreen().catch(_ignora); }catch(e){_ignora(e);}
     try{ screen.orientation.unlock(); }catch(e){_ignora(e);}
     capa.remove();
+    document.body.classList.remove('aaa-abierto');
+    _blissPausa();
+    try{ if(focoPrevio&&focoPrevio.isConnected)focoPrevio.focus({preventScroll:true}); }catch(e){_ignora(e);}
     if(enHistorial)history.back(); // retira la entrada que puso el juego al abrirse
   };
   document.addEventListener('fullscreenchange',onFs);
   // Una entrada en el historial para que el gesto atrás cierre el juego en vez de la app
   try{ history.pushState({aaaJuego:app.id},''); enHistorial=true; window.addEventListener('popstate',onPop); }catch(e){_ignora(e);}
   capa.querySelector('.aaa-cerrar').onclick=cerrar;
-  iframe.addEventListener('load',()=>{ try{ iframe.focus(); }catch(e){_ignora(e);} },{once:true});
-  try{ if(capa.requestFullscreen)capa.requestFullscreen({navigationUI:'hide'}).catch(_ignora); }catch(e){_ignora(e);}
+  const bCompleta=capa.querySelector('.aaa-completa');
+  if(capa.requestFullscreen)bCompleta.onclick=pantallaCompleta; else bCompleta.remove();
+  iframe.addEventListener('load',enfoca,{once:true});
+  if(capa.requestFullscreen)pantallaCompleta();
 }
 // ========== PROYECTOS: CADA WEB EN SU VENTANA DEL NAVEGADOR ==========
 // Un proyecto no se abre en otra pestaña, donde se pierde entre las demás, sino en una
@@ -27467,7 +27541,7 @@ function _blissLuna(){
 // el cielo se para: nadie lo ve y la GPU descansa.
 function _blissPausa(){
   const el=document.getElementById('xp-bg'); if(!el)return;
-  const tapado=Object.keys(openWindows).some(id=>{ const i=openWindows[id]; return !i.minimized&&(i.desktop||0)===_curDesktop&&(i.maximized||(_mobileActive&&i.mobileFill)); });
+  const tapado=document.body.classList.contains('aaa-abierto')||Object.keys(openWindows).some(id=>{ const i=openWindows[id]; return !i.minimized&&(i.desktop||0)===_curDesktop&&(i.maximized||(_mobileActive&&i.mobileFill)); });
   if(el.classList.contains('bl-pausa')!==tapado)el.classList.toggle('bl-pausa',tapado);
 }
 function blissInicia(){
@@ -28589,7 +28663,7 @@ function openTerminal(){
         case '':break;
         case 'help':print('Comandos: help, ver, dir, echo <txt>, date, cls, whoami, about, open <app>, juego <nombre>, juegos, proyectos, exit');break;
         case 'ver':print('Torrecillas OS [Versión '+APP_VERSION+']');break;
-        case 'dir':print('Carpetas: Proyectos, Juegos AAA, Juegos, Papelera\nApps: calc, paint, notas, ajustes, reloj, visor, papelera, instalar, records, msn, netscape, winamp, video, wordart, defrag, mipc');break;
+        case 'dir':print('Carpetas: Proyectos (WEBS, APPS, JUEGAZOS), Juegos, Papelera\nApps: calc, paint, notas, ajustes, reloj, visor, papelera, instalar, records, msn, netscape, winamp, video, wordart, defrag, mipc');break;
         case 'proyectos':print(proyectosApps.map(p=>p.label+' — '+p.link).join('\n'));break;
         case 'crash':case 'bsod':print('Iniciando volcado de memoria...');setTimeout(showBSOD,900);break;
         case 'regedit':openRegedit();print('Abriendo el Editor del Registro. Cuidado ahí dentro.');break;
