@@ -5651,7 +5651,7 @@ body.mobile-layout .window.win-open,body.mobile-layout .window.win-min,body.mobi
 // ========== SYSTEM ==========
 // Versión única de la app. Súbela en cada despliegue Y en sw.js (mismo número):
 // el cambio de bytes del sw dispara la actualización, y un test verifica que coinciden.
-const APP_VERSION = '0.79.0';
+const APP_VERSION = '0.80.0';
 
 // ========== FALLOS QUE SE IGNORAN A PROPÓSITO ==========
 // El sistema está lleno de try/catch mudos, y es deliberado: una API que este navegador no
@@ -25677,7 +25677,7 @@ function _searchIndex(){
     {label:t('content.title'),icon:ico('docs'),hint:'Ctrl+Shift+F',run:openContentSearch}
   ];
   gamesApps.forEach(g=>ix.push({label:g.label,icon:g.icon,hint:'Juego',run:()=>openGame(g.key)}));
-  proyectosApps.forEach(p=>ix.push({label:p.label,alias:p.alias,icon:p.icon,hint:'Proyecto',run:()=>abrirEnVentana(p.link)}));
+  proyectosApps.forEach(p=>ix.push({label:p.label,alias:p.alias,icon:p.icon,hint:'Proyecto',run:()=>abrirProyecto(p)}));
   juegazosApps.forEach(j=>ix.push({label:j.label,icon:j.icon,hint:'Juegazo',run:()=>abrirJuegoAAA(j)}));
   PROY_SUBFOLDERS.filter(f=>!f.externo).forEach(f=>ix.push({label:f.label,icon:f.icon,hint:'Carpeta de Proyectos',run:f.open}));
   ix.push({label:'Aplicaciones Garmin',icon:LINK_ICONS.garmin,hint:'Connect IQ',run:openGarmin});
@@ -25778,11 +25778,11 @@ function openProjectProps(pid){
   </div>`;
   createWindow('Propiedades de '+app.label,'&#8505;&#65039;',380,430,content,{statusbar:false,mobileFill:false,onCreated:(id,win)=>{
     const b=win.querySelector('.props-visit');
-    if(b)b.onclick=()=>abrirEnVentana(app.link);
+    if(b)b.onclick=()=>abrirProyecto(app);
     // El dominio de la ficha abre lo mismo que el botón; conserva su href para el clic
     // central y para copiar la dirección.
     const a=win.querySelector('.props-row a');
-    if(a)a.onclick=(e)=>{ if(e.ctrlKey||e.metaKey||e.shiftKey)return; e.preventDefault(); abrirEnVentana(app.link); };
+    if(a)a.onclick=(e)=>{ if(e.ctrlKey||e.metaKey||e.shiftKey)return; e.preventDefault(); abrirProyecto(app); };
   }});
 }
 
@@ -26142,7 +26142,7 @@ function openLinkFolder(cfg){
       el.addEventListener('contextmenu',(ev)=>{
         ev.preventDefault();ev.stopPropagation();
         showContextMenu(ev.clientX,ev.clientY,[
-          {icon:'&#127760;',label:'Abrir sitio',action:()=>abrirEnVentana(app.link)},
+          {icon:'&#127760;',label:'Abrir sitio',action:()=>abrirProyecto(app)},
           {icon:'&#8599;&#65039;',label:'Abrir en una pestaña',action:()=>window.open(app.link,'_blank','noopener,noreferrer')},
           {icon:'&#8505;&#65039;',label:'Propiedades',action:()=>openProjectProps(app.id)}
         ]);
@@ -26163,7 +26163,7 @@ function openProyectos(){
 function _openProyectosDe(carpeta,title,uno,varios){
   const apps=proyectosApps.filter(p=>p.carpeta===carpeta);
   openLinkFolder({id:carpeta,title,icon:ico('carpeta-'+carpeta),apps,props:true,ancho:620,alto:220,
-    abrir:app=>abrirEnVentana(app.link),idle:apps.length+' '+(apps.length===1?uno:varios)});
+    abrir:abrirProyecto,idle:apps.length+' '+(apps.length===1?uno:varios)});
 }
 function openWebs(){ _openProyectosDe('webs','WEBS','página web','páginas web'); }
 function openAppsProyectos(){ _openProyectosDe('apps','APPS','aplicación','aplicaciones'); }
@@ -26186,11 +26186,14 @@ function openJuegazos(){
 //     dos casos el juego sigue en marcha tapando la ventana, con un botón para cerrarlo y
 //     otro para volver a la pantalla completa.
 //   · iPhone: no hay pantalla completa; quedan el botón de cerrar y el gesto atrás.
-// Los juegos son subdominios de torrecillas.cat, el mismo sitio: por ir en un iframe no se
-// les particiona lo guardado. `allow` lleva lo que usan (volante por inclinación, mando,
-// copiar y compartir el código de la sala, cámara para leer el QR): sin eso, dentro de un
-// iframe el navegador se lo niega sin avisar.
-const JUEGAZO_PERMISOS='fullscreen; autoplay; gamepad; screen-wake-lock; accelerometer; gyroscope; clipboard-read; clipboard-write; web-share; camera';
+// En el móvil, las webs y apps de Proyectos se abren igual (abrirProyecto).
+// Los juegos y las apps son subdominios de torrecillas.cat, el mismo sitio: por ir en un
+// iframe no se les particiona lo guardado. Las webs con dominio propio (Woodpecker's,
+// Tottori, Miami Lounge) sí lo tienen aparte dentro del marco. `allow` lleva lo que usan
+// (volante por inclinación, mando, copiar y compartir el código de la sala, cámara para
+// leer el QR, micrófono para los ejercicios de hablar de English Express y Кириллица
+// Экспресс): sin eso, dentro de un iframe el navegador se lo niega sin avisar.
+const JUEGAZO_PERMISOS='fullscreen; autoplay; gamepad; screen-wake-lock; accelerometer; gyroscope; clipboard-read; clipboard-write; web-share; camera; microphone';
 function abrirJuegoAAA(app){
   if(!app||document.getElementById('aaa-juego'))return;
   const tactil=window.matchMedia('(pointer:coarse)').matches;
@@ -26256,8 +26259,9 @@ function abrirJuegoAAA(app){
 // monitor. Es lo más cerca de la pantalla completa que deja el navegador: la de verdad
 // (la de F11) solo puede pedirla la propia página y dentro de un gesto suyo, nunca otra
 // ventana. Las medidas son las del área útil de la pantalla en la que está el escritorio;
-// availLeft/availTop la sitúan cuando hay varios monitores. En el móvil no hay ventanas:
-// el navegador ignora las medidas y abre su pestaña de siempre, que ya lo ocupa todo.
+// availLeft/availTop la sitúan cuando hay varios monitores. En el móvil no hay ventanas
+// (el navegador abre una pestaña normal): allí los proyectos van a pantalla completa
+// (abrirProyecto) y esto solo lo usa Garmin.
 // noopener: la web abierta no recibe ninguna referencia a este escritorio.
 function abrirEnVentana(url){
   const p=window.screen||{};
@@ -26265,6 +26269,16 @@ function abrirEnVentana(url){
   window.open(url,'_blank',`noopener,noreferrer,popup=yes,left=${p.availLeft||0},top=${p.availTop||0},width=${ancho},height=${alto}`);
 }
 function openGarmin(){ abrirEnVentana(GARMIN_DEV_URL); }
+// Abrir una ficha de WEBS o APPS. En el ordenador, en su ventana del navegador. En el
+// móvil esa ventana sería una pestaña más, con las barras del navegador: allí se abre como
+// un juegazo, en una capa a pantalla completa dentro del escritorio que el gesto atrás
+// cierra. Se decide por el tipo de puntero, como abrirJuegoAAA decide cuándo cerrar al salir.
+// Garmin no pasa por aquí: su tienda prohíbe que otra página la muestre dentro
+// (frame-ancestors 'none') y en la capa saldría en blanco, así que va siempre a su pestaña.
+function abrirProyecto(app){
+  if(window.matchMedia('(pointer:coarse)').matches)abrirJuegoAAA(app);
+  else abrirEnVentana(app.link);
+}
 
 function initDesktop(){
   unlock('primer-arranque');

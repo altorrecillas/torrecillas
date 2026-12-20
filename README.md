@@ -7,7 +7,7 @@
 Windows XP renacido en HTML: 21 juegos clásicos, ~75 aplicaciones, terminal,
 Paint y mi portfolio. Sin instalar nada, sin cuentas, sin servidor.
 
-[![Versión](https://img.shields.io/badge/versión-0.79.0-7c8cff)](#historial)
+[![Versión](https://img.shields.io/badge/versión-0.80.0-7c8cff)](#historial)
 [![PWA](https://img.shields.io/badge/PWA-instalable%20y%20sin%20conexión-2ea44f)](#instalarlo-como-app)
 [![Dependencias](https://img.shields.io/badge/dependencias-0-blue)](#cómo-está-hecho)
 [![Build](https://img.shields.io/badge/build-ninguno-lightgrey)](#cómo-está-hecho)
@@ -94,10 +94,13 @@ La carpeta **Proyectos** tiene dentro:
 - **Aplicaciones Garmin** — mi página de desarrollador (TorrecillasLabs) en la
   tienda **Garmin Connect IQ**, con todas mis apps y esferas al día.
 
-Las fichas de WEBS y APPS tienen su diálogo de propiedades al estilo XP y se
-abren, igual que Garmin, en una **ventana nueva del navegador** que ocupa toda
-la pantalla, sin pestañas ni barras de herramientas (`abrirEnVentana()`); en el
-móvil, donde no hay ventanas, en una pestaña.
+Las fichas de WEBS y APPS tienen su diálogo de propiedades al estilo XP. En el
+ordenador se abren, igual que Garmin, en una **ventana nueva del navegador** que
+ocupa toda la pantalla, sin pestañas ni barras de herramientas
+(`abrirEnVentana()`). En el **móvil** se abren **a pantalla completa**, como los
+juegazos (`abrirProyecto()`), y el gesto atrás vuelve al escritorio. Garmin es la
+excepción: su tienda no deja que otra página la muestre dentro, así que en el
+móvil se abre en una pestaña.
 
 ## Instalarlo como app
 
@@ -224,11 +227,14 @@ mano: **Aplicaciones Garmin** enlaza a la página del desarrollador en la tienda
    Pon como `label` el título que muestra la propia web del juego o proyecto.
    Si es un juegazo y su manifest pide `"orientation": "landscape"`, añade
    `apaisado:true`: en el móvil se gira la pantalla al empezar. Si usa algún
-   permiso del navegador (micrófono, por ejemplo), que esté en
+   permiso del navegador (la ubicación, por ejemplo), que esté en
    `JUEGAZO_PERMISOS`: dentro de un marco se le niega sin avisar.
    Un proyecto lleva `carpeta:'webs'` o `carpeta:'apps'`, que dice dónde sale, y
    `alias` si su nombre no es lo que alguien escribiría en el buscador (la app de
-   ruso lleva `alias:'ruso cirílico'`). Lleva además los datos de su ficha de
+   ruso lleva `alias:'ruso cirílico'`). En el móvil se abre a pantalla completa
+   como un juegazo, así que lo de `JUEGAZO_PERMISOS` vale también para él; y si
+   la web no deja que otra página la muestre dentro (cabecera `X-Frame-Options`
+   o `frame-ancestors`), saldrá en blanco. Lleva además los datos de su ficha de
    Propiedades (`type`, `tech`, `desc`…): copia los de una ficha que ya exista.
 
 2. **Su icono**, en `LINK_ICONS`, justo encima de `proyectosApps`. **Nada de
@@ -287,7 +293,7 @@ versión local.
 
 ## Historial
 
-La versión vive en `APP_VERSION`. La actual es la **0.79.0**.
+La versión vive en `APP_VERSION`. La actual es la **0.80.0**.
 
 ---
 
