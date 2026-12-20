@@ -7,7 +7,7 @@
 Windows XP renacido en HTML: 21 juegos clásicos, ~75 aplicaciones, terminal,
 Paint y mi portfolio. Sin instalar nada, sin cuentas, sin servidor.
 
-[![Versión](https://img.shields.io/badge/versión-0.78.0-7c8cff)](#historial)
+[![Versión](https://img.shields.io/badge/versión-0.79.0-7c8cff)](#historial)
 [![PWA](https://img.shields.io/badge/PWA-instalable%20y%20sin%20conexión-2ea44f)](#instalarlo-como-app)
 [![Dependencias](https://img.shields.io/badge/dependencias-0-blue)](#cómo-está-hecho)
 [![Build](https://img.shields.io/badge/build-ninguno-lightgrey)](#cómo-está-hecho)
@@ -83,12 +83,14 @@ dificultad donde tiene sentido (Buscaminas, Sudoku, Mahjong y Sopa de letras).
 
 La carpeta **Proyectos** tiene dentro:
 
-- **WEBS** — las páginas web que he hecho: Woodpecker's, Restaurante Tottori y
-  Miami Lounge.
-- **APPS** — mis aplicaciones: SolutionCar y VeloxFinder.
-- **JUEGAZOS** — mis 10 juegos web publicados aparte, siempre a pantalla
-  completa. El último, **Gavá Circuit** (carreras por las calles reales de
-  Gavà), tiene además icono propio en el escritorio.
+- **WEBS** — las páginas web que he hecho: Woodpecker's, Restaurante Tottori,
+  Miami Lounge y **Gavá City** (toda Gavà en 3D, calle a calle).
+- **APPS** — mis aplicaciones: SolutionCar, VeloxFinder, **English Express**
+  (inglés) y **Кириллица Экспресс** (ruso).
+- **JUEGAZOS** — mis 9 juegos web publicados aparte, siempre a pantalla
+  completa: Karts Racing, Cursa Mossos 5k, SuperOffRoad, Army Moves, Puños de
+  Barrio, Prince of Persia, **Gavá Circuit** (carreras por las calles reales de
+  Gavà, con icono propio en el escritorio), **Shotter de Barrio** y **Ajedrez**.
 - **Aplicaciones Garmin** — mi página de desarrollador (TorrecillasLabs) en la
   tienda **Garmin Connect IQ**, con todas mis apps y esferas al día.
 
@@ -225,7 +227,8 @@ mano: **Aplicaciones Garmin** enlaza a la página del desarrollador en la tienda
    permiso del navegador (micrófono, por ejemplo), que esté en
    `JUEGAZO_PERMISOS`: dentro de un marco se le niega sin avisar.
    Un proyecto lleva `carpeta:'webs'` o `carpeta:'apps'`, que dice dónde sale, y
-   además los datos de su ficha de
+   `alias` si su nombre no es lo que alguien escribiría en el buscador (la app de
+   ruso lleva `alias:'ruso cirílico'`). Lleva además los datos de su ficha de
    Propiedades (`type`, `tech`, `desc`…): copia los de una ficha que ya exista.
 
 2. **Su icono**, en `LINK_ICONS`, justo encima de `proyectosApps`. **Nada de
@@ -284,7 +287,7 @@ versión local.
 
 ## Historial
 
-La versión vive en `APP_VERSION`. La actual es la **0.78.0**.
+La versión vive en `APP_VERSION`. La actual es la **0.79.0**.
 
 ---
 
